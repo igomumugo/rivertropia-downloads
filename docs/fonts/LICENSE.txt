@@ -1,0 +1,21 @@
+stone.ttf
+Copyright 2017-2022 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. Renamed for Rivertropia; glyphs are unchanged.
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+https://openfontlicense.org
+
+WantedSans-Regular.otf
+Copyright © 2023 Wanted Lab, Inc.
+This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
+https://scripts.sil.org/OFL
+
+WantedSans-Bold.otf
+Copyright © 2023 Wanted Lab, Inc.
+This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
+https://scripts.sil.org/OFL
+
+WantedSans-Bold.otf
+Copyright © 2023 Wanted Lab, Inc.
+This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
+https://scripts.sil.org/OFL
+
+이 페이지에 나오는 글자만 남기고 이름을 바꾼 판입니다.
