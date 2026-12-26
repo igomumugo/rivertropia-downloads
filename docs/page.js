@@ -7,7 +7,7 @@
   const LOOK = [.834, .455]; // 화면이 좁을 때 가운데에 둘 자리
   const INK = [1024, 560];
 
-  const en = document.documentElement.lang === 'en', base = document.currentScript.src.replace(/[^/]*$/, ''); // 영어판은 한 칸 아래 폴더에 있음
+  const en = document.documentElement.lang === 'en', [, base, mark = ''] = document.currentScript.src.match(/^(.*\/)[^/?]*(\?.*)?$/); // 영어판은 한 칸 아래 폴더에 있음
 
   const river = document.querySelector('.river'), canvas = river.querySelector('canvas'), hold = river.querySelector('.hold');
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: false });
@@ -74,7 +74,7 @@ void main(){
     gl.activeTexture(gl.TEXTURE1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, plate); gl.generateMipmap(gl.TEXTURE_2D);
   };
 
-  const film = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, preload: 'auto', src: base + 'media/hero.mp4' });
+  const film = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, preload: 'auto', src: base + 'media/hero.mp4' + mark });
   let size = [0, 0], dpr = 1, ready = false, moving = false, seen = true, last = 0, fresh = true, asked = 0;
   const fit = () => {
     const b = canvas.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2); size = [b.width, b.height];

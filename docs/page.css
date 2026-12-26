@@ -1,7 +1,7 @@
-@font-face { font-family: 'River Stone'; font-weight: 900; font-display: swap; src: url(fonts/stone.woff2) format('woff2'); }
-@font-face { font-family: 'River Text'; font-weight: 400; font-display: swap; src: url(fonts/text-400.woff2) format('woff2'); }
-@font-face { font-family: 'River Text'; font-weight: 700; font-display: swap; src: url(fonts/text-700.woff2) format('woff2'); }
-@font-face { font-family: 'River Any'; font-weight: 700; font-display: swap; src: url(fonts/any-700.woff2) format('woff2'); } /* 한글 전체. 이벤트의 이름에만 씀 */
+@font-face { font-family: 'River Stone'; font-weight: 900; font-display: swap; src: url(fonts/stone.woff2?v=f86dba89) format('woff2'); }
+@font-face { font-family: 'River Text'; font-weight: 400; font-display: swap; src: url(fonts/text-400.woff2?v=fa1bac05) format('woff2'); }
+@font-face { font-family: 'River Text'; font-weight: 700; font-display: swap; src: url(fonts/text-700.woff2?v=fe9b3de6) format('woff2'); }
+@font-face { font-family: 'River Any'; font-weight: 700; font-display: swap; src: url(fonts/any-700.woff2?v=453f50d2) format('woff2'); } /* 한글 전체. 이벤트의 이름에만 씀 */
 
 /* 바탕은 흰색과 옅은 물빛 두 가지, 힘주는 빛깔은 여울의 물빛 하나. 바위글씨는 이름과 새긴 글씨에만 씀 */
 :root {
