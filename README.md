@@ -2,7 +2,7 @@
 
 한국의 계곡과 강을 담은 맥·윈도우용 화면 보호기입니다. 이 저장소에서는 설치 파일만 공개하고, 소스 코드는 공개하지 않습니다. 늘 최신 버전을 써 주세요.
 
-맑은 계곡과 폭포, 모래 강, 연꽃 연못, 늪까지 물속 배경 42곳에 쉬리, 산천어, 각시붕어 같은 우리나라 민물 생물 63종이 삽니다. 사진과 영상은 [홈페이지](https://igomumugo.github.io/rivertropia-downloads/)에, 쓰는 방법은 [사용 설명서](https://igomumugo.github.io/rivertropia-downloads/guide/)에 있습니다.
+맑은 계곡과 폭포, 모래 강, 연꽃 연못, 늪까지 물속 배경 42곳에 쉬리, 산천어, 각시붕어 같은 우리나라 민물 생물 60종이 삽니다. 사진과 영상은 [홈페이지](https://igomumugo.github.io/rivertropia-downloads/)에, 쓰는 방법은 [사용 설명서](https://igomumugo.github.io/rivertropia-downloads/guide/)에 있습니다.
 
 ## 내려받기
 
@@ -41,7 +41,7 @@
 
 ## English
 
-Rivertropia is a screen saver of Korean mountain streams and rivers for macOS 11 or later and Windows 10 or later (64-bit), with 42 underwater scenes and 63 kinds of Korean freshwater life. Only the installers are published here; the source code is not public. Please use the latest version. Get them from the [latest release](../../releases/latest). See the [website](https://igomumugo.github.io/rivertropia-downloads/en/) for pictures and the [user guide](https://igomumugo.github.io/rivertropia-downloads/en/guide/) for help.
+Rivertropia is a screen saver of Korean mountain streams and rivers for macOS 11 or later and Windows 10 or later (64-bit), with 42 underwater scenes and 60 kinds of Korean freshwater life. Only the installers are published here; the source code is not public. Please use the latest version. Get them from the [latest release](../../releases/latest). See the [website](https://igomumugo.github.io/rivertropia-downloads/en/) for pictures and the [user guide](https://igomumugo.github.io/rivertropia-downloads/en/guide/) for help.
 
 - **Mac**: unzip, double-click `Rivertropia.saver`, then choose Rivertropia in System Settings. Notarized by Apple.
 - **Windows**: run the setup file. If a warning appears, see below.

@@ -1,5 +1,5 @@
 'use strict';
-// 머리의 바탕, 휴대폰의 메뉴, 설명서의 차례, 갈래를 고르는 단추, 배경의 큰 사진, 습성 영상
+// 머리의 바탕, 휴대폰의 메뉴, 설명서의 차례, 갈래를 고르는 단추, 소개 영상, 배경의 큰 사진, 습성 영상
 (() => {
   const en = document.documentElement.lang === 'en', still = matchMedia('(prefers-reduced-motion: reduce)'), all = (q, from = document) => [...from.querySelectorAll(q)];
   // 쓰는 컴퓨터에 맞는 내려받기를 앞에 둠
@@ -37,6 +37,15 @@
   };
   for (const a of spots) a.addEventListener('click', (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); show(a); });
   spots[0].setAttribute('aria-current', 'true');
+
+  // 소개 영상. 누르면 소리와 함께 틀고, 지금 보이는 배경의 이름과 식구를 아래에 적음. 배경마다 5초
+  const tour = document.querySelector('.tour'), film = tour.querySelector('video'), start = tour.querySelector('button'), [spot, folk] = tour.querySelector('figcaption').children, first = [spot.textContent, folk.textContent];
+  const stops = tour.dataset.order.split(' ').map((id) => spots.find((a) => a.href.includes('/' + id + '.')));
+  const place = () => { const a = film.ended || !film.played.length ? null : stops[Math.min(stops.length - 1, Math.floor(film.currentTime / 5))], text = a ? [a.textContent, a.dataset.who] : first; if (spot.textContent !== text[0]) { spot.textContent = text[0]; folk.textContent = text[1]; } };
+  const rest = () => { film.controls = false; start.hidden = false; }; rest();
+  start.addEventListener('click', () => { film.controls = true; start.hidden = true; film.focus(); film.play().catch(rest); });
+  for (const e of ['timeupdate', 'seeked']) film.addEventListener(e, place);
+  film.addEventListener('ended', () => { place(); if (document.fullscreenElement !== film) { film.load(); rest(); } }); // 다 보면 표지로 돌아옴
 
   // 갈래. 단추를 누르면 그 갈래의 칸만 보이고, 배경은 그 갈래의 첫 곳을 크게 보여 줌
   for (const tabs of all('.tabs')) {

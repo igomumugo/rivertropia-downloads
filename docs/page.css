@@ -1,6 +1,6 @@
-@font-face { font-family: 'River Stone'; font-weight: 900; font-display: swap; src: url(fonts/stone.woff2?v=f86dba89) format('woff2'); }
-@font-face { font-family: 'River Text'; font-weight: 400; font-display: swap; src: url(fonts/text-400.woff2?v=fa1bac05) format('woff2'); }
-@font-face { font-family: 'River Text'; font-weight: 700; font-display: swap; src: url(fonts/text-700.woff2?v=fe9b3de6) format('woff2'); }
+@font-face { font-family: 'River Stone'; font-weight: 900; font-display: swap; src: url(fonts/stone.woff2?v=1c2e0f2c) format('woff2'); }
+@font-face { font-family: 'River Text'; font-weight: 400; font-display: swap; src: url(fonts/text-400.woff2?v=44451d12) format('woff2'); }
+@font-face { font-family: 'River Text'; font-weight: 700; font-display: swap; src: url(fonts/text-700.woff2?v=f6be87af) format('woff2'); }
 @font-face { font-family: 'River Any'; font-weight: 700; font-display: swap; src: url(fonts/any-700.woff2?v=453f50d2) format('woff2'); } /* 한글 전체. 이벤트의 이름에만 씀 */
 
 /* 바탕은 흰색과 옅은 물빛 두 가지, 힘주는 빛깔은 여울의 물빛 하나. 바위글씨는 이름과 새긴 글씨에만 씀 */
@@ -84,6 +84,16 @@ figcaption b, .kin b { display: block; font-weight: 700; }
 figcaption span, .trio dd, .kin p { color: var(--soft); }
 section > .fine { margin-top: 1.75rem; }
 
+/* 소개 영상 */
+.tour { margin-bottom: clamp(2.5rem, 4.5vw, 4rem); }
+.tour > div { position: relative; }
+.tour video { aspect-ratio: 16 / 9; object-fit: cover; background: var(--pool); }
+.tour video:fullscreen { object-fit: contain; border-radius: 0; background: #000; }
+.tour .press { position: absolute; left: 50%; top: 50%; translate: -50% -50%; white-space: nowrap; }
+.tour .press[hidden] { display: none; }
+.tour figcaption, .scene figcaption { min-height: 3.4rem; }
+.tour b, .scene b { display: inline; margin-right: .5em; }
+
 /* 갈래를 고르는 단추 */
 .tabs { display: flex; flex-wrap: wrap; gap: 0 clamp(1.25rem, 2.6vw, 2.25rem); margin-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
 .tabs button { margin-bottom: -1px; padding: .7rem 0; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--soft); }
@@ -94,8 +104,6 @@ section > .fine { margin-top: 1.75rem; }
 .scene > div { position: relative; aspect-ratio: 16 / 9; width: 100%; max-height: 58vh; overflow: hidden; border-radius: var(--round); background: var(--pool); }
 .scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; transition: opacity .4s; }
 .scene .come { opacity: 0; }
-.scene figcaption { min-height: 3.4rem; }
-.scene b { display: inline; margin-right: .5em; }
 .thumbs { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 1rem .75rem; margin-top: 1.25rem; }
 .thumbs a { display: block; text-decoration: none; }
 .thumbs img { width: 100%; border-radius: 4px; }
@@ -220,8 +228,8 @@ footer :focus-visible { outline-color: #fff; }
   .get a { flex: 1 1 auto; }
   .thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .kin { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .scene figcaption { min-height: 6.8rem; }
-  .scene b { display: block; }
+  .tour figcaption, .scene figcaption { min-height: 6.8rem; }
+  .tour b, .scene b { display: block; }
   form, .paper dl { grid-template-columns: minmax(0, 1fr); }
   .paper dd + dt { margin-top: .5rem; }
   .pages dl > div { grid-template-columns: minmax(0, 1fr); }
