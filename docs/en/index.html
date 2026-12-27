@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rivertropia, a screen saver of Korean streams and rivers</title>
 <meta name="description" content="Step away and a Korean river begins to flow. A screen saver for Mac and Windows with 42 underwater scenes and 60 kinds of freshwater life.">
-<meta name="theme-color" content="#0b5f8f">
+<meta name="theme-color" content="#0a505c">
 <link rel="canonical" href="https://igomumugo.github.io/rivertropia-downloads/en/">
 <link rel="alternate" hreflang="ko" href="https://igomumugo.github.io/rivertropia-downloads/">
 <link rel="alternate" hreflang="en" href="https://igomumugo.github.io/rivertropia-downloads/en/">
@@ -14,11 +14,12 @@
 <meta property="og:description" content="Step away and a Korean river begins to flow. A screen saver for Mac and Windows with 42 underwater scenes and 60 kinds of freshwater life.">
 <meta property="og:image" content="https://igomumugo.github.io/rivertropia-downloads/media/hero.jpg">
 <meta property="og:url" content="https://igomumugo.github.io/rivertropia-downloads/en/">
-<link rel="preload" href="../fonts/stone.woff2?v=1c2e0f2c" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../fonts/text-700.woff2?v=f6be87af" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/stone.woff2?v=3ffeb500" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/display-300.woff2?v=b5f7e95c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/text-700.woff2?v=839fec11" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="../media/icon.png" type="image/png">
-<link rel="stylesheet" href="../page.css?v=0e442062">
-<noscript><style>.home header { position: absolute; } .tabs { display: none; } ul[data-g][hidden] { display: grid !important; }</style></noscript>
+<link rel="stylesheet" href="../page.css?v=8f62db84">
+<noscript><style>.home header { position: absolute; } .tabs, .turn, .day input, .day-words label { display: none; } ul[data-g][hidden] { display: flex !important; }</style></noscript>
 </head>
 <body class="home" id="top">
 <a class="skip" href="#first">Skip to content</a>
@@ -43,314 +44,338 @@
         <a href="../" lang="ko" hreflang="ko">한국어</a>
       </div>
     </details>
+    <a class="buy" href="#order">Order Pro</a>
   </header>
 <main id="first">
 
 <section class="river" aria-labelledby="hello">
   <canvas role="img" aria-label="Underwater in a gravel riffle. A school of pale chub passes, and the current time and date are carved into a large rock."></canvas>
+  <video class="fill" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" hidden></video>
+  <video class="fill" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" hidden></video>
+  <a class="note" href="#order" hidden data-party>
+    <strong class="any" data-name></strong>
+    <span data-when></span>
+    <em class="count" data-count aria-hidden="true"></em>
+  </a>
   <div class="hello">
     <h1 id="hello">Step away, <br>and a river flows</h1>
-    <p>A screen saver of 42 Korean streams and rivers</p>
-    <div class="get">
-        <a data-os="mac" href="https://github.com/igomumugo/rivertropia-downloads/releases/download/v1.1/Rivertropia-mac-1.1.zip">Download for Mac</a>
-        <a data-os="win" href="https://github.com/igomumugo/rivertropia-downloads/releases/download/v1.1/Rivertropia-windows-1.1-setup.exe">Download for Windows</a>
-      </div>
-    <p class="fine">Basic is free. Pro is KRW 19,000.</p>
-    <p class="fine any" id="event-note" hidden><a href="#order"></a></p>
+    <p>An underwater screen saver of 42 Korean streams and rivers. <br>For Mac and Windows.</p>
+    <div class="acts">
+      <a class="buy" href="#order">Order Pro</a>
+      <a class="plain" href="#download">Download Basic</a>
+      <button type="button" class="play" id="film-go" hidden>Watch the film</button>
+    </div>
   </div>
-  <button class="hold" type="button" hidden>Pause the river</button>
+  <div class="dock">
+    <div class="places" role="radiogroup" aria-label="Choose the scene above">
+      <label class="pick"><input type="radio" name="place" value="riffle" checked><img loading="lazy" width="480" height="270" src="../media/rivers/riffle-s.webp" alt=""><span>Gravel riffle</span></label>
+      <label class="pick"><input type="radio" name="place" value="falls"><img loading="lazy" width="480" height="270" src="../media/rivers/falls-s.webp" alt=""><span>Pool below the falls</span></label>
+      <label class="pick"><input type="radio" name="place" value="lotus"><img loading="lazy" width="480" height="270" src="../media/rivers/lotus-s.webp" alt=""><span>Lotus pond</span></label>
+      <label class="pick"><input type="radio" name="place" value="maple"><img loading="lazy" width="480" height="270" src="../media/rivers/maple-s.webp" alt=""><span>Autumn maple stream</span></label>
+      <label class="pick"><input type="radio" name="place" value="sunset"><img loading="lazy" width="480" height="270" src="../media/rivers/sunset-s.webp" alt=""><span>Sunset river</span></label>
+    </div>
+    <div class="say" id="say" aria-live="polite">
+      <p data-for="riffle"><strong>Pale chub</strong> They form the largest schools in the riffles, scatter when a bigger fish comes near, then gather again.</p>
+      <p data-for="falls" hidden><strong>Masu trout</strong> Each holds its own spot in the cold water below the falls and darts out to catch food drifting by.</p>
+      <p data-for="lotus" hidden><strong>Northern snakehead</strong> Patterned like a snake, it hangs beside the weeds and moves on slowly. Small fish keep well away.</p>
+      <p data-for="maple" hidden><strong>Korean chub</strong> Found only in Korea. It wears a bold black band and schools beneath the maple leaves.</p>
+      <p data-for="sunset" hidden><strong>Common carp</strong> It cruises slowly on two pairs of whiskers, then dips down to search the sand.</p>
+    </div>
+  </div>
+  <div class="foot">
+    <p id="rest-line" hidden>Pause for a moment and a river starts on this page too. <button type="button" class="text" id="rest-now">Start it now</button></p>
+    <button type="button" class="text" id="hold" hidden>Pause video</button>
+  </div>
 </section>
 
-<section id="rivers" aria-labelledby="rivers-title">
-  <div class="head">
-    <h2 id="rivers-title">42 underwater scenes</h2>
-    <p>From mountain riffles to marshes and river mouths, each with its own current, sound and residents.</p>
+<section class="film" aria-labelledby="film-title">
+  <div class="head wide">
+    <h2 id="film-title">This is how it flows</h2>
+    <p>Every video and picture on this page was drawn by Rivertropia. The film visits all 42 scenes for 5 seconds each, with the sound of their water, in 3 minutes 30 seconds.</p>
   </div>
   <figure class="tour" data-order="brook mossy falls jade slab fallen shade sandspring sunwood blossom willowbud shower maple leafpool icy riffle rapids ribbon sandbar cliffpool ferry stones roots reedmouth sunkenlog lotus waterlily waterweed reedstems dumbeong euryale mareum seomjin upo namdae naerin hantan bonghwa dawnmist sunset moonlit firefly">
     <div>
-      <video controls playsinline preload="none" width="1920" height="1080" poster="../media/tour.webp" aria-label="A film that visits all 42 scenes in turn">
+      <video id="film" controls playsinline preload="none" width="1920" height="1080" poster="../media/tour.webp" aria-label="A film that visits all 42 scenes in turn">
         <source media="(max-width: 48rem)" src="../media/tour-small.mp4" type="video/mp4">
         <source src="../media/tour.mp4" type="video/mp4">
       </video>
-      <button class="press" type="button" hidden>Watch the film</button>
+      <button class="start" id="film-start" type="button" aria-label="Play the film" hidden></button>
     </div>
-    <figcaption><b>All 42 in one film</b> <span>5 seconds in each scene, with its sound of water. 3 minutes 30 seconds.</span></figcaption>
+    <figcaption><b>All 42 in one film</b> <span>Play the film and the name and residents of each scene appear here.</span></figcaption>
   </figure>
-  <div class="tabs" role="group" aria-label="Kinds of scenes">
-    <button type="button" aria-pressed="true">Mountain streams</button>
-    <button type="button" aria-pressed="false">Through the seasons</button>
-    <button type="button" aria-pressed="false">Rivers</button>
-    <button type="button" aria-pressed="false">Ponds and marshes</button>
-    <button type="button" aria-pressed="false">Named waters</button>
-    <button type="button" aria-pressed="false">Night and light</button>
-  </div>
-  <figure class="scene">
-    <div><img width="1600" height="900" src="../media/rivers/brook.webp" alt=""></div>
-    <figcaption aria-live="polite"><b>Clear mountain stream</b> <span>Steady current. Home to Korean splendid dace, masu trout, Chinese minnow, Korean crayfish and Melanian snail</span></figcaption>
-  </figure>
-  <ul class="thumbs" data-g aria-label="Mountain streams">
-    <li><a href="../media/rivers/brook.webp" data-who="Steady current. Home to Korean splendid dace, masu trout, Chinese minnow, Korean crayfish and Melanian snail"><img loading="lazy" width="480" height="270" src="../media/rivers/brook-s.webp" alt=""><span>Clear mountain stream</span></a></li>
-    <li><a href="../media/rivers/mossy.webp" data-who="Steady current. Home to lenok, Kumgang fat minnow, Chinese minnow, Korean sculpin, Korean crayfish, Korean salamander and 2 more"><img loading="lazy" width="480" height="270" src="../media/rivers/mossy-s.webp" alt=""><span>Mossy boulder valley</span></a></li>
-    <li><a href="../media/rivers/falls.webp" data-who="Slow current. Home to masu trout, Chinese minnow, Korean perch, Korean crayfish and Melanian snail"><img loading="lazy" width="480" height="270" src="../media/rivers/falls-s.webp" alt=""><span>Pool below the falls</span></a></li>
-    <li><a href="../media/rivers/jade.webp" data-who="Still water. Home to masu trout, lenok, Eurasian minnow, Korean sculpin, Korean salamander, Melanian snail and caddisfly larva"><img loading="lazy" width="480" height="270" src="../media/rivers/jade-s.webp" alt=""><span>Jade plunge pool</span></a></li>
-    <li><a href="../media/rivers/slab.webp" data-who="Fast current. Home to pale chub, Korean perch, Korean splendid dace, Korean barbel gudgeon, Amur goby and Melanian snail"><img loading="lazy" width="480" height="270" src="../media/rivers/slab-s.webp" alt=""><span>Smooth rock run</span></a></li>
-    <li><a href="../media/rivers/fallen.webp" data-who="Steady current. Home to masu trout, Eurasian minnow, Korean sculpin, Korean perch, Korean crayfish, Melanian snail and caddisfly larva"><img loading="lazy" width="480" height="270" src="../media/rivers/fallen-s.webp" alt=""><span>Fallen tree stream</span></a></li>
-    <li><a href="../media/rivers/shade.webp" data-who="Steady current. Home to Korean perch, Korean torrent catfish, Korean sculpin, masu trout, Chinese minnow, Korean crayfish and Melanian snail"><img loading="lazy" width="480" height="270" src="../media/rivers/shade-s.webp" alt=""><span>Shade of the great rock</span></a></li>
-    <li><a href="../media/rivers/sandspring.webp" data-who="Still water. Home to Kumgang fat minnow, masu trout, Eurasian minnow, Korean spined loach, freshwater scud and Korean salamander"><img loading="lazy" width="480" height="270" src="../media/rivers/sandspring-s.webp" alt=""><span>Bubbling sand spring</span></a></li>
-    <li><a href="../media/rivers/sunwood.webp" data-who="Steady current. Home to Korean chub, striped shiner, Korean perch, Korean crayfish, freshwater scud and Melanian snail"><img loading="lazy" width="480" height="270" src="../media/rivers/sunwood-s.webp" alt=""><span>Sunlit forest stream</span></a></li>
-  </ul>
-  <ul class="thumbs" data-g aria-label="Through the seasons" hidden>
-    <li><a href="../media/rivers/blossom.webp" data-who="Steady current. Home to Korean chub, striped shiner, Chinese minnow, Korean perch and Melanian snail"><img loading="lazy" width="480" height="270" src="../media/rivers/blossom-s.webp" alt=""><span>Cherry blossom stream</span></a></li>
-    <li><a href="../media/rivers/willowbud.webp" data-who="Steady current. Home to tadpole, Korean perch, Chinese minnow, Amur goby, Korean salamander, caddisfly larva and freshwater scud"><img loading="lazy" width="480" height="270" src="../media/rivers/willowbud-s.webp" alt=""><span>Pussy willow brook</span></a></li>
-    <li><a href="../media/rivers/shower.webp" data-who="Steady current. Home to Korean chub, Korean perch, Chinese minnow, striped shiner, Korean crayfish and Melanian snail"><img loading="lazy" width="480" height="270" src="../media/rivers/shower-s.webp" alt=""><span>Summer shower</span></a></li>
-    <li><a href="../media/rivers/maple.webp" data-who="Steady current. Home to Korean chub, Korean splendid dace, spotted barbel, mandarin fish, Korean crayfish and Melanian snail"><img loading="lazy" width="480" height="270" src="../media/rivers/maple-s.webp" alt=""><span>Autumn maple stream</span></a></li>
-    <li><a href="../media/rivers/leafpool.webp" data-who="Still water. Home to Chinese minnow, masu trout, Korean chub, Korean crayfish, freshwater scud and caddisfly larva"><img loading="lazy" width="480" height="270" src="../media/rivers/leafpool-s.webp" alt=""><span>Fallen leaf pool</span></a></li>
-    <li><a href="../media/rivers/icy.webp" data-who="Slow current. Home to pond smelt, lenok, Kumgang fat minnow, Korean crayfish, freshwater scud, Melanian snail and caddisfly larva"><img loading="lazy" width="480" height="270" src="../media/rivers/icy-s.webp" alt=""><span>Winter stream under ice</span></a></li>
-  </ul>
-  <ul class="thumbs" data-g aria-label="Rivers" hidden>
-    <li><a href="../media/rivers/riffle.webp" data-who="Fast current. Home to pale chub, mandarin fish, ayu sweetfish, Korean splendid dace, striped shiner and Melanian snail"><img loading="lazy" width="480" height="270" src="../media/rivers/riffle-s.webp" alt=""><span>Gravel riffle</span></a></li>
-    <li><a href="../media/rivers/rapids.webp" data-who="Fast current. Home to Korean barbel gudgeon, Korean splendid dace, ayu sweetfish, Korean torrent catfish, Korean perch and Melanian snail"><img loading="lazy" width="480" height="270" src="../media/rivers/rapids-s.webp" alt=""><span>Swift rapids</span></a></li>
-    <li><a href="../media/rivers/sandbar.webp" data-who="Slow current. Home to pale chub, Amur catfish, goby minnow, crucian carp, river mussel, striped shrimp and softshell turtle"><img loading="lazy" width="480" height="270" src="../media/rivers/sandbar-s.webp" alt=""><span>Sandy river</span></a></li>
-    <li><a href="../media/rivers/cliffpool.webp" data-who="Still water. Home to mandarin fish, golden mandarin fish, barbel steed, spotted barbel, common carp and Melanian snail"><img loading="lazy" width="480" height="270" src="../media/rivers/cliffpool-s.webp" alt=""><span>Deep pool under the cliff</span></a></li>
-    <li><a href="../media/rivers/stones.webp" data-who="Steady current. Home to big-scaled redfin, Korean perch, pale chub, Amur goby, Korean spined loach, marsh clam and Melanian snail"><img loading="lazy" width="480" height="270" src="../media/rivers/stones-s.webp" alt=""><span>Under the stone bridge</span></a></li>
-    <li><a href="../media/rivers/roots.webp" data-who="Slow current. Home to Korean rose bitterling, Amur catfish, crucian carp, striped shiner, striped shrimp, river prawn and river mussel"><img loading="lazy" width="480" height="270" src="../media/rivers/roots-s.webp" alt=""><span>Willow roots</span></a></li>
-    <li><a href="../media/rivers/ferry.webp" data-who="Slow current. Home to barbel steed, pale chub, mandarin fish, softshell turtle, mitten crab, river prawn and river mussel"><img loading="lazy" width="480" height="270" src="../media/rivers/ferry-s.webp" alt=""><span>Under the ferryboat</span></a></li>
-    <li><a href="../media/rivers/ribbon.webp" data-who="Steady current. Home to pale chub, mandarin fish, goby minnow, Korean rose bitterling, river prawn and marsh clam"><img loading="lazy" width="480" height="270" src="../media/rivers/ribbon-s.webp" alt=""><span>Eelgrass river</span></a></li>
-    <li><a href="../media/rivers/reedmouth.webp" data-who="Slow current. Home to chum salmon, Japanese eel, stickleback, pond smelt, Amur goby, mitten crab and marsh clam"><img loading="lazy" width="480" height="270" src="../media/rivers/reedmouth-s.webp" alt=""><span>Reed estuary</span></a></li>
-  </ul>
-  <ul class="thumbs" data-g aria-label="Ponds and marshes" hidden>
-    <li><a href="../media/rivers/lotus.webp" data-who="Still water. Home to crucian carp, snakehead, roundtail paradise fish, diving beetle, striped shrimp, river mussel and softshell turtle"><img loading="lazy" width="480" height="270" src="../media/rivers/lotus-s.webp" alt=""><span>Lotus pond</span></a></li>
-    <li><a href="../media/rivers/waterlily.webp" data-who="Still water. Home to rice fish, snakehead, Korean bitterling, crucian carp, striped diving beetle, backswimmer and 2 more"><img loading="lazy" width="480" height="270" src="../media/rivers/waterlily-s.webp" alt=""><span>Water lily pond</span></a></li>
-    <li><a href="../media/rivers/euryale.webp" data-who="Still water. Home to Korean bitterling, Korean rose bitterling, snakehead, water scavenger beetle, water stick insect, pond snail and 2 more"><img loading="lazy" width="480" height="270" src="../media/rivers/euryale-s.webp" alt=""><span>Prickly waterlily marsh</span></a></li>
-    <li><a href="../media/rivers/waterweed.webp" data-who="Still water. Home to Korean rose bitterling, snakehead, roundtail paradise fish, crucian carp, diving beetle, striped shrimp and 2 more"><img loading="lazy" width="480" height="270" src="../media/rivers/waterweed-s.webp" alt=""><span>Hydrilla forest</span></a></li>
-    <li><a href="../media/rivers/mareum.webp" data-who="Still water. Home to rice fish, snakehead, striped bitterling, common carp, backswimmer, egg-carrying water bug and 3 more"><img loading="lazy" width="480" height="270" src="../media/rivers/mareum-s.webp" alt=""><span>Water chestnut marsh</span></a></li>
-    <li><a href="../media/rivers/sunkenlog.webp" data-who="Still water. Home to Amur catfish, yellow catfish, crucian carp, water scavenger beetle, Reeves&#x27; turtle, dragonfly nymph and 2 more"><img loading="lazy" width="480" height="270" src="../media/rivers/sunkenlog-s.webp" alt=""><span>Sunken logs</span></a></li>
-    <li><a href="../media/rivers/reedstems.webp" data-who="Still water. Home to striped bitterling, snakehead, pond loach, water scavenger beetle, giant water bug, pond snail and river mussel"><img loading="lazy" width="480" height="270" src="../media/rivers/reedstems-s.webp" alt=""><span>Among the reed stems</span></a></li>
-    <li><a href="../media/rivers/dumbeong.webp" data-who="Still water. Home to rice fish, Amur catfish, pond loach, tadpole, water scavenger beetle, egg-carrying water bug and 5 more"><img loading="lazy" width="480" height="270" src="../media/rivers/dumbeong-s.webp" alt=""><span>Rice paddy pond</span></a></li>
-  </ul>
-  <ul class="thumbs" data-g aria-label="Named waters" hidden>
-    <li><a href="../media/rivers/seomjin.webp" data-who="Steady current. Home to pale chub, goby minnow, barbel steed, Japanese eel, mitten crab and marsh clam"><img loading="lazy" width="480" height="270" src="../media/rivers/seomjin-s.webp" alt=""><span>Seomjin River</span></a></li>
-    <li><a href="../media/rivers/upo.webp" data-who="Still water. Home to common carp, striped bitterling, Korean bitterling, snakehead, striped diving beetle, Reeves&#x27; turtle and 4 more"><img loading="lazy" width="480" height="270" src="../media/rivers/upo-s.webp" alt=""><span>Upo Wetland</span></a></li>
-    <li><a href="../media/rivers/hantan.webp" data-who="Steady current. Home to Korean bitterling, spotted barbel, striped shiner, Korean perch, Amur catfish, Korean torrent catfish and 2 more"><img loading="lazy" width="480" height="270" src="../media/rivers/hantan-s.webp" alt=""><span>Hantan River</span></a></li>
-    <li><a href="../media/rivers/namdae.webp" data-who="Steady current. Home to chum salmon, big-scaled redfin, ayu sweetfish, stickleback, Japanese eel, mitten crab and marsh clam"><img loading="lazy" width="480" height="270" src="../media/rivers/namdae-s.webp" alt=""><span>Namdaecheon, Yangyang</span></a></li>
-    <li><a href="../media/rivers/naerin.webp" data-who="Fast current. Home to spotted barbel, Kumgang fat minnow, Korean chub, mandarin fish, Korean sculpin, Korean crayfish and Melanian snail"><img loading="lazy" width="480" height="270" src="../media/rivers/naerin-s.webp" alt=""><span>Naerincheon Stream</span></a></li>
-    <li><a href="../media/rivers/bonghwa.webp" data-who="Steady current. Home to lenok, Kumgang fat minnow, Eurasian minnow, Korean sculpin, Korean crayfish, Melanian snail and 2 more"><img loading="lazy" width="480" height="270" src="../media/rivers/bonghwa-s.webp" alt=""><span>Lenok stream, Bonghwa</span></a></li>
-  </ul>
-  <ul class="thumbs" data-g aria-label="Night and light" hidden>
-    <li><a href="../media/rivers/moonlit.webp" data-who="Slow current. Home to mandarin fish, spotted barbel, crucian carp, striped shiner, Korean crayfish, striped shrimp and Melanian snail"><img loading="lazy" width="480" height="270" src="../media/rivers/moonlit-s.webp" alt=""><span>Moonlit river</span></a></li>
-    <li><a href="../media/rivers/firefly.webp" data-who="Slow current. Home to Chinese minnow, Korean perch, yellow catfish, pond loach, Amur goby, Korean crayfish and Melanian snail"><img loading="lazy" width="480" height="270" src="../media/rivers/firefly-s.webp" alt=""><span>Firefly brook</span></a></li>
-    <li><a href="../media/rivers/dawnmist.webp" data-who="Slow current. Home to common carp, snakehead, striped bitterling, crucian carp, yellow catfish, marsh clam and striped shrimp"><img loading="lazy" width="480" height="270" src="../media/rivers/dawnmist-s.webp" alt=""><span>Misty river at dawn</span></a></li>
-    <li><a href="../media/rivers/sunset.webp" data-who="Slow current. Home to common carp, barbel steed, pale chub, Japanese eel, river prawn and marsh clam"><img loading="lazy" width="480" height="270" src="../media/rivers/sunset-s.webp" alt=""><span>Sunset river</span></a></li>
-  </ul>
-  <p class="fine">Every picture here was drawn by the app. The 6 named waters capture the feel of the real places rather than an exact spot.</p>
 </section>
 
-<section class="pale" id="life" aria-labelledby="life-title">
-  <div class="head">
-    <h2 id="life-title">60 kinds of Korean freshwater life</h2>
-    <p>37 fish, plus insects, shrimp, mussels and turtles, all of them living in Korean waters.</p>
+<section class="rivers" id="rivers" aria-labelledby="rivers-title">
+  <div class="head wide">
+    <h2 id="rivers-title">Choose from 42 underwater scenes</h2>
+    <p>From mountain riffles to marshes and river mouths, each has its own current and sound. It can move to a new scene every few minutes or every time it starts. The 6 named waters capture the feel of the real places rather than an exact spot.</p>
   </div>
-  <div class="tabs" role="group" aria-label="Kinds of life">
-    <button type="button" aria-pressed="true">Stream fish</button>
-    <button type="button" aria-pressed="false">River fish</button>
-    <button type="button" aria-pressed="false">Estuary fish</button>
-    <button type="button" aria-pressed="false">Pond fish</button>
-    <button type="button" aria-pressed="false">Water insects</button>
-    <button type="button" aria-pressed="false">Shrimp and shellfish</button>
-    <button type="button" aria-pressed="false">Turtles and frogs</button>
+  <div class="stage">
+    <div class="view" id="view"><img loading="lazy" width="1600" height="900" src="../media/rivers/brook.webp" alt=""></div>
+    <div class="now">
+      <p id="now" aria-live="polite"><strong>Clear mountain stream</strong> <span>Steady current. Home to Korean splendid dace, masu trout, Chinese minnow, Korean crayfish and Melanian snail</span></p>
+      <div class="turn" id="river-turn" hidden><button type="button" aria-label="Earlier scenes">Back</button><button type="button" aria-label="More scenes">Next</button></div>
+    </div>
+    <div class="strip" id="strip" role="radiogroup" aria-label="Choose a scene">
+      <label class="pick"><input type="radio" name="river" value="brook" data-who="Steady current. Home to Korean splendid dace, masu trout, Chinese minnow, Korean crayfish and Melanian snail" checked><img loading="lazy" width="480" height="270" src="../media/rivers/brook-s.webp" alt=""><span>Clear mountain stream</span></label>
+      <label class="pick"><input type="radio" name="river" value="mossy" data-who="Steady current. Home to lenok, Kumgang fat minnow, Chinese minnow, Korean sculpin, Korean crayfish, Korean salamander and 2 more"><img loading="lazy" width="480" height="270" src="../media/rivers/mossy-s.webp" alt=""><span>Mossy boulder valley</span></label>
+      <label class="pick"><input type="radio" name="river" value="falls" data-who="Slow current. Home to masu trout, Chinese minnow, Korean perch, Korean crayfish and Melanian snail"><img loading="lazy" width="480" height="270" src="../media/rivers/falls-s.webp" alt=""><span>Pool below the falls</span></label>
+      <label class="pick"><input type="radio" name="river" value="jade" data-who="Still water. Home to masu trout, lenok, Eurasian minnow, Korean sculpin, Korean salamander, Melanian snail and caddisfly larva"><img loading="lazy" width="480" height="270" src="../media/rivers/jade-s.webp" alt=""><span>Jade plunge pool</span></label>
+      <label class="pick"><input type="radio" name="river" value="slab" data-who="Fast current. Home to pale chub, Korean perch, Korean splendid dace, Korean barbel gudgeon, Amur goby and Melanian snail"><img loading="lazy" width="480" height="270" src="../media/rivers/slab-s.webp" alt=""><span>Smooth rock run</span></label>
+      <label class="pick"><input type="radio" name="river" value="fallen" data-who="Steady current. Home to masu trout, Eurasian minnow, Korean sculpin, Korean perch, Korean crayfish, Melanian snail and caddisfly larva"><img loading="lazy" width="480" height="270" src="../media/rivers/fallen-s.webp" alt=""><span>Fallen tree stream</span></label>
+      <label class="pick"><input type="radio" name="river" value="shade" data-who="Steady current. Home to Korean perch, Korean torrent catfish, Korean sculpin, masu trout, Chinese minnow, Korean crayfish and Melanian snail"><img loading="lazy" width="480" height="270" src="../media/rivers/shade-s.webp" alt=""><span>Shade of the great rock</span></label>
+      <label class="pick"><input type="radio" name="river" value="sandspring" data-who="Still water. Home to Kumgang fat minnow, masu trout, Eurasian minnow, Korean spined loach, freshwater scud and Korean salamander"><img loading="lazy" width="480" height="270" src="../media/rivers/sandspring-s.webp" alt=""><span>Bubbling sand spring</span></label>
+      <label class="pick"><input type="radio" name="river" value="sunwood" data-who="Steady current. Home to Korean chub, striped shiner, Korean perch, Korean crayfish, freshwater scud and Melanian snail"><img loading="lazy" width="480" height="270" src="../media/rivers/sunwood-s.webp" alt=""><span>Sunlit forest stream</span></label>
+      <label class="pick"><input type="radio" name="river" value="blossom" data-who="Steady current. Home to Korean chub, striped shiner, Chinese minnow, Korean perch and Melanian snail"><img loading="lazy" width="480" height="270" src="../media/rivers/blossom-s.webp" alt=""><span>Cherry blossom stream</span></label>
+      <label class="pick"><input type="radio" name="river" value="willowbud" data-who="Steady current. Home to tadpole, Korean perch, Chinese minnow, Amur goby, Korean salamander, caddisfly larva and freshwater scud"><img loading="lazy" width="480" height="270" src="../media/rivers/willowbud-s.webp" alt=""><span>Pussy willow brook</span></label>
+      <label class="pick"><input type="radio" name="river" value="shower" data-who="Steady current. Home to Korean chub, Korean perch, Chinese minnow, striped shiner, Korean crayfish and Melanian snail"><img loading="lazy" width="480" height="270" src="../media/rivers/shower-s.webp" alt=""><span>Summer shower</span></label>
+      <label class="pick"><input type="radio" name="river" value="maple" data-who="Steady current. Home to Korean chub, Korean splendid dace, spotted barbel, mandarin fish, Korean crayfish and Melanian snail"><img loading="lazy" width="480" height="270" src="../media/rivers/maple-s.webp" alt=""><span>Autumn maple stream</span></label>
+      <label class="pick"><input type="radio" name="river" value="leafpool" data-who="Still water. Home to Chinese minnow, masu trout, Korean chub, Korean crayfish, freshwater scud and caddisfly larva"><img loading="lazy" width="480" height="270" src="../media/rivers/leafpool-s.webp" alt=""><span>Fallen leaf pool</span></label>
+      <label class="pick"><input type="radio" name="river" value="icy" data-who="Slow current. Home to pond smelt, lenok, Kumgang fat minnow, Korean crayfish, freshwater scud, Melanian snail and caddisfly larva"><img loading="lazy" width="480" height="270" src="../media/rivers/icy-s.webp" alt=""><span>Winter stream under ice</span></label>
+      <label class="pick"><input type="radio" name="river" value="riffle" data-who="Fast current. Home to pale chub, mandarin fish, ayu sweetfish, Korean splendid dace, striped shiner and Melanian snail"><img loading="lazy" width="480" height="270" src="../media/rivers/riffle-s.webp" alt=""><span>Gravel riffle</span></label>
+      <label class="pick"><input type="radio" name="river" value="rapids" data-who="Fast current. Home to Korean barbel gudgeon, Korean splendid dace, ayu sweetfish, Korean torrent catfish, Korean perch and Melanian snail"><img loading="lazy" width="480" height="270" src="../media/rivers/rapids-s.webp" alt=""><span>Swift rapids</span></label>
+      <label class="pick"><input type="radio" name="river" value="sandbar" data-who="Slow current. Home to pale chub, Amur catfish, goby minnow, crucian carp, river mussel, striped shrimp and softshell turtle"><img loading="lazy" width="480" height="270" src="../media/rivers/sandbar-s.webp" alt=""><span>Sandy river</span></label>
+      <label class="pick"><input type="radio" name="river" value="cliffpool" data-who="Still water. Home to mandarin fish, golden mandarin fish, barbel steed, spotted barbel, common carp and Melanian snail"><img loading="lazy" width="480" height="270" src="../media/rivers/cliffpool-s.webp" alt=""><span>Deep pool under the cliff</span></label>
+      <label class="pick"><input type="radio" name="river" value="stones" data-who="Steady current. Home to big-scaled redfin, Korean perch, pale chub, Amur goby, Korean spined loach, marsh clam and Melanian snail"><img loading="lazy" width="480" height="270" src="../media/rivers/stones-s.webp" alt=""><span>Under the stone bridge</span></label>
+      <label class="pick"><input type="radio" name="river" value="roots" data-who="Slow current. Home to Korean rose bitterling, Amur catfish, crucian carp, striped shiner, striped shrimp, river prawn and river mussel"><img loading="lazy" width="480" height="270" src="../media/rivers/roots-s.webp" alt=""><span>Willow roots</span></label>
+      <label class="pick"><input type="radio" name="river" value="ferry" data-who="Slow current. Home to barbel steed, pale chub, mandarin fish, softshell turtle, mitten crab, river prawn and river mussel"><img loading="lazy" width="480" height="270" src="../media/rivers/ferry-s.webp" alt=""><span>Under the ferryboat</span></label>
+      <label class="pick"><input type="radio" name="river" value="ribbon" data-who="Steady current. Home to pale chub, mandarin fish, goby minnow, Korean rose bitterling, river prawn and marsh clam"><img loading="lazy" width="480" height="270" src="../media/rivers/ribbon-s.webp" alt=""><span>Eelgrass river</span></label>
+      <label class="pick"><input type="radio" name="river" value="reedmouth" data-who="Slow current. Home to chum salmon, Japanese eel, stickleback, pond smelt, Amur goby, mitten crab and marsh clam"><img loading="lazy" width="480" height="270" src="../media/rivers/reedmouth-s.webp" alt=""><span>Reed estuary</span></label>
+      <label class="pick"><input type="radio" name="river" value="lotus" data-who="Still water. Home to crucian carp, snakehead, roundtail paradise fish, diving beetle, striped shrimp, river mussel and softshell turtle"><img loading="lazy" width="480" height="270" src="../media/rivers/lotus-s.webp" alt=""><span>Lotus pond</span></label>
+      <label class="pick"><input type="radio" name="river" value="waterlily" data-who="Still water. Home to rice fish, snakehead, Korean bitterling, crucian carp, striped diving beetle, backswimmer and 2 more"><img loading="lazy" width="480" height="270" src="../media/rivers/waterlily-s.webp" alt=""><span>Water lily pond</span></label>
+      <label class="pick"><input type="radio" name="river" value="euryale" data-who="Still water. Home to Korean bitterling, Korean rose bitterling, snakehead, water scavenger beetle, water stick insect, pond snail and 2 more"><img loading="lazy" width="480" height="270" src="../media/rivers/euryale-s.webp" alt=""><span>Prickly waterlily marsh</span></label>
+      <label class="pick"><input type="radio" name="river" value="waterweed" data-who="Still water. Home to Korean rose bitterling, snakehead, roundtail paradise fish, crucian carp, diving beetle, striped shrimp and 2 more"><img loading="lazy" width="480" height="270" src="../media/rivers/waterweed-s.webp" alt=""><span>Hydrilla forest</span></label>
+      <label class="pick"><input type="radio" name="river" value="mareum" data-who="Still water. Home to rice fish, snakehead, striped bitterling, common carp, backswimmer, egg-carrying water bug and 3 more"><img loading="lazy" width="480" height="270" src="../media/rivers/mareum-s.webp" alt=""><span>Water chestnut marsh</span></label>
+      <label class="pick"><input type="radio" name="river" value="sunkenlog" data-who="Still water. Home to Amur catfish, yellow catfish, crucian carp, water scavenger beetle, Reeves&#x27; turtle, dragonfly nymph and 2 more"><img loading="lazy" width="480" height="270" src="../media/rivers/sunkenlog-s.webp" alt=""><span>Sunken logs</span></label>
+      <label class="pick"><input type="radio" name="river" value="reedstems" data-who="Still water. Home to striped bitterling, snakehead, pond loach, water scavenger beetle, giant water bug, pond snail and river mussel"><img loading="lazy" width="480" height="270" src="../media/rivers/reedstems-s.webp" alt=""><span>Among the reed stems</span></label>
+      <label class="pick"><input type="radio" name="river" value="dumbeong" data-who="Still water. Home to rice fish, Amur catfish, pond loach, tadpole, water scavenger beetle, egg-carrying water bug and 5 more"><img loading="lazy" width="480" height="270" src="../media/rivers/dumbeong-s.webp" alt=""><span>Rice paddy pond</span></label>
+      <label class="pick"><input type="radio" name="river" value="seomjin" data-who="Steady current. Home to pale chub, goby minnow, barbel steed, Japanese eel, mitten crab and marsh clam"><img loading="lazy" width="480" height="270" src="../media/rivers/seomjin-s.webp" alt=""><span>Seomjin River</span></label>
+      <label class="pick"><input type="radio" name="river" value="upo" data-who="Still water. Home to common carp, striped bitterling, Korean bitterling, snakehead, striped diving beetle, Reeves&#x27; turtle and 4 more"><img loading="lazy" width="480" height="270" src="../media/rivers/upo-s.webp" alt=""><span>Upo Wetland</span></label>
+      <label class="pick"><input type="radio" name="river" value="hantan" data-who="Steady current. Home to Korean bitterling, spotted barbel, striped shiner, Korean perch, Amur catfish, Korean torrent catfish and 2 more"><img loading="lazy" width="480" height="270" src="../media/rivers/hantan-s.webp" alt=""><span>Hantan River</span></label>
+      <label class="pick"><input type="radio" name="river" value="namdae" data-who="Steady current. Home to chum salmon, big-scaled redfin, ayu sweetfish, stickleback, Japanese eel, mitten crab and marsh clam"><img loading="lazy" width="480" height="270" src="../media/rivers/namdae-s.webp" alt=""><span>Namdaecheon, Yangyang</span></label>
+      <label class="pick"><input type="radio" name="river" value="naerin" data-who="Fast current. Home to spotted barbel, Kumgang fat minnow, Korean chub, mandarin fish, Korean sculpin, Korean crayfish and Melanian snail"><img loading="lazy" width="480" height="270" src="../media/rivers/naerin-s.webp" alt=""><span>Naerincheon Stream</span></label>
+      <label class="pick"><input type="radio" name="river" value="bonghwa" data-who="Steady current. Home to lenok, Kumgang fat minnow, Eurasian minnow, Korean sculpin, Korean crayfish, Melanian snail and 2 more"><img loading="lazy" width="480" height="270" src="../media/rivers/bonghwa-s.webp" alt=""><span>Lenok stream, Bonghwa</span></label>
+      <label class="pick"><input type="radio" name="river" value="moonlit" data-who="Slow current. Home to mandarin fish, spotted barbel, crucian carp, striped shiner, Korean crayfish, striped shrimp and Melanian snail"><img loading="lazy" width="480" height="270" src="../media/rivers/moonlit-s.webp" alt=""><span>Moonlit river</span></label>
+      <label class="pick"><input type="radio" name="river" value="firefly" data-who="Slow current. Home to Chinese minnow, Korean perch, yellow catfish, pond loach, Amur goby, Korean crayfish and Melanian snail"><img loading="lazy" width="480" height="270" src="../media/rivers/firefly-s.webp" alt=""><span>Firefly brook</span></label>
+      <label class="pick"><input type="radio" name="river" value="dawnmist" data-who="Slow current. Home to common carp, snakehead, striped bitterling, crucian carp, yellow catfish, marsh clam and striped shrimp"><img loading="lazy" width="480" height="270" src="../media/rivers/dawnmist-s.webp" alt=""><span>Misty river at dawn</span></label>
+      <label class="pick"><input type="radio" name="river" value="sunset" data-who="Slow current. Home to common carp, barbel steed, pale chub, Japanese eel, river prawn and marsh clam"><img loading="lazy" width="480" height="270" src="../media/rivers/sunset-s.webp" alt=""><span>Sunset river</span></label>
+    </div>
   </div>
-  <ul class="kin" data-g aria-label="Stream fish">
-    <li><div><img loading="lazy" width="720" height="259" src="../media/life/sancheon.webp" alt=""></div><b>Masu trout</b><p>Each holds its own spot in a cold stream and darts out to catch food drifting by.</p></li>
-    <li><div><img loading="lazy" width="720" height="182" src="../media/life/beodeul.webp" alt=""></div><b>Chinese minnow</b><p>A tawny fish of cold mountain water that holds against the current in loose groups.</p></li>
-    <li><div><img loading="lazy" width="720" height="224" src="../media/life/chamgal.webp" alt=""></div><b>Korean chub</b><p>Found only in Korea. It wears a bold black band and schools in streams and upper rivers.</p></li>
-    <li><div><img loading="lazy" width="720" height="232" src="../media/life/yeolmok.webp" alt=""></div><b>Lenok</b><p>A large fish of clear, cold streams. It chases off smaller lenok that come too close.</p></li>
-    <li><div><img loading="lazy" width="720" height="230" src="../media/life/geumgang.webp" alt=""></div><b>Kumgang fat minnow</b><p>A small fish with an orange stripe that schools in cold, clear water.</p></li>
-    <li><div><img loading="lazy" width="720" height="197" src="../media/life/yeonjun.webp" alt=""></div><b>Eurasian minnow</b><p>About 7 cm long. It keeps low in cold water in tight schools.</p></li>
-    <li><div><img loading="lazy" width="720" height="215" src="../media/life/dukjung.webp" alt=""></div><b>Korean sculpin</b><p>It rests on a stone, then hops to another.</p></li>
-    <li><div><img loading="lazy" width="720" height="172" src="../media/life/tunggari.webp" alt=""></div><b>Korean torrent catfish</b><p>A bottom fish with four pairs of whiskers. It hugs the bed and moves in short bursts.</p></li>
-    <li><div><img loading="lazy" width="720" height="319" src="../media/life/kkeokji.webp" alt=""></div><b>Korean perch</b><p>Found only in Korea. It claims a place under a rock and guards it alone.</p></li>
-  </ul>
-  <ul class="kin" data-g aria-label="River fish" hidden>
-    <li><div><img loading="lazy" width="720" height="202" src="../media/life/shiri.webp" alt=""></div><b>Korean splendid dace</b><p>It holds in groups just above fast gravel beds and now and then pecks at the stones.</p></li>
-    <li><div><img loading="lazy" width="720" height="218" src="../media/life/dolgogi.webp" alt=""></div><b>Striped shiner</b><p>It lives in small groups by rocks and over gravel, and rests beside the rocks at night.</p></li>
-    <li><div><img loading="lazy" width="720" height="224" src="../media/life/pirami.webp" alt=""></div><b>Pale chub</b><p>The largest schools in the riffles and sandy rivers. The red and blue are a male's breeding colors.</p></li>
-    <li><div><img loading="lazy" width="720" height="228" src="../media/life/euneo.webp" alt=""></div><b>Ayu sweetfish</b><p>It grazes algae off the stones and drives away other sweetfish.</p></li>
-    <li><div><img loading="lazy" width="720" height="269" src="../media/life/eoreum.webp" alt=""></div><b>Spotted barbel</b><p>Rows of black dots on a silver body. It is a protected endangered species in Korea.</p></li>
-    <li><div><img loading="lazy" width="720" height="275" src="../media/life/ssogari.webp" alt=""></div><b>Mandarin fish</b><p>It lies alone beside the rocks in its spotted coat and roams at night.</p></li>
-    <li><div><img loading="lazy" width="720" height="278" src="../media/life/hwangsso.webp" alt=""></div><b>Golden mandarin fish</b><p>An all-yellow mandarin fish, protected as a natural monument. Just one lives in the deep pool under the cliff.</p></li>
-    <li><div><img loading="lazy" width="720" height="209" src="../media/life/moraemu.webp" alt=""></div><b>Goby minnow</b><p>It sifts mouthfuls of sand for food, and burrows in with only its eyes showing.</p></li>
-    <li><div><img loading="lazy" width="720" height="257" src="../media/life/nuchi.webp" alt=""></div><b>Barbel steed</b><p>A silver fish that grows to 50 cm. Four or five gather to search the sand.</p></li>
-    <li><div><img loading="lazy" width="720" height="321" src="../media/life/baega.webp" alt=""></div><b>Korean barbel gudgeon</b><p>It pecks at stones in the riffles. The red-edged fin belongs to a male in breeding season.</p></li>
-    <li><div><img loading="lazy" width="720" height="133" src="../media/life/chamjong.webp" alt=""></div><b>Korean spined loach</b><p>A slim, patterned loach that rests with its belly on the bed.</p></li>
-    <li><div><img loading="lazy" width="720" height="247" src="../media/life/mireo.webp" alt=""></div><b>Amur goby</b><p>Its belly fins form a sucker that grips the stone. It chases fish that come near.</p></li>
-  </ul>
-  <ul class="kin" data-g aria-label="Estuary fish" hidden>
-    <li><div><img loading="lazy" width="720" height="259" src="../media/life/yeoneo.webp" alt=""></div><b>Chum salmon</b><p>It returns from the sea in autumn, always heading upstream.</p></li>
-    <li><div><img loading="lazy" width="720" height="233" src="../media/life/hwangeo.webp" alt=""></div><b>Big-scaled redfin</b><p>It comes up from the sea in spring. The red stripe is its breeding color.</p></li>
-    <li><div><img loading="lazy" width="720" height="227" src="../media/life/keungasi.webp" alt=""></div><b>Stickleback</b><p>A small fish with three spines on its back that gathers loosely in the estuary.</p></li>
-    <li><div><img loading="lazy" width="720" height="171" src="../media/life/bingeo.webp" alt=""></div><b>Pond smelt</b><p>A translucent silver fish that circles midwater in wide schools.</p></li>
-    <li><div><img loading="lazy" width="720" height="46" src="../media/life/baemjangeo.webp" alt=""></div><b>Japanese eel</b><p>Born at sea and raised in the river. It winds along the bed and rests half buried in the sand.</p></li>
-  </ul>
-  <ul class="kin" data-g aria-label="Pond fish" hidden>
-    <li><div><img loading="lazy" width="720" height="333" src="../media/life/gaksi.webp" alt=""></div><b>Korean rose bitterling</b><p>About 4 cm long. It lays its eggs inside a living mussel.</p></li>
-    <li><div><img loading="lazy" width="720" height="338" src="../media/life/beodeulbung.webp" alt=""></div><b>Roundtail paradise fish</b><p>It drifts by the weeds in still water. The male builds a nest of bubbles at the surface.</p></li>
-    <li><div><img loading="lazy" width="720" height="351" src="../media/life/bungeo.webp" alt=""></div><b>Crucian carp</b><p>It wanders ponds and slow rivers in small groups, pecking at the bed.</p></li>
-    <li><div><img loading="lazy" width="720" height="356" src="../media/life/mukna.webp" alt=""></div><b>Korean bitterling</b><p>Dark blue with yellow-banded fins. It hides behind the weeds when startled.</p></li>
-    <li><div><img loading="lazy" width="720" height="295" src="../media/life/julna.webp" alt=""></div><b>Striped bitterling</b><p>A blue-green line runs along its side. It schools close to the weeds.</p></li>
-    <li><div><img loading="lazy" width="720" height="246" src="../media/life/ingeo.webp" alt=""></div><b>Common carp</b><p>Two pairs of whiskers. It cruises slowly, then dips down to search the sand.</p></li>
-    <li><div><img loading="lazy" width="720" height="177" src="../media/life/songsari.webp" alt=""></div><b>Rice fish</b><p>About 3 cm long. It schools just under the surface.</p></li>
-    <li><div><img loading="lazy" width="720" height="146" src="../media/life/gamulchi.webp" alt=""></div><b>Snakehead</b><p>Patterned like a snake, it hangs beside the weeds for a long time before moving on.</p></li>
-    <li><div><img loading="lazy" width="720" height="162" src="../media/life/megi.webp" alt=""></div><b>Amur catfish</b><p>Long whiskers and no scales. By day it keeps to the bed and the rocks.</p></li>
-    <li><div><img loading="lazy" width="720" height="222" src="../media/life/dongjagae.webp" alt=""></div><b>Yellow catfish</b><p>Yellow with dark patches. Two or three travel together near the bed.</p></li>
-    <li><div><img loading="lazy" width="720" height="115" src="../media/life/mikkuri.webp" alt=""></div><b>Pond loach</b><p>It sits on the bed, wriggles to a new spot and noses through the sand.</p></li>
-  </ul>
-  <ul class="kin" data-g aria-label="Water insects" hidden>
-    <li><div><img loading="lazy" width="720" height="330" src="../media/life/mulbang.webp" alt=""></div><b>Diving beetle</b><p>It rows with both hairy hind legs at once and breathes through its tail end.</p></li>
-    <li><div><img loading="lazy" width="720" height="311" src="../media/life/kkomajul.webp" alt=""></div><b>Striped diving beetle</b><p>A diving beetle only about 1 cm long, with quick little strokes.</p></li>
-    <li><div><img loading="lazy" width="720" height="341" src="../media/life/multaeng.webp" alt=""></div><b>Water scavenger beetle</b><p>Glossy black. It paddles slowly, one leg at a time, and breathes head-up at the surface.</p></li>
-    <li><div><img loading="lazy" width="720" height="321" src="../media/life/muljara.webp" alt=""></div><b>Egg-carrying water bug</b><p>The male carries the eggs the female has glued to his back.</p></li>
-    <li><div><img loading="lazy" width="720" height="332" src="../media/life/songjang.webp" alt=""></div><b>Backswimmer</b><p>It swims lying on its back.</p></li>
-    <li><div><img loading="lazy" width="681" height="720" src="../media/life/muljanggun.webp" alt=""></div><b>Giant water bug</b><p>Korea's largest water insect. It hangs head-down from a stem and waits.</p></li>
-    <li><div><img loading="lazy" width="481" height="720" src="../media/life/geajaebi.webp" alt=""></div><b>Water stick insect</b><p>Thin as a twig, it waits hidden among the weeds.</p></li>
-    <li><div><img loading="lazy" width="472" height="720" src="../media/life/janggu.webp" alt=""></div><b>Water scorpion</b><p>Sickle-shaped forelegs and a long breathing tube. It clings to stems.</p></li>
-    <li><div><img loading="lazy" width="720" height="239" src="../media/life/suchae.webp" alt=""></div><b>Dragonfly nymph</b><p>A young emperor dragonfly. When startled it jets away on a burst of water.</p></li>
-    <li><div><img loading="lazy" width="720" height="186" src="../media/life/naldorae.webp" alt=""></div><b>Caddisfly larva</b><p>It crawls along carrying a house of sand grains and bits of wood.</p></li>
-  </ul>
-  <ul class="kin" data-g aria-label="Shrimp and shellfish" hidden>
-    <li><div><img loading="lazy" width="720" height="304" src="../media/life/gajae.webp" alt=""></div><b>Korean crayfish</b><p>It lives under stones in cold streams and flips its tail to back away from big fish.</p></li>
-    <li><div><img loading="lazy" width="720" height="346" src="../media/life/julsaeu.webp" alt=""></div><b>Striped shrimp</b><p>Pale brown with dark stripes. It walks the bed and springs back when startled.</p></li>
-    <li><div><img loading="lazy" width="720" height="270" src="../media/life/jinggeomi.webp" alt=""></div><b>River prawn</b><p>A big freshwater prawn whose claws grow longer than its body.</p></li>
-    <li><div><img loading="lazy" width="720" height="323" src="../media/life/chamge.webp" alt=""></div><b>Mitten crab</b><p>Its claws are thick with fur. It travels between river and sea, walking sideways.</p></li>
-    <li><div><img loading="lazy" width="720" height="289" src="../media/life/yeopsaeu.webp" alt=""></div><b>Freshwater scud</b><p>Under 1 cm long and flat-sided. It lives in clear streams where leaves pile up.</p></li>
-    <li><div><img loading="lazy" width="720" height="287" src="../media/life/daseulgi.webp" alt=""></div><b>Melanian snail</b><p>It creeps very slowly over stones and gravel.</p></li>
-    <li><div><img loading="lazy" width="720" height="437" src="../media/life/nonureong.webp" alt=""></div><b>Pond snail</b><p>It carries a big round shell across the beds of marshes and rice paddies.</p></li>
-    <li><div><img loading="lazy" width="691" height="720" src="../media/life/maljogae.webp" alt=""></div><b>River mussel</b><p>It lives half buried in the sand. Bitterlings lay their eggs in it.</p></li>
-    <li><div><img loading="lazy" width="720" height="609" src="../media/life/jaecheop.webp" alt=""></div><b>Marsh clam</b><p>A small clam of the estuary sand, with rings on its shell like a tree's.</p></li>
-  </ul>
-  <ul class="kin" data-g aria-label="Turtles and frogs" hidden>
-    <li><div><img loading="lazy" width="720" height="222" src="../media/life/jara.webp" alt=""></div><b>Softshell turtle</b><p>A flat, soft shell. It walks the bed, searching for food.</p></li>
-    <li><div><img loading="lazy" width="720" height="271" src="../media/life/namsaeng.webp" alt=""></div><b>Reeves' turtle</b><p>A protected turtle with three ridges on its shell. It lives by the sunken logs and in Upo Wetland.</p></li>
-    <li><div><img loading="lazy" width="720" height="133" src="../media/life/dorongnyong.webp" alt=""></div><b>Korean salamander</b><p>It walks the beds of clear streams, one foot after another.</p></li>
-    <li><div><img loading="lazy" width="720" height="125" src="../media/life/olchaengi.webp" alt=""></div><b>Tadpole</b><p>Young frogs that nibble algae near the bed, tails quivering.</p></li>
-  </ul>
 </section>
 
-<section id="habits" aria-labelledby="habits-title">
-  <div class="head">
-    <div>
-      <h2 id="habits-title">Habits of their own</h2>
-      <p>Keep watching and you will catch moments like these.</p>
-    </div>
-    <button class="hold" type="button" hidden>Pause the clips</button>
+<section class="day" aria-labelledby="day-title">
+  <div class="day-view" id="day-view"><img loading="lazy" width="1600" height="1000" src="../media/day/day_2.webp" alt="A sandy river through the day, the same spot in changing light."><img loading="lazy" width="1600" height="1000" src="../media/day/day_3.webp" alt=""><img loading="lazy" width="1600" height="1000" src="../media/day/day_4.webp" alt="" style="opacity: 0"><img loading="lazy" width="1600" height="1000" src="../media/day/day_5.webp" alt="" style="opacity: 0"></div>
+  <div class="day-words">
+    <h2 id="day-title">When the sun sets outside, <br>it sets underwater too</h2>
+    <p>Let the light follow the clock and the day passes from morning sun to moonlight. At night the daytime fish rest, and the mandarin fish and catfish come out.</p>
+    <label for="hour"><span>Slide the time</span><output id="hour-text" for="hour">12:00 p.m., Midday sun</output></label>
+    <input type="range" id="hour" min="6" max="23" step="0.25" value="12" aria-valuetext="12:00 p.m., Midday sun">
+  </div>
+</section>
+
+<section class="life" id="life" aria-labelledby="life-title">
+  <div class="head wide">
+    <h2 id="life-title">Every fish has <br>habits of its own</h2>
+    <p>37 fish, plus insects, shrimp, mussels and turtles, all of them living in Korean waters. They hide, rest and lay eggs the way papers and field guides describe.</p>
+  </div>
+  <figure class="clip big"><video muted loop playsinline preload="none" width="1600" height="900" poster="../media/life/flee-still.webp" data-src="../media/life/flee.mp4" aria-label="A school of Korean chub scattering as a mandarin fish comes close"></video>
+    <figcaption><strong>Mandarin fish and Korean chub</strong> The school scatters when the mandarin fish comes close, then gathers again once it has passed.</figcaption></figure>
+  <div class="pair">
+    <figure class="clip"><video muted loop playsinline preload="none" width="1200" height="674" poster="../media/life/hide-still.webp" data-src="../media/life/hide.mp4" aria-label="Korean rose bitterling hiding in the weeds while a snakehead passes"></video>
+      <figcaption><strong>Korean rose bitterling</strong> Hides in the weeds while a snakehead passes by.</figcaption></figure>
+    <figure class="clip"><video muted loop playsinline preload="none" width="1200" height="674" poster="../media/life/rest-still.webp" data-src="../media/life/rest.mp4" aria-label="Sweetfish and pale chub resting beside a rock at night"></video>
+      <figcaption><strong>The riffle at night</strong> Fish rest low beside the stones and weeds.</figcaption></figure>
   </div>
   <div class="trio">
-    <figure><video muted loop playsinline preload="none" width="800" height="480" poster="../media/life/flee-still.webp" data-src="../media/life/flee.mp4" aria-label="A school of Korean chub scattering as a mandarin fish comes close"></video><figcaption><b>Korean chub</b> <span>Scatter when a mandarin fish comes close, then gather again.</span></figcaption></figure>
-    <figure><video muted loop playsinline preload="none" width="800" height="480" poster="../media/life/hide-still.webp" data-src="../media/life/hide.mp4" aria-label="Korean rose bitterling hiding in the weeds while a snakehead passes"></video><figcaption><b>Korean rose bitterling</b> <span>Hide in the weeds while a snakehead passes by.</span></figcaption></figure>
-    <figure><video muted loop playsinline preload="none" width="800" height="480" poster="../media/life/rest-still.webp" data-src="../media/life/rest.mp4" aria-label="Sweetfish and pale chub resting beside a rock at night"></video><figcaption><b>The riffle at night</b> <span>Fish rest low beside the stones and weeds.</span></figcaption></figure>
-    <figure><video muted loop playsinline preload="none" width="800" height="480" poster="../media/life/bury-still.webp" data-src="../media/life/bury.mp4" aria-label="A goby minnow burrowing into the sand"></video><figcaption><b>Goby minnow</b> <span>Shivers down into the sand to hide.</span></figcaption></figure>
-    <figure><video muted loop playsinline preload="none" width="800" height="480" poster="../media/life/spawn-still.webp" data-src="../media/life/spawn.mp4" aria-label="A female bitterling laying eggs in a mussel"></video><figcaption><b>Korean bitterling</b> <span>Lays her eggs in a mussel through a long tube.</span></figcaption></figure>
-    <figure><video muted loop playsinline preload="none" width="800" height="480" poster="../media/life/froth-still.webp" data-src="../media/life/froth.mp4" aria-label="A paradise fish building a bubble nest at the surface"></video><figcaption><b>Roundtail paradise fish</b> <span>The male builds a nest of bubbles at the surface.</span></figcaption></figure>
+    <figure class="clip"><video muted loop playsinline preload="none" width="800" height="480" poster="../media/life/bury-still.webp" data-src="../media/life/bury.mp4" aria-label="A goby minnow burrowing into the sand"></video>
+      <figcaption><strong>Goby minnow</strong> Shivers down into the sand to hide.</figcaption></figure>
+    <figure class="clip"><video muted loop playsinline preload="none" width="800" height="480" poster="../media/life/spawn-still.webp" data-src="../media/life/spawn.mp4" aria-label="A female bitterling laying eggs in a mussel"></video>
+      <figcaption><strong>Korean bitterling</strong> Lays her eggs in a mussel through a long tube.</figcaption></figure>
+    <figure class="clip"><video muted loop playsinline preload="none" width="800" height="480" poster="../media/life/froth-still.webp" data-src="../media/life/froth.mp4" aria-label="A paradise fish building a bubble nest at the surface"></video>
+      <figcaption><strong>Roundtail paradise fish</strong> The male builds a nest of bubbles at the surface.</figcaption></figure>
+  </div>
+  <div class="kinds">
+    <h3>All 60 kinds</h3>
+    <div class="sort">
+      <div class="tabs" role="group" aria-label="Kinds of life">
+        <button type="button" aria-pressed="true">Stream fish</button>
+        <button type="button" aria-pressed="false">River fish</button>
+        <button type="button" aria-pressed="false">Estuary fish</button>
+        <button type="button" aria-pressed="false">Pond fish</button>
+        <button type="button" aria-pressed="false">Water insects</button>
+        <button type="button" aria-pressed="false">Shrimp and shellfish</button>
+        <button type="button" aria-pressed="false">Turtles and frogs</button>
+      </div>
+      <div class="turn" id="kin-turn" hidden><button type="button" aria-label="Earlier kinds">Back</button><button type="button" aria-label="More kinds">Next</button></div>
+    </div>
+    <ul class="rail kin" data-g tabindex="0" aria-label="Stream fish">
+      <li><div><img loading="lazy" width="720" height="259" src="../media/life/sancheon.webp" alt=""></div><b>Masu trout</b><p>Each holds its own spot in a cold stream and darts out to catch food drifting by.</p></li>
+      <li><div><img loading="lazy" width="720" height="182" src="../media/life/beodeul.webp" alt=""></div><b>Chinese minnow</b><p>A tawny fish of cold mountain water that holds against the current in loose groups.</p></li>
+      <li><div><img loading="lazy" width="720" height="224" src="../media/life/chamgal.webp" alt=""></div><b>Korean chub</b><p>Found only in Korea. It wears a bold black band and schools in streams and upper rivers.</p></li>
+      <li><div><img loading="lazy" width="720" height="232" src="../media/life/yeolmok.webp" alt=""></div><b>Lenok</b><p>A large fish of clear, cold streams. It chases off smaller lenok that come too close.</p></li>
+      <li><div><img loading="lazy" width="720" height="230" src="../media/life/geumgang.webp" alt=""></div><b>Kumgang fat minnow</b><p>A small fish with an orange stripe that schools in cold, clear water.</p></li>
+      <li><div><img loading="lazy" width="720" height="197" src="../media/life/yeonjun.webp" alt=""></div><b>Eurasian minnow</b><p>About 7 cm long. It keeps low in cold water in tight schools.</p></li>
+      <li><div><img loading="lazy" width="720" height="215" src="../media/life/dukjung.webp" alt=""></div><b>Korean sculpin</b><p>It rests on a stone, then hops to another.</p></li>
+      <li><div><img loading="lazy" width="720" height="172" src="../media/life/tunggari.webp" alt=""></div><b>Korean torrent catfish</b><p>A bottom fish with four pairs of whiskers. It hugs the bed and moves in short bursts.</p></li>
+      <li><div><img loading="lazy" width="720" height="319" src="../media/life/kkeokji.webp" alt=""></div><b>Korean perch</b><p>Found only in Korea. It claims a place under a rock and guards it alone.</p></li>
+    </ul>
+    <ul class="rail kin" data-g tabindex="0" aria-label="River fish" hidden>
+      <li><div><img loading="lazy" width="720" height="202" src="../media/life/shiri.webp" alt=""></div><b>Korean splendid dace</b><p>It holds in groups just above fast gravel beds and now and then pecks at the stones.</p></li>
+      <li><div><img loading="lazy" width="720" height="218" src="../media/life/dolgogi.webp" alt=""></div><b>Striped shiner</b><p>It lives in small groups by rocks and over gravel, and rests beside the rocks at night.</p></li>
+      <li><div><img loading="lazy" width="720" height="224" src="../media/life/pirami.webp" alt=""></div><b>Pale chub</b><p>The largest schools in the riffles and sandy rivers. The red and blue are a male's breeding colors.</p></li>
+      <li><div><img loading="lazy" width="720" height="228" src="../media/life/euneo.webp" alt=""></div><b>Ayu sweetfish</b><p>It grazes algae off the stones and drives away other sweetfish.</p></li>
+      <li><div><img loading="lazy" width="720" height="269" src="../media/life/eoreum.webp" alt=""></div><b>Spotted barbel</b><p>Rows of black dots on a silver body. It is a protected endangered species in Korea.</p></li>
+      <li><div><img loading="lazy" width="720" height="275" src="../media/life/ssogari.webp" alt=""></div><b>Mandarin fish</b><p>It lies alone beside the rocks in its spotted coat and roams at night.</p></li>
+      <li><div><img loading="lazy" width="720" height="278" src="../media/life/hwangsso.webp" alt=""></div><b>Golden mandarin fish</b><p>An all-yellow mandarin fish, protected as a natural monument. Just one lives in the deep pool under the cliff.</p></li>
+      <li><div><img loading="lazy" width="720" height="209" src="../media/life/moraemu.webp" alt=""></div><b>Goby minnow</b><p>It sifts mouthfuls of sand for food, and burrows in with only its eyes showing.</p></li>
+      <li><div><img loading="lazy" width="720" height="257" src="../media/life/nuchi.webp" alt=""></div><b>Barbel steed</b><p>A silver fish that grows to 50 cm. Four or five gather to search the sand.</p></li>
+      <li><div><img loading="lazy" width="720" height="321" src="../media/life/baega.webp" alt=""></div><b>Korean barbel gudgeon</b><p>It pecks at stones in the riffles. The red-edged fin belongs to a male in breeding season.</p></li>
+      <li><div><img loading="lazy" width="720" height="133" src="../media/life/chamjong.webp" alt=""></div><b>Korean spined loach</b><p>A slim, patterned loach that rests with its belly on the bed.</p></li>
+      <li><div><img loading="lazy" width="720" height="247" src="../media/life/mireo.webp" alt=""></div><b>Amur goby</b><p>Its belly fins form a sucker that grips the stone. It chases fish that come near.</p></li>
+    </ul>
+    <ul class="rail kin" data-g tabindex="0" aria-label="Estuary fish" hidden>
+      <li><div><img loading="lazy" width="720" height="259" src="../media/life/yeoneo.webp" alt=""></div><b>Chum salmon</b><p>It returns from the sea in autumn, always heading upstream.</p></li>
+      <li><div><img loading="lazy" width="720" height="233" src="../media/life/hwangeo.webp" alt=""></div><b>Big-scaled redfin</b><p>It comes up from the sea in spring. The red stripe is its breeding color.</p></li>
+      <li><div><img loading="lazy" width="720" height="227" src="../media/life/keungasi.webp" alt=""></div><b>Stickleback</b><p>A small fish with three spines on its back that gathers loosely in the estuary.</p></li>
+      <li><div><img loading="lazy" width="720" height="171" src="../media/life/bingeo.webp" alt=""></div><b>Pond smelt</b><p>A translucent silver fish that circles midwater in wide schools.</p></li>
+      <li><div><img loading="lazy" width="720" height="46" src="../media/life/baemjangeo.webp" alt=""></div><b>Japanese eel</b><p>Born at sea and raised in the river. It winds along the bed and rests half buried in the sand.</p></li>
+    </ul>
+    <ul class="rail kin" data-g tabindex="0" aria-label="Pond fish" hidden>
+      <li><div><img loading="lazy" width="720" height="333" src="../media/life/gaksi.webp" alt=""></div><b>Korean rose bitterling</b><p>About 4 cm long. It lays its eggs inside a living mussel.</p></li>
+      <li><div><img loading="lazy" width="720" height="338" src="../media/life/beodeulbung.webp" alt=""></div><b>Roundtail paradise fish</b><p>It drifts by the weeds in still water. The male builds a nest of bubbles at the surface.</p></li>
+      <li><div><img loading="lazy" width="720" height="351" src="../media/life/bungeo.webp" alt=""></div><b>Crucian carp</b><p>It wanders ponds and slow rivers in small groups, pecking at the bed.</p></li>
+      <li><div><img loading="lazy" width="720" height="356" src="../media/life/mukna.webp" alt=""></div><b>Korean bitterling</b><p>Dark blue with yellow-banded fins. It hides behind the weeds when startled.</p></li>
+      <li><div><img loading="lazy" width="720" height="295" src="../media/life/julna.webp" alt=""></div><b>Striped bitterling</b><p>A blue-green line runs along its side. It schools close to the weeds.</p></li>
+      <li><div><img loading="lazy" width="720" height="246" src="../media/life/ingeo.webp" alt=""></div><b>Common carp</b><p>Two pairs of whiskers. It cruises slowly, then dips down to search the sand.</p></li>
+      <li><div><img loading="lazy" width="720" height="177" src="../media/life/songsari.webp" alt=""></div><b>Rice fish</b><p>About 3 cm long. It schools just under the surface.</p></li>
+      <li><div><img loading="lazy" width="720" height="146" src="../media/life/gamulchi.webp" alt=""></div><b>Snakehead</b><p>Patterned like a snake, it hangs beside the weeds for a long time before moving on.</p></li>
+      <li><div><img loading="lazy" width="720" height="162" src="../media/life/megi.webp" alt=""></div><b>Amur catfish</b><p>Long whiskers and no scales. By day it keeps to the bed and the rocks.</p></li>
+      <li><div><img loading="lazy" width="720" height="222" src="../media/life/dongjagae.webp" alt=""></div><b>Yellow catfish</b><p>Yellow with dark patches. Two or three travel together near the bed.</p></li>
+      <li><div><img loading="lazy" width="720" height="115" src="../media/life/mikkuri.webp" alt=""></div><b>Pond loach</b><p>It sits on the bed, wriggles to a new spot and noses through the sand.</p></li>
+    </ul>
+    <ul class="rail kin" data-g tabindex="0" aria-label="Water insects" hidden>
+      <li><div><img loading="lazy" width="720" height="330" src="../media/life/mulbang.webp" alt=""></div><b>Diving beetle</b><p>It rows with both hairy hind legs at once and breathes through its tail end.</p></li>
+      <li><div><img loading="lazy" width="720" height="311" src="../media/life/kkomajul.webp" alt=""></div><b>Striped diving beetle</b><p>A diving beetle only about 1 cm long, with quick little strokes.</p></li>
+      <li><div><img loading="lazy" width="720" height="341" src="../media/life/multaeng.webp" alt=""></div><b>Water scavenger beetle</b><p>Glossy black. It paddles slowly, one leg at a time, and breathes head-up at the surface.</p></li>
+      <li><div><img loading="lazy" width="720" height="321" src="../media/life/muljara.webp" alt=""></div><b>Egg-carrying water bug</b><p>The male carries the eggs the female has glued to his back.</p></li>
+      <li><div><img loading="lazy" width="720" height="332" src="../media/life/songjang.webp" alt=""></div><b>Backswimmer</b><p>It swims lying on its back.</p></li>
+      <li><div><img loading="lazy" width="681" height="720" src="../media/life/muljanggun.webp" alt=""></div><b>Giant water bug</b><p>Korea's largest water insect. It hangs head-down from a stem and waits.</p></li>
+      <li><div><img loading="lazy" width="481" height="720" src="../media/life/geajaebi.webp" alt=""></div><b>Water stick insect</b><p>Thin as a twig, it waits hidden among the weeds.</p></li>
+      <li><div><img loading="lazy" width="472" height="720" src="../media/life/janggu.webp" alt=""></div><b>Water scorpion</b><p>Sickle-shaped forelegs and a long breathing tube. It clings to stems.</p></li>
+      <li><div><img loading="lazy" width="720" height="239" src="../media/life/suchae.webp" alt=""></div><b>Dragonfly nymph</b><p>A young emperor dragonfly. When startled it jets away on a burst of water.</p></li>
+      <li><div><img loading="lazy" width="720" height="186" src="../media/life/naldorae.webp" alt=""></div><b>Caddisfly larva</b><p>It crawls along carrying a house of sand grains and bits of wood.</p></li>
+    </ul>
+    <ul class="rail kin" data-g tabindex="0" aria-label="Shrimp and shellfish" hidden>
+      <li><div><img loading="lazy" width="720" height="304" src="../media/life/gajae.webp" alt=""></div><b>Korean crayfish</b><p>It lives under stones in cold streams and flips its tail to back away from big fish.</p></li>
+      <li><div><img loading="lazy" width="720" height="346" src="../media/life/julsaeu.webp" alt=""></div><b>Striped shrimp</b><p>Pale brown with dark stripes. It walks the bed and springs back when startled.</p></li>
+      <li><div><img loading="lazy" width="720" height="270" src="../media/life/jinggeomi.webp" alt=""></div><b>River prawn</b><p>A big freshwater prawn whose claws grow longer than its body.</p></li>
+      <li><div><img loading="lazy" width="720" height="323" src="../media/life/chamge.webp" alt=""></div><b>Mitten crab</b><p>Its claws are thick with fur. It travels between river and sea, walking sideways.</p></li>
+      <li><div><img loading="lazy" width="720" height="289" src="../media/life/yeopsaeu.webp" alt=""></div><b>Freshwater scud</b><p>Under 1 cm long and flat-sided. It lives in clear streams where leaves pile up.</p></li>
+      <li><div><img loading="lazy" width="720" height="287" src="../media/life/daseulgi.webp" alt=""></div><b>Melanian snail</b><p>It creeps very slowly over stones and gravel.</p></li>
+      <li><div><img loading="lazy" width="720" height="437" src="../media/life/nonureong.webp" alt=""></div><b>Pond snail</b><p>It carries a big round shell across the beds of marshes and rice paddies.</p></li>
+      <li><div><img loading="lazy" width="691" height="720" src="../media/life/maljogae.webp" alt=""></div><b>River mussel</b><p>It lives half buried in the sand. Bitterlings lay their eggs in it.</p></li>
+      <li><div><img loading="lazy" width="720" height="609" src="../media/life/jaecheop.webp" alt=""></div><b>Marsh clam</b><p>A small clam of the estuary sand, with rings on its shell like a tree's.</p></li>
+    </ul>
+    <ul class="rail kin" data-g tabindex="0" aria-label="Turtles and frogs" hidden>
+      <li><div><img loading="lazy" width="720" height="222" src="../media/life/jara.webp" alt=""></div><b>Softshell turtle</b><p>A flat, soft shell. It walks the bed, searching for food.</p></li>
+      <li><div><img loading="lazy" width="720" height="271" src="../media/life/namsaeng.webp" alt=""></div><b>Reeves' turtle</b><p>A protected turtle with three ridges on its shell. It lives by the sunken logs and in Upo Wetland.</p></li>
+      <li><div><img loading="lazy" width="720" height="133" src="../media/life/dorongnyong.webp" alt=""></div><b>Korean salamander</b><p>It walks the beds of clear streams, one foot after another.</p></li>
+      <li><div><img loading="lazy" width="720" height="125" src="../media/life/olchaengi.webp" alt=""></div><b>Tadpole</b><p>Young frogs that nibble algae near the bed, tails quivering.</p></li>
+    </ul>
   </div>
 </section>
 
-<section class="pale" id="carved" aria-labelledby="carved-title">
+<section class="clocks" id="carved" aria-labelledby="carved-title">
   <div class="head">
     <h2 id="carved-title">The time is carved in stone</h2>
-    <p>Instead of a clock pasted on top, the time follows the curves of the rocks, sand and wood in each scene. Drag it to a new place or resize it, and it is carved again to suit that spot. You can add the date, a calendar and up to 30 characters of your own. Available in Pro.</p>
+    <p>Instead of a clock pasted on top, the time follows the curves of the rocks, sand and wood in each scene. Drag it to a new place or resize it, and it is carved again to suit that spot. You can add the date, a calendar and up to 30 characters of your own.</p>
+    <div class="turn" id="clock-turn" hidden><button type="button" aria-label="Earlier carving">Back</button><button type="button" aria-label="Next carving">Next</button></div>
   </div>
-  <div class="pair">
-    <figure><img loading="lazy" width="1280" height="720" src="../media/clock/sand_en.webp" alt="13:05 and Apr 18 Saturday written in white sand"><figcaption>Written in the sand</figcaption></figure>
-    <figure><img loading="lazy" width="1280" height="720" src="../media/clock/log_en.webp" alt="09:24 and Jun 11 Thursday carved along a fallen trunk"><figcaption>Along a fallen tree</figcaption></figure>
-    <figure><img loading="lazy" width="1280" height="720" src="../media/clock/rock_en.webp" alt="11:52, the date and the words Take it slow carved into a smooth rock"><figcaption>Your own words under the time</figcaption></figure>
-    <figure><img loading="lazy" width="1280" height="720" src="../media/clock/month_en.webp" alt="Oct 24 carved into a rock beside an October calendar glowing in the water"><figcaption>The date on a rock and a calendar in the water</figcaption></figure>
+  <ul class="rail carved" id="carvings" tabindex="0" aria-label="Carved clocks and calendars">
+    <li><img loading="lazy" width="1280" height="720" src="../media/clock/log_en.webp" alt="09:24 and Jun 11 Thursday carved along a fallen trunk"><p>Along a fallen tree</p></li>
+    <li><img loading="lazy" width="1280" height="720" src="../media/clock/sand_en.webp" alt="13:05 and Apr 18 Saturday written in white sand"><p>Written in the sand</p></li>
+    <li><img loading="lazy" width="1280" height="720" src="../media/clock/rock_en.webp" alt="11:52, the date and the words Take it slow carved into a smooth rock"><p>Your own words under the time</p></li>
+    <li><img loading="lazy" width="1280" height="720" src="../media/clock/month_en.webp" alt="Oct 24 carved into a rock beside an October calendar glowing in the water"><p>The date on a rock and a calendar in the water</p></li>
+    <li><img loading="lazy" width="1280" height="720" src="../media/clock/water_en.webp" alt="21:34 and Jun 20 Saturday glowing in the water on a night of fireflies"><p>Glowing in open water</p></li>
+  </ul>
+</section>
+
+<section class="desk" aria-labelledby="desk-title">
+  <div class="screens" role="img" aria-label="A lotus pond stretching across two monitors"><i></i><i></i></div>
+  <div class="desk-words">
+    <h2 id="desk-title">More monitors, <br>a longer river</h2>
+    <dl>
+      <div><dt>One river</dt><dd>All your monitors join into a single river and the fish swim from one to the next. Or give each monitor its own.</dd></div>
+      <div><dt>A sound for every scene</dt><dd>Loud in the rapids, hushed in the ponds, different in every scene.</dd></div>
+      <div><dt>Your music</dt><dd>Play up to 100 of your own songs along with the water.</dd></div>
+      <div><dt>Feeding</dt><dd>Food drifts down as often as you choose, and the fish gather.</dd></div>
+    </dl>
   </div>
 </section>
 
-<section id="more" aria-labelledby="more-title">
+<section class="compare" id="editions" aria-labelledby="editions-title">
   <div class="head">
-    <h2 id="more-title">Light, monitors and sound</h2>
-    <p>Fit the river to your day and your desk.</p>
+    <h2 id="editions-title">Try Basic first, then move to Pro if you like it</h2>
+    <p>Both use the same installer. It starts as Basic, and a license key unlocks Pro right there.</p>
   </div>
-  <div class="pair">
-    <figure class="day"><img loading="lazy" width="2560" height="1100" src="../media/day.webp" alt="One view of a sandy river shown in 4 kinds of light"><figcaption><b>Light of the day</b> <span>Morning sun, midday sun, sunset glow and moonlight. Or let the light follow the clock.</span></figcaption></figure>
-    <figure><div class="screens" role="img" aria-label="A lotus pond stretching across two monitors"><i></i><i></i></div><figcaption><b>Several monitors</b> <span>Join them into a single river and the fish swim from one screen to the next. Or give each monitor its own.</span></figcaption></figure>
-  </div>
-  <dl class="trio">
-    <div><dt>Water sound</dt><dd>Loud in the rapids, hushed in the ponds, different in every scene.</dd></div>
-    <div><dt>Your music</dt><dd>Play up to 100 of your own songs along with the water.</dd></div>
-    <div><dt>Feeding</dt><dd>Food drifts down as often as you choose, and the fish gather.</dd></div>
-  </dl>
-</section>
-
-<section class="pale" id="editions" aria-labelledby="editions-title">
-  <div class="head">
-    <h2 id="editions-title">Basic and Pro</h2>
-    <p>Both use the same installer. It starts as Basic, and a license key unlocks Pro.</p>
-  </div>
-  <div class="pair plans">
-    <div id="download">
-      <h3>Basic</h3>
-      <p class="cost">Free</p>
-      <ul>
-        <li>1 scene, the clear mountain stream</li>
-        <li>16 fish: splendid dace, masu trout and minnows</li>
-        <li>Water sound and feeding</li>
-        <li>Several monitors, joined or separate</li>
-      </ul>
-      <div class="get">
-        <a data-os="mac" href="https://github.com/igomumugo/rivertropia-downloads/releases/download/v1.1/Rivertropia-mac-1.1.zip">Download for Mac</a>
-        <a data-os="win" href="https://github.com/igomumugo/rivertropia-downloads/releases/download/v1.1/Rivertropia-windows-1.1-setup.exe">Download for Windows</a>
-      </div>
+  <table>
+    <thead><tr><td></td><th scope="col">Basic</th><th scope="col">Pro</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Price</th><td>Free</td><td><s data-party hidden>KRW 19,000</s><span data-won>KRW 19,000</span>, once</td></tr>
+      <tr><th scope="row">Scenes</th><td>1, the clear mountain stream</td><td>All 42, changing on their own</td></tr>
+      <tr><th scope="row">Light</th><td>As the scene comes</td><td>Morning, midday, sunset, moonlight, or follow the clock</td></tr>
+      <tr><th scope="row">River life</th><td>16 fish: splendid dace, masu trout and minnows</td><td>60 kinds, as they live in each scene or as you choose</td></tr>
+      <tr><th scope="row">Natural habits</th><td>No</td><td>Yes</td></tr>
+      <tr><th scope="row">Carved clock and calendar</th><td>No</td><td>In rock, sand, wood or open water</td></tr>
+      <tr><th scope="row">A different setup per monitor</th><td>No</td><td>Yes</td></tr>
+      <tr><th scope="row">Your own music</th><td>No</td><td>Up to 100 songs</td></tr>
+      <tr><th scope="row">Joined monitors, water sound, feeding</th><td>Yes</td><td>Yes</td></tr>
+    </tbody>
+  </table>
+  <div class="download" id="download">
+    <h3>Download Basic</h3>
+    <p>No key needed. Before you buy Pro, please make sure it runs well on your computer.</p>
+    <div class="lines">
+      <a class="line" data-os="mac" href="https://github.com/igomumugo/rivertropia-downloads/releases/download/v1.1/Rivertropia-mac-1.1.zip"><b>Download for Mac</b><span>macOS 11 or later, Intel and Apple silicon</span></a>
+      <a class="line" data-os="win" href="https://github.com/igomumugo/rivertropia-downloads/releases/download/v1.1/Rivertropia-windows-1.1-setup.exe"><b>Download for Windows</b><span>64-bit Windows 10 or later</span></a>
     </div>
-    <div>
-      <h3>Pro</h3>
-      <p class="cost">KRW 19,000</p>
-      <ul>
-        <li>All 42 scenes, changing as often as you like</li>
-        <li>All 60 kinds of life, as they live in each scene or as you choose</li>
-        <li>Clock and calendar carved in rock, sand and wood</li>
-        <li>Light of the day and natural habits</li>
-        <li>100 songs of your own and a different setup for each monitor</li>
-      </ul>
-      <div class="get"><a class="mine" href="#order">Order Pro</a></div>
-    </div>
+    <p class="fine">The latest version is 1.1.</p>
+    <p>The <a href="guide/">user guide</a> shows how to install it and set it up.</p>
   </div>
-  <p class="fine">Before you buy Pro, install Basic and make sure it runs well on your computer. For macOS 11 or later and 64-bit Windows 10 or later. If Windows shows a warning, see <a href="guide/#warning">how to open it</a>.</p>
 </section>
 
 <section class="order" id="order" aria-labelledby="order-title">
-  <div class="head">
-    <h2 id="order-title">Order Pro</h2>
-    <p data-free="There is nothing to pay. We check your request and email you the key." data-sale="Send this form and we will email you the reduced amount and where to pay. Nothing is charged on this page.">Send this form and we will email you where to pay. Nothing is charged on this page.</p>
+  <div class="terms">
+    <h2 id="order-title" data-plain>Rivertropia Pro</h2>
+    <h2 class="any" data-name data-party hidden></h2>
+    <p class="won"><s data-party hidden>KRW 19,000</s> <b data-won>KRW 19,000</b></p>
+    <p class="count" data-count data-party aria-hidden="true" hidden></p>
+    <p class="once" id="until">Pay once and use it with no time limit.</p>
+    <ul>
+      <li>One key covers every Mac and Windows PC you own.</li>
+      <li>No time limit and no yearly fee.</li>
+      <li>You do not need to be online to unlock it or to run it.</li>
+      <li data-free="">Payment is a bank transfer in Korean won to an account in Korea. If you live elsewhere, please check that your bank can send one.</li>
+    </ul>
+    <h3 data-free="How it works" data-sale="How it works">How it works</h3>
+    <ol id="steps">
+      <li>Send the form.</li>
+      <li data-free="We check your request and email you the key." data-sale="You receive the reduced amount, account number and account holder by email.">You receive the amount, account number and account holder by email.</li>
+      <li data-free="">Once we confirm your payment, the key comes to the same address.</li>
+      <li>Enter your email and the key in the settings window and click <b>Unlock</b>.</li>
+    </ol>
+    <p class="help"><span data-free="If your key is taking a while,">If you have paid and your key is taking a while,</span> write to <a href="mailto:musiro@muse.ai?subject=Rivertropia%20key%20not%20received">musiro@muse.ai</a>.</p>
   </div>
-  <div class="apply">
-    <div class="terms">
-      <p class="any" id="party" hidden></p>
-      <p class="won"><s id="was" hidden>KRW 19,000</s> <b id="won">KRW 19,000</b></p>
-      <p id="until">Pay once and use it with no time limit.</p>
-      <h3>How it works</h3>
-      <ol id="steps">
-        <li>Send the form.</li>
-        <li data-free="We check your request and email you the key.">You receive the amount, account number and account holder by email.</li>
-        <li data-free="">Once we confirm your payment, the key comes to the same address.</li>
-        <li>Enter your email and the key in the settings window and click <b>Unlock</b>.</li>
-      </ol>
-      <h3>Good to know</h3>
-      <ul>
-        <li>One key covers every Mac and Windows PC you own. Sharing it with others is prohibited.</li>
-        <li data-free="">You can cancel at any time before you receive the key. After that, withdrawal and refunds follow Korea's E-Commerce Act.</li>
-        <li data-free="">Payment is a bank transfer in Korean won to an account in Korea. If you live elsewhere, please check that your bank can send one.</li>
-        <li><span data-free="If your key is taking a while,">If you have paid and your key is taking a while,</span> write to <a href="mailto:musiro@muse.ai?subject=Rivertropia%20key%20not%20received">musiro@muse.ai</a>.</li>
-      </ul>
-    </div>
-    <div class="paper">
+  <div class="paper">
     <noscript><p>Please turn on JavaScript to use the order form, or write to <a href="mailto:musiro@muse.ai?subject=Rivertropia%20question">musiro@muse.ai</a>.</p></noscript>
     <p id="shut" hidden>Orders are not open yet. If you have a question, write to <a href="mailto:musiro@muse.ai?subject=Rivertropia%20question">musiro@muse.ai</a>.</p>
-    <form id="form" data-to="https://script.google.com/macros/s/AKfycbzqaxIV0g6j98hgAhCgtY6xKVXKypvOsSZqlq_EcSXQC0Nh3cDfF72-eYJXHPVMbl8VsA/exec" aria-labelledby="order-title" novalidate hidden>
+    <form id="form" data-to="https://script.google.com/macros/s/AKfycbzqaxIV0g6j98hgAhCgtY6xKVXKypvOsSZqlq_EcSXQC0Nh3cDfF72-eYJXHPVMbl8VsA/exec" aria-labelledby="form-title" novalidate hidden>
+      <h3 id="form-title" data-free="Event order form" data-sale="Event order form">Pro order form</h3>
+      <p class="fine" data-free="There is nothing to pay. We check your request and email you the key." data-sale="Nothing is charged now. We will email you the reduced amount and where to pay.">Nothing is charged now. We will email you the amount and where to pay.</p>
       <div class="field">
         <label for="email">Email</label>
-        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required aria-describedby="email-hint email-error">
         <p class="hint" id="email-hint">Your key is made for this address and sent to it.</p>
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required aria-describedby="email-hint email-error">
         <p class="error" id="email-error"></p>
       </div>
       <div class="field">
@@ -360,27 +385,26 @@
       </div>
       <div class="field">
         <label for="name" data-free="Name">Payer name</label>
-        <input id="name" name="name" type="text" autocomplete="name" maxlength="40" required aria-describedby="name-hint name-error">
         <p class="hint" id="name-hint" data-free="We use this name to check your request.">The sender name on your bank transfer.</p>
+        <input id="name" name="name" type="text" autocomplete="name" maxlength="40" required aria-describedby="name-hint name-error">
         <p class="error" id="name-error"></p>
       </div>
       <fieldset class="field" aria-describedby="device-hint device-error">
-        <legend>Your computers</legend>
+        <legend>Your computers <span id="device-hint" data-free="choose both if you like">same price for both</span></legend>
         <div class="picks">
-          <label><input type="checkbox" name="device" value="mac"> Mac</label>
-          <label><input type="checkbox" name="device" value="win"> Windows</label>
+          <label><input type="checkbox" name="device" value="mac"><span>Mac</span></label>
+          <label><input type="checkbox" name="device" value="win"><span>Windows</span></label>
         </div>
-        <p class="hint" id="device-hint" data-free="You can choose both.">The price is the same for both.</p>
         <p class="error" id="device-error"></p>
       </fieldset>
-      <div class="field wide">
-        <label for="memo">Message (optional)</label>
+      <div class="field">
+        <label for="memo">Message <span>(optional)</span></label>
         <textarea id="memo" name="memo" rows="3" maxlength="1000" aria-describedby="memo-hint"></textarea>
         <p class="hint" id="memo-hint">If you have a question, we will answer it by email.</p>
       </div>
       <div class="trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-      <div class="field wide">
-        <label class="agree"><input type="checkbox" id="agree" name="agree" required aria-describedby="agree-error"> I agree to the collection and use of my personal information</label>
+      <div class="field agree">
+        <label><input type="checkbox" id="agree" name="agree" required aria-describedby="agree-error"><span>I agree to the collection and use of my personal information</span></label>
         <details><summary>What do you collect, and why?</summary>
           <dl>
             <dt>What we collect</dt><dd data-free="Email, name, your computers and your message">Email, payer name, your computers and your message</dd>
@@ -392,10 +416,8 @@
         </details>
         <p class="error" id="agree-error"></p>
       </div>
-      <div class="field wide">
-        <button type="submit" id="send" data-free="Apply for free" data-sale="Order at the event price">Send order</button>
-        <p class="status" id="status" role="status"></p>
-      </div>
+      <button class="buy" type="submit" id="send" data-free="Apply for free" data-sale="Order at the event price">Send order</button>
+      <p class="status" id="status" role="status"></p>
     </form>
     <div class="done" id="done" tabindex="-1" hidden>
       <h3 data-free="We received your request">We received your order</h3>
@@ -403,7 +425,19 @@
       <p id="done-text"></p>
       <p class="fine">If you cannot find the email, please check your spam folder.</p>
     </div>
-    </div>
+  </div>
+</section>
+
+<section class="ask" id="ask" aria-labelledby="ask-title">
+  <h2 id="ask-title">Common questions</h2>
+  <div>
+    <details><summary>I have several computers. Do I buy it once?</summary><p>Yes. The same key works on every Mac and Windows PC you own.</p></details>
+    <details><summary>Can I share my key with family or friends?</summary><p>No. A key is only for computers owned by the person who bought it. Sharing it with others is prohibited.</p></details>
+    <details><summary>Which computers does it run on?</summary><p>Macs with macOS 11 or later, both Intel and Apple silicon, and PCs with 64-bit Windows 10 or later. Before you buy Pro, install Basic and make sure it runs well.</p></details>
+    <details><summary>Windows shows a warning</summary><p>The Windows installer is not code-signed yet, so Windows may say it does not recognize the app. The <a href="guide/#warning">user guide</a> shows how to open it.</p></details>
+    <details><summary>Can I cancel or get a refund?</summary><p>You can cancel at any time before you receive the key. After that, withdrawal and refunds follow Korea's E-Commerce Act.</p></details>
+    <details><summary>What does it send over the internet?</summary><p>It does not use the internet while the screen saver is running. It only checks for a new version when you open the settings window, and you can turn that off.</p></details>
+    <details><summary>Where can I ask a question?</summary><p>Send questions, problems and ideas to <a href="mailto:musiro@muse.ai?subject=Rivertropia%20question">musiro@muse.ai</a>. The <a href="guide/#trouble">user guide</a> also covers common problems.</p></details>
   </div>
 </section>
 </main>
@@ -412,8 +446,9 @@
   <p>© 2026 MuMu. Copying, sharing, selling or modifying the artwork, motion or sound is prohibited.</p>
   <p class="ways"><a href="guide/">User guide</a> <a href="mailto:musiro@muse.ai?subject=Rivertropia%20question">Contact</a> <a href="#top">Back to top</a></p>
 </footer>
-<script src="../page.js?v=7419b1b7"></script>
-<script src="../more.js?v=8f2c0efd"></script>
-<script src="../order.js?v=ef19f990"></script>
+<div class="saver" id="saver" role="dialog" aria-modal="true" aria-label="Screen saver" tabindex="-1" hidden><p><span class="mouse">Move the mouse or press any key to go back</span><span class="touch">Tap the screen to go back</span></p></div>
+<script src="../page.js?v=83905286"></script>
+<script src="../more.js?v=6b592c5e"></script>
+<script src="../order.js?v=fed59beb"></script>
 </body>
 </html>

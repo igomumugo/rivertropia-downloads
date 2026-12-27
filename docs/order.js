@@ -26,23 +26,29 @@
 
   // ---- 이벤트. 열려 있는 동안만 값과 글이 바뀌고, 끝나면 처음으로 돌아옴
   let party = null, timer = 0, clock = null;
-  const parts = [...box.querySelectorAll('[data-free], [data-sale]')], usual = new Map(parts.map((el) => [el, el.textContent])), first = { won: $('won').textContent, until: $('until').textContent };
+  const all = (s) => [...document.querySelectorAll(s)], put = (s, text) => { for (const el of all(s)) el.textContent = text; };
+  const parts = all('[data-free], [data-sale]'), usual = new Map(parts.map((el) => [el, el.textContent])), first = { won: box.querySelector('[data-won]').textContent, until: $('until').textContent };
   const until = (ms) => { // 이벤트의 시각은 한국 시각. 다른 나라에서 보면 그렇다고 적음
     const far = new Date(ms).getTimezoneOffset() !== -540, v = {}; for (const q of new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(ms)) v[q.type] = +q.value;
     return en ? `until ${new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(ms)}${far ? ' (Korea time)' : ''}` : `${far ? '한국 시각으로 ' : ''}${v.month}월 ${v.day}일 ${v.hour}시${v.minute ? ` ${v.minute}분` : ''}까지`;
   };
   const dress = () => {
-    const kind = !party ? '' : party.price ? 'sale' : 'free';
-    for (const el of parts) { const t = kind ? el.dataset[kind] : undefined; el.hidden = t === ''; el.textContent = t || usual.get(el); } // 빈 글은 그 이벤트에 필요 없는 줄
-    $('party').hidden = !party; $('party').textContent = party ? by(party.name, party.en) : '';
-    $('was').hidden = !party; $('won').textContent = !party ? first.won : party.price ? won(party.price) : by('무료', 'Free');
+    const kind = !party ? '' : party.price ? 'sale' : 'free', cost = !party ? first.won : party.price ? won(party.price) : by('무료', 'Free'), name = party ? by(party.name, party.en.charAt(0).toUpperCase() + party.en.slice(1)) : '', when = party ? until(party.end) : '';
+    for (const el of parts) { const t = kind ? el.dataset[kind] : undefined; el.hidden = t === ''; el.textContent = (t || usual.get(el)).replace('{won}', cost); } // 빈 글은 그 이벤트에 필요 없는 줄
+    put('[data-name]', name); put('[data-won]', cost); put('[data-when]', party ? by(`프로 ${cost}, ${when}`, `Pro ${party.price ? cost : 'for free'}, ${when}`) : ''); put('[data-until]', party ? `${name}, ${when}` : '');
+    for (const el of all('[data-party]')) el.hidden = !party; for (const el of all('[data-plain]')) el.hidden = !!party; box.classList.toggle('on', !!party); // 이벤트 동안에는 제목 자리에 이벤트의 이름이 옴
     $('until').textContent = !party ? first.until : by(`${until(party.end)} 신청을 받습니다. 한 이메일에 한 번 신청할 수 있습니다.`, `Open ${until(party.end)}. One request per email address.`) + (party.left == null ? '' : by(` 남은 자리는 ${party.left}명입니다.`, ` ${party.left} ${party.left === 1 ? 'place' : 'places'} left.`));
-    const note = $('event-note'); if (note) { note.hidden = !party; note.firstElementChild.textContent = party ? by(`${party.name}: 프로 ${party.price ? won(party.price) : '무료'}, ${until(party.end)}`, `${party.en}: Pro ${party.price ? won(party.price) : 'free'} ${until(party.end)}`) : ''; }
   };
+  // 남은 시간. 화면 읽기 프로그램에는 초마다 바뀌는 숫자 대신 끝나는 날을 적은 글만 들려줌
+  const UNIT = en ? ['days', 'hours', 'min', 'sec'] : ['일', '시간', '분', '초'];
+  const dials = all('[data-count]').map((el) => { const cells = UNIT.map((u) => { const cell = document.createElement('span'), b = document.createElement('b'), t = document.createTextNode(u); cell.append(b, t); el.append(cell); return { cell, b, t }; }); el.append(by('남음', 'left')); return cells; });
+  const count = (sec) => { [Math.floor(sec / 86400), Math.floor(sec / 3600) % 24, Math.floor(sec / 60) % 60, sec % 60].forEach((n, i) => { for (const dial of dials) { // 하루가 남지 않으면 날은 감춤
+    const { cell, b, t } = dial[i], num = i > 1 ? String(n).padStart(2, '0') : String(n), unit = n === 1 ? UNIT[i].replace(/s$/, '') : UNIT[i]; cell.hidden = !i && !n; if (b.textContent !== num) b.textContent = num; if (t.data !== unit) t.data = unit;
+  } }); };
   const over = (why) => { clearTimeout(timer); party = null; dress(); status.textContent = why; };
   const ENDED = by('이벤트가 끝나 원래 가격의 신청서로 바뀌었습니다.', 'The event has ended, so this is the regular order form again.');
   // 컴퓨터가 잠든 동안 performance.now가 멈추는 브라우저가 있어, 컴퓨터의 시계로 잰 것과 견주어 더 많이 지난 쪽을 씀
-  const watch = () => { clearTimeout(timer); if (!party) return; const left = party.end - clock.now - Math.max(performance.now() - clock.born, Date.now() - clock.wall); if (left <= 0) over(form.hidden ? '' : ENDED); else timer = setTimeout(watch, Math.min(left, 3600000)); };
+  const watch = () => { clearTimeout(timer); if (!party) return; const left = party.end - clock.now - Math.max(performance.now() - clock.born, Date.now() - clock.wall); if (left <= 0) { over(form.hidden ? '' : ENDED); return; } count(Math.ceil(left / 1000)); timer = setTimeout(watch, left % 1000 || 1000); };
   document.addEventListener('visibilitychange', () => { if (!document.hidden) watch(); });
   const ask = async () => { // 이벤트가 있는지, 신청을 받고 있는지 물어봄. 대답을 못 받으면 보통 신청서로 둠
     try {

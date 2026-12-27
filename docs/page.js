@@ -9,7 +9,7 @@
 
   const en = document.documentElement.lang === 'en', [, base, mark = ''] = document.currentScript.src.match(/^(.*\/)[^/?]*(\?.*)?$/); // 영어판은 한 칸 아래 폴더에 있음
 
-  const river = document.querySelector('.river'), canvas = river.querySelector('canvas'), hold = river.querySelector('.hold');
+  const river = document.querySelector('.river'), canvas = river.querySelector('canvas');
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: false });
   if (!gl) return; // 그때는 뒤에 깔린 사진이 보임
   const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -93,15 +93,13 @@ void main(){
   };
   const ask = () => { if (!asked && seen) asked = requestAnimationFrame(draw); };
   const next = () => { fresh = true; ask(); film.requestVideoFrameCallback(next); };
-  const go = (on) => { moving = on; if (on) film.play().catch(() => { moving = false; name(); }); else film.pause(); name(); ask(); };
-  const name = () => { hold.textContent = moving ? (en ? 'Pause the river' : '강 멈추기') : (en ? 'Let it flow' : '강 흐르게 하기'); hold.hidden = false; };
+  const go = () => { moving = river.dataset.flow === 'on'; if (moving && seen) film.play().catch(() => {}); else film.pause(); ask(); }; // 흐르게 할지는 more.js가 river의 data-flow에 적음
 
   new ResizeObserver(() => { fit(); fresh = fresh || !film.requestVideoFrameCallback; ask(); }).observe(canvas);
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (!seen) film.pause(); else { if (moving) film.play().catch(() => {}); last = performance.now(); ask(); } }).observe(river);
-  hold.addEventListener('click', () => go(!moving));
-  still.addEventListener('change', () => go(!still.matches));
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (!seen) film.pause(); else { if (moving) film.play().catch(() => {}); last = performance.now(); ask(); } }).observe(canvas); // 화면 보호기가 켜지면 캔버스가 그쪽으로 옮겨 감
+  new MutationObserver(go).observe(river, { attributes: true, attributeFilter: ['data-flow'] });
   setInterval(() => { if (!document.hidden) ask(); }, 1000); // 멈춰 두어도 시각은 바뀜
   Promise.all([document.fonts.load('900 100px "River Stone"', '0123456789:월일요JanSunday'), new Promise((r) => { film.addEventListener('loadeddata', r, { once: true }); film.load(); })]).then(() => {
-    ready = true; told = ''; if (film.requestVideoFrameCallback) film.requestVideoFrameCallback(next); go(!still.matches);
+    ready = true; told = ''; if (film.requestVideoFrameCallback) film.requestVideoFrameCallback(next); go(); river.dataset.ready = '1'; river.dispatchEvent(new Event('ready'));
   });
 })();

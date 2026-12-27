@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rivertropia, 한국의 계곡과 강을 담은 화면 보호기</title>
 <meta name="description" content="자리를 비우면 한국의 계곡과 강이 흐르는 맥과 윈도우용 화면 보호기. 배경 42곳, 민물 생물 60종.">
-<meta name="theme-color" content="#0b5f8f">
+<meta name="theme-color" content="#0a505c">
 <link rel="canonical" href="https://igomumugo.github.io/rivertropia-downloads/">
 <link rel="alternate" hreflang="ko" href="https://igomumugo.github.io/rivertropia-downloads/">
 <link rel="alternate" hreflang="en" href="https://igomumugo.github.io/rivertropia-downloads/en/">
@@ -14,11 +14,12 @@
 <meta property="og:description" content="자리를 비우면 한국의 계곡과 강이 흐르는 맥과 윈도우용 화면 보호기. 배경 42곳, 민물 생물 60종.">
 <meta property="og:image" content="https://igomumugo.github.io/rivertropia-downloads/media/hero.jpg">
 <meta property="og:url" content="https://igomumugo.github.io/rivertropia-downloads/">
-<link rel="preload" href="fonts/stone.woff2?v=1c2e0f2c" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/text-700.woff2?v=f6be87af" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/stone.woff2?v=3ffeb500" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/display-300.woff2?v=b5f7e95c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/text-700.woff2?v=839fec11" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="media/icon.png" type="image/png">
-<link rel="stylesheet" href="page.css?v=0e442062">
-<noscript><style>.home header { position: absolute; } .tabs { display: none; } ul[data-g][hidden] { display: grid !important; }</style></noscript>
+<link rel="stylesheet" href="page.css?v=8f62db84">
+<noscript><style>.home header { position: absolute; } .tabs, .turn, .day input, .day-words label { display: none; } ul[data-g][hidden] { display: flex !important; }</style></noscript>
 </head>
 <body class="home" id="top">
 <a class="skip" href="#first">본문으로 건너뛰기</a>
@@ -43,313 +44,338 @@
         <a href="en/" lang="en" hreflang="en">English</a>
       </div>
     </details>
+    <a class="buy" href="#order">구매신청</a>
   </header>
 <main id="first">
 
 <section class="river" aria-labelledby="hello">
   <canvas role="img" aria-label="자갈이 깔린 여울의 물속. 피라미 떼가 지나가고, 큰 바위에 지금 시각과 날짜가 새겨져 있습니다."></canvas>
+  <video class="fill" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" hidden></video>
+  <video class="fill" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" hidden></video>
+  <a class="note" href="#order" hidden data-party>
+    <strong class="any" data-name></strong>
+    <span data-when></span>
+    <em class="count" data-count aria-hidden="true"></em>
+  </a>
   <div class="hello">
     <h1 id="hello">자리를 비우면, <br>강이 흐릅니다</h1>
-    <p>한국의 계곡과 강 42곳을 담은 화면 보호기</p>
-    <div class="get">
-        <a data-os="mac" href="https://github.com/igomumugo/rivertropia-downloads/releases/download/v1.1/Rivertropia-mac-1.1.zip">맥용 내려받기</a>
-        <a data-os="win" href="https://github.com/igomumugo/rivertropia-downloads/releases/download/v1.1/Rivertropia-windows-1.1-setup.exe">윈도우용 내려받기</a>
-      </div>
-    <p class="fine">일반용은 무료, 프로는 19,000원입니다.</p>
-    <p class="fine any" id="event-note" hidden><a href="#order"></a></p>
+    <p>한국의 계곡과 강 42곳을 담은 물속 화면 보호기입니다. <br>맥과 윈도우에서 씁니다.</p>
+    <div class="acts">
+      <a class="buy" href="#order">프로 구매신청</a>
+      <a class="plain" href="#download">일반용 내려받기</a>
+      <button type="button" class="play" id="film-go" hidden>소개 영상 보기</button>
+    </div>
   </div>
-  <button class="hold" type="button" hidden>강 멈추기</button>
+  <div class="dock">
+    <div class="places" role="radiogroup" aria-label="첫 화면의 물속 고르기">
+      <label class="pick"><input type="radio" name="place" value="riffle" checked><img loading="lazy" width="480" height="270" src="media/rivers/riffle-s.webp" alt=""><span>자갈 여울</span></label>
+      <label class="pick"><input type="radio" name="place" value="falls"><img loading="lazy" width="480" height="270" src="media/rivers/falls-s.webp" alt=""><span>폭포 아래 소</span></label>
+      <label class="pick"><input type="radio" name="place" value="lotus"><img loading="lazy" width="480" height="270" src="media/rivers/lotus-s.webp" alt=""><span>연꽃 연못</span></label>
+      <label class="pick"><input type="radio" name="place" value="maple"><img loading="lazy" width="480" height="270" src="media/rivers/maple-s.webp" alt=""><span>단풍 계곡</span></label>
+      <label class="pick"><input type="radio" name="place" value="sunset"><img loading="lazy" width="480" height="270" src="media/rivers/sunset-s.webp" alt=""><span>노을 든 강</span></label>
+    </div>
+    <div class="say" id="say" aria-live="polite">
+      <p data-for="riffle"><strong>피라미</strong> 여울에서 가장 큰 떼를 이룹니다. 큰 물고기가 다가오면 흩어졌다가 다시 모입니다.</p>
+      <p data-for="falls" hidden><strong>산천어</strong> 폭포 아래 찬물에서 저마다 자리를 잡고, 떠내려오는 먹이를 톡 나가 받아먹습니다.</p>
+      <p data-for="lotus" hidden><strong>가물치</strong> 뱀 같은 무늬를 두르고 물풀 곁에 떠 있다가 천천히 옮겨 갑니다. 작은 물고기는 멀리 비켜 다닙니다.</p>
+      <p data-for="maple" hidden><strong>참갈겨니</strong> 한국에만 사는 물고기입니다. 굵은 검은 띠를 두르고 단풍잎 아래를 떼 지어 다닙니다.</p>
+      <p data-for="sunset" hidden><strong>잉어</strong> 수염 두 쌍으로 바닥을 더듬으며 느긋하게 다니다가, 내려가 모래를 뒤적입니다.</p>
+    </div>
+  </div>
+  <div class="foot">
+    <p id="rest-line" hidden>손을 잠시 멈추면 이 페이지에도 강이 켜집니다. <button type="button" class="text" id="rest-now">지금 켜기</button></p>
+    <button type="button" class="text" id="hold" hidden>영상 멈추기</button>
+  </div>
 </section>
 
-<section id="rivers" aria-labelledby="rivers-title">
-  <div class="head">
-    <h2 id="rivers-title">42곳의 물속 풍경</h2>
-    <p>골짜기의 여울에서 늪과 강어귀까지, 배경마다 물살과 물소리, 사는 식구가 다릅니다.</p>
+<section class="film" aria-labelledby="film-title">
+  <div class="head wide">
+    <h2 id="film-title">켜 두면 이렇게 흐릅니다</h2>
+    <p>이 페이지의 영상과 사진은 모두 Rivertropia가 그린 화면을 그대로 담은 것입니다. 배경 42곳을 5초씩, 저마다 다른 물소리와 함께 3분 30초 동안 둘러봅니다.</p>
   </div>
   <figure class="tour" data-order="brook mossy falls jade slab fallen shade sandspring sunwood blossom willowbud shower maple leafpool icy riffle rapids ribbon sandbar cliffpool ferry stones roots reedmouth sunkenlog lotus waterlily waterweed reedstems dumbeong euryale mareum seomjin upo namdae naerin hantan bonghwa dawnmist sunset moonlit firefly">
     <div>
-      <video controls playsinline preload="none" width="1920" height="1080" poster="media/tour.webp" aria-label="배경 42곳을 차례로 보여 주는 소개 영상">
+      <video id="film" controls playsinline preload="none" width="1920" height="1080" poster="media/tour.webp" aria-label="배경 42곳을 차례로 보여 주는 소개 영상">
         <source media="(max-width: 48rem)" src="media/tour-small.mp4" type="video/mp4">
         <source src="media/tour.mp4" type="video/mp4">
       </video>
-      <button class="press" type="button" hidden>영상으로 둘러보기</button>
+      <button class="start" id="film-start" type="button" aria-label="소개 영상 재생" hidden></button>
     </div>
-    <figcaption><b>42곳을 한 편에</b> <span>배경마다 5초씩, 물소리와 함께 3분 30초 동안 이어집니다.</span></figcaption>
+    <figcaption><b>42곳을 한 편에</b> <span>영상을 틀면 지금 보이는 곳의 이름과 식구가 여기에 나옵니다.</span></figcaption>
   </figure>
-  <div class="tabs" role="group" aria-label="배경의 갈래">
-    <button type="button" aria-pressed="true">계곡</button>
-    <button type="button" aria-pressed="false">철마다</button>
-    <button type="button" aria-pressed="false">강</button>
-    <button type="button" aria-pressed="false">늪과 연못</button>
-    <button type="button" aria-pressed="false">이름난 물</button>
-    <button type="button" aria-pressed="false">밤과 빛</button>
-  </div>
-  <figure class="scene">
-    <div><img width="1600" height="900" src="media/rivers/brook.webp" alt=""></div>
-    <figcaption aria-live="polite"><b>맑은 계곡</b> <span>흐르는 물살. 쉬리, 산천어, 버들치, 가재, 다슬기가 삽니다</span></figcaption>
-  </figure>
-  <ul class="thumbs" data-g aria-label="계곡">
-    <li><a href="media/rivers/brook.webp" data-who="흐르는 물살. 쉬리, 산천어, 버들치, 가재, 다슬기가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/brook-s.webp" alt=""><span>맑은 계곡</span></a></li>
-    <li><a href="media/rivers/mossy.webp" data-who="흐르는 물살. 열목어, 금강모치, 버들치, 둑중개, 가재, 도롱뇽 외 2종이 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/mossy-s.webp" alt=""><span>이끼 바위 골짜기</span></a></li>
-    <li><a href="media/rivers/falls.webp" data-who="느린 물살. 산천어, 버들치, 꺽지, 가재, 다슬기가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/falls-s.webp" alt=""><span>폭포 아래 소</span></a></li>
-    <li><a href="media/rivers/jade.webp" data-who="고인 물. 산천어, 열목어, 연준모치, 둑중개, 도롱뇽, 다슬기, 날도래 애벌레가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/jade-s.webp" alt=""><span>옥빛 용소</span></a></li>
-    <li><a href="media/rivers/slab.webp" data-who="빠른 물살. 피라미, 꺽지, 쉬리, 배가사리, 밀어, 다슬기가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/slab-s.webp" alt=""><span>너럭바위 물길</span></a></li>
-    <li><a href="media/rivers/fallen.webp" data-who="흐르는 물살. 산천어, 연준모치, 둑중개, 꺽지, 가재, 다슬기, 날도래 애벌레가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/fallen-s.webp" alt=""><span>쓰러진 나무 계곡</span></a></li>
-    <li><a href="media/rivers/shade.webp" data-who="흐르는 물살. 꺽지, 퉁가리, 둑중개, 산천어, 버들치, 가재, 다슬기가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/shade-s.webp" alt=""><span>큰 바위 그늘</span></a></li>
-    <li><a href="media/rivers/sandspring.webp" data-who="고인 물. 금강모치, 산천어, 연준모치, 참종개, 옆새우, 도롱뇽이 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/sandspring-s.webp" alt=""><span>모래가 솟는 샘</span></a></li>
-    <li><a href="media/rivers/sunwood.webp" data-who="흐르는 물살. 참갈겨니, 돌고기, 꺽지, 가재, 옆새우, 다슬기가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/sunwood-s.webp" alt=""><span>햇살 드는 숲 계곡</span></a></li>
-  </ul>
-  <ul class="thumbs" data-g aria-label="철마다" hidden>
-    <li><a href="media/rivers/blossom.webp" data-who="흐르는 물살. 참갈겨니, 돌고기, 버들치, 꺽지, 다슬기가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/blossom-s.webp" alt=""><span>산벚꽃 계곡</span></a></li>
-    <li><a href="media/rivers/willowbud.webp" data-who="흐르는 물살. 올챙이, 꺽지, 버들치, 밀어, 도롱뇽, 날도래 애벌레, 옆새우가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/willowbud-s.webp" alt=""><span>버들개지 봄 개울</span></a></li>
-    <li><a href="media/rivers/shower.webp" data-who="흐르는 물살. 참갈겨니, 꺽지, 버들치, 돌고기, 가재, 다슬기가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/shower-s.webp" alt=""><span>여름 소나기</span></a></li>
-    <li><a href="media/rivers/maple.webp" data-who="흐르는 물살. 참갈겨니, 쉬리, 어름치, 쏘가리, 가재, 다슬기가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/maple-s.webp" alt=""><span>단풍 계곡</span></a></li>
-    <li><a href="media/rivers/leafpool.webp" data-who="고인 물. 버들치, 산천어, 참갈겨니, 가재, 옆새우, 날도래 애벌레가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/leafpool-s.webp" alt=""><span>낙엽 쌓인 소</span></a></li>
-    <li><a href="media/rivers/icy.webp" data-who="느린 물살. 빙어, 열목어, 금강모치, 가재, 옆새우, 다슬기, 날도래 애벌레가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/icy-s.webp" alt=""><span>얼음 밑 겨울 계곡</span></a></li>
-  </ul>
-  <ul class="thumbs" data-g aria-label="강" hidden>
-    <li><a href="media/rivers/riffle.webp" data-who="빠른 물살. 피라미, 쏘가리, 은어, 쉬리, 돌고기, 다슬기가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/riffle-s.webp" alt=""><span>자갈 여울</span></a></li>
-    <li><a href="media/rivers/rapids.webp" data-who="빠른 물살. 배가사리, 쉬리, 은어, 퉁가리, 꺽지, 다슬기가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/rapids-s.webp" alt=""><span>물살 센 여울목</span></a></li>
-    <li><a href="media/rivers/sandbar.webp" data-who="느린 물살. 피라미, 메기, 모래무지, 붕어, 말조개, 줄새우, 자라가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/sandbar-s.webp" alt=""><span>모래 강</span></a></li>
-    <li><a href="media/rivers/cliffpool.webp" data-who="고인 물. 쏘가리, 황쏘가리, 누치, 어름치, 잉어, 다슬기가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/cliffpool-s.webp" alt=""><span>절벽 아래 깊은 소</span></a></li>
-    <li><a href="media/rivers/stones.webp" data-who="흐르는 물살. 황어, 꺽지, 피라미, 밀어, 참종개, 재첩, 다슬기가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/stones-s.webp" alt=""><span>돌다리 아래</span></a></li>
-    <li><a href="media/rivers/roots.webp" data-who="느린 물살. 각시붕어, 메기, 붕어, 돌고기, 줄새우, 징거미새우, 말조개가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/roots-s.webp" alt=""><span>버드나무 뿌리</span></a></li>
-    <li><a href="media/rivers/ferry.webp" data-who="느린 물살. 누치, 피라미, 쏘가리, 자라, 참게, 징거미새우, 말조개가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/ferry-s.webp" alt=""><span>나룻배 아래</span></a></li>
-    <li><a href="media/rivers/ribbon.webp" data-who="흐르는 물살. 피라미, 쏘가리, 모래무지, 각시붕어, 징거미새우, 재첩이 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/ribbon-s.webp" alt=""><span>나사말이 눕는 강</span></a></li>
-    <li><a href="media/rivers/reedmouth.webp" data-who="느린 물살. 연어, 뱀장어, 큰가시고기, 빙어, 밀어, 참게, 재첩이 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/reedmouth-s.webp" alt=""><span>갈대 강어귀</span></a></li>
-  </ul>
-  <ul class="thumbs" data-g aria-label="늪과 연못" hidden>
-    <li><a href="media/rivers/lotus.webp" data-who="고인 물. 붕어, 가물치, 버들붕어, 물방개, 줄새우, 말조개, 자라가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/lotus-s.webp" alt=""><span>연꽃 연못</span></a></li>
-    <li><a href="media/rivers/waterlily.webp" data-who="고인 물. 송사리, 가물치, 묵납자루, 붕어, 꼬마줄물방개, 송장헤엄치게 외 2종이 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/waterlily-s.webp" alt=""><span>수련 연못</span></a></li>
-    <li><a href="media/rivers/euryale.webp" data-who="고인 물. 묵납자루, 각시붕어, 가물치, 물땡땡이, 게아재비, 논우렁이 외 2종이 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/euryale-s.webp" alt=""><span>가시연 늪</span></a></li>
-    <li><a href="media/rivers/waterweed.webp" data-who="고인 물. 각시붕어, 가물치, 버들붕어, 붕어, 물방개, 줄새우 외 2종이 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/waterweed-s.webp" alt=""><span>검정말 숲</span></a></li>
-    <li><a href="media/rivers/mareum.webp" data-who="고인 물. 송사리, 가물치, 줄납자루, 잉어, 송장헤엄치게, 물자라 외 3종이 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/mareum-s.webp" alt=""><span>마름 덮인 늪</span></a></li>
-    <li><a href="media/rivers/sunkenlog.webp" data-who="고인 물. 메기, 동자개, 붕어, 물땡땡이, 남생이, 잠자리 애벌레 외 2종이 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/sunkenlog-s.webp" alt=""><span>물에 잠긴 통나무</span></a></li>
-    <li><a href="media/rivers/reedstems.webp" data-who="고인 물. 줄납자루, 가물치, 미꾸리, 물땡땡이, 물장군, 논우렁이, 말조개가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/reedstems-s.webp" alt=""><span>갈대 줄기 숲</span></a></li>
-    <li><a href="media/rivers/dumbeong.webp" data-who="고인 물. 송사리, 메기, 미꾸리, 올챙이, 물땡땡이, 물자라 외 5종이 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/dumbeong-s.webp" alt=""><span>논 옆 둠벙</span></a></li>
-  </ul>
-  <ul class="thumbs" data-g aria-label="이름난 물" hidden>
-    <li><a href="media/rivers/seomjin.webp" data-who="흐르는 물살. 피라미, 모래무지, 누치, 뱀장어, 참게, 재첩이 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/seomjin-s.webp" alt=""><span>섬진강</span></a></li>
-    <li><a href="media/rivers/upo.webp" data-who="고인 물. 잉어, 줄납자루, 묵납자루, 가물치, 꼬마줄물방개, 남생이 외 4종이 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/upo-s.webp" alt=""><span>우포늪</span></a></li>
-    <li><a href="media/rivers/hantan.webp" data-who="흐르는 물살. 묵납자루, 어름치, 돌고기, 꺽지, 메기, 퉁가리 외 2종이 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/hantan-s.webp" alt=""><span>한탄강</span></a></li>
-    <li><a href="media/rivers/namdae.webp" data-who="흐르는 물살. 연어, 황어, 은어, 큰가시고기, 뱀장어, 참게, 재첩이 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/namdae-s.webp" alt=""><span>양양 남대천</span></a></li>
-    <li><a href="media/rivers/naerin.webp" data-who="빠른 물살. 어름치, 금강모치, 참갈겨니, 쏘가리, 둑중개, 가재, 다슬기가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/naerin-s.webp" alt=""><span>내린천</span></a></li>
-    <li><a href="media/rivers/bonghwa.webp" data-who="흐르는 물살. 열목어, 금강모치, 연준모치, 둑중개, 가재, 다슬기 외 2종이 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/bonghwa-s.webp" alt=""><span>봉화 열목어 계곡</span></a></li>
-  </ul>
-  <ul class="thumbs" data-g aria-label="밤과 빛" hidden>
-    <li><a href="media/rivers/moonlit.webp" data-who="느린 물살. 쏘가리, 어름치, 붕어, 돌고기, 가재, 줄새우, 다슬기가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/moonlit-s.webp" alt=""><span>달빛 강</span></a></li>
-    <li><a href="media/rivers/firefly.webp" data-who="느린 물살. 버들치, 꺽지, 동자개, 미꾸리, 밀어, 가재, 다슬기가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/firefly-s.webp" alt=""><span>반딧불이 개울</span></a></li>
-    <li><a href="media/rivers/dawnmist.webp" data-who="느린 물살. 잉어, 가물치, 줄납자루, 붕어, 동자개, 재첩, 줄새우가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/dawnmist-s.webp" alt=""><span>물안개 낀 새벽 강</span></a></li>
-    <li><a href="media/rivers/sunset.webp" data-who="느린 물살. 잉어, 누치, 피라미, 뱀장어, 징거미새우, 재첩이 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/sunset-s.webp" alt=""><span>노을 든 강</span></a></li>
-  </ul>
-  <p class="fine">사진은 모두 앱이 그린 화면입니다. 이름난 물 6곳은 그곳의 느낌을 살려 그렸고, 실제 자리를 그대로 옮긴 것은 아닙니다.</p>
 </section>
 
-<section class="pale" id="life" aria-labelledby="life-title">
-  <div class="head">
-    <h2 id="life-title">한국의 민물에 사는 60종</h2>
-    <p>물고기 37종과 곤충, 새우, 조개, 거북까지 모두 우리나라의 물에 사는 생물입니다.</p>
+<section class="rivers" id="rivers" aria-labelledby="rivers-title">
+  <div class="head wide">
+    <h2 id="rivers-title">물속 42곳 가운데 골라 켭니다</h2>
+    <p>골짜기의 여울에서 늪과 강어귀까지, 곳마다 물살과 물소리가 다릅니다. 몇 분마다, 또는 켤 때마다 다른 곳으로 바뀌게 할 수도 있습니다. 이름난 물 6곳은 실제 자리를 그대로 옮기지 않고 그곳의 느낌을 살려 그렸습니다.</p>
   </div>
-  <div class="tabs" role="group" aria-label="생물의 갈래">
-    <button type="button" aria-pressed="true">계곡 물고기</button>
-    <button type="button" aria-pressed="false">강 물고기</button>
-    <button type="button" aria-pressed="false">강어귀 물고기</button>
-    <button type="button" aria-pressed="false">연못 물고기</button>
-    <button type="button" aria-pressed="false">물속 곤충</button>
-    <button type="button" aria-pressed="false">새우와 조개</button>
-    <button type="button" aria-pressed="false">거북과 개구리</button>
+  <div class="stage">
+    <div class="view" id="view"><img loading="lazy" width="1600" height="900" src="media/rivers/brook.webp" alt=""></div>
+    <div class="now">
+      <p id="now" aria-live="polite"><strong>맑은 계곡</strong> <span>흐르는 물살. 쉬리, 산천어, 버들치, 가재, 다슬기가 삽니다</span></p>
+      <div class="turn" id="river-turn" hidden><button type="button" aria-label="앞의 배경들 보기">이전</button><button type="button" aria-label="다음 배경들 보기">다음</button></div>
+    </div>
+    <div class="strip" id="strip" role="radiogroup" aria-label="배경 고르기">
+      <label class="pick"><input type="radio" name="river" value="brook" data-who="흐르는 물살. 쉬리, 산천어, 버들치, 가재, 다슬기가 삽니다" checked><img loading="lazy" width="480" height="270" src="media/rivers/brook-s.webp" alt=""><span>맑은 계곡</span></label>
+      <label class="pick"><input type="radio" name="river" value="mossy" data-who="흐르는 물살. 열목어, 금강모치, 버들치, 둑중개, 가재, 도롱뇽 외 2종이 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/mossy-s.webp" alt=""><span>이끼 바위 골짜기</span></label>
+      <label class="pick"><input type="radio" name="river" value="falls" data-who="느린 물살. 산천어, 버들치, 꺽지, 가재, 다슬기가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/falls-s.webp" alt=""><span>폭포 아래 소</span></label>
+      <label class="pick"><input type="radio" name="river" value="jade" data-who="고인 물. 산천어, 열목어, 연준모치, 둑중개, 도롱뇽, 다슬기, 날도래 애벌레가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/jade-s.webp" alt=""><span>옥빛 용소</span></label>
+      <label class="pick"><input type="radio" name="river" value="slab" data-who="빠른 물살. 피라미, 꺽지, 쉬리, 배가사리, 밀어, 다슬기가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/slab-s.webp" alt=""><span>너럭바위 물길</span></label>
+      <label class="pick"><input type="radio" name="river" value="fallen" data-who="흐르는 물살. 산천어, 연준모치, 둑중개, 꺽지, 가재, 다슬기, 날도래 애벌레가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/fallen-s.webp" alt=""><span>쓰러진 나무 계곡</span></label>
+      <label class="pick"><input type="radio" name="river" value="shade" data-who="흐르는 물살. 꺽지, 퉁가리, 둑중개, 산천어, 버들치, 가재, 다슬기가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/shade-s.webp" alt=""><span>큰 바위 그늘</span></label>
+      <label class="pick"><input type="radio" name="river" value="sandspring" data-who="고인 물. 금강모치, 산천어, 연준모치, 참종개, 옆새우, 도롱뇽이 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/sandspring-s.webp" alt=""><span>모래가 솟는 샘</span></label>
+      <label class="pick"><input type="radio" name="river" value="sunwood" data-who="흐르는 물살. 참갈겨니, 돌고기, 꺽지, 가재, 옆새우, 다슬기가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/sunwood-s.webp" alt=""><span>햇살 드는 숲 계곡</span></label>
+      <label class="pick"><input type="radio" name="river" value="blossom" data-who="흐르는 물살. 참갈겨니, 돌고기, 버들치, 꺽지, 다슬기가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/blossom-s.webp" alt=""><span>산벚꽃 계곡</span></label>
+      <label class="pick"><input type="radio" name="river" value="willowbud" data-who="흐르는 물살. 올챙이, 꺽지, 버들치, 밀어, 도롱뇽, 날도래 애벌레, 옆새우가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/willowbud-s.webp" alt=""><span>버들개지 봄 개울</span></label>
+      <label class="pick"><input type="radio" name="river" value="shower" data-who="흐르는 물살. 참갈겨니, 꺽지, 버들치, 돌고기, 가재, 다슬기가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/shower-s.webp" alt=""><span>여름 소나기</span></label>
+      <label class="pick"><input type="radio" name="river" value="maple" data-who="흐르는 물살. 참갈겨니, 쉬리, 어름치, 쏘가리, 가재, 다슬기가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/maple-s.webp" alt=""><span>단풍 계곡</span></label>
+      <label class="pick"><input type="radio" name="river" value="leafpool" data-who="고인 물. 버들치, 산천어, 참갈겨니, 가재, 옆새우, 날도래 애벌레가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/leafpool-s.webp" alt=""><span>낙엽 쌓인 소</span></label>
+      <label class="pick"><input type="radio" name="river" value="icy" data-who="느린 물살. 빙어, 열목어, 금강모치, 가재, 옆새우, 다슬기, 날도래 애벌레가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/icy-s.webp" alt=""><span>얼음 밑 겨울 계곡</span></label>
+      <label class="pick"><input type="radio" name="river" value="riffle" data-who="빠른 물살. 피라미, 쏘가리, 은어, 쉬리, 돌고기, 다슬기가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/riffle-s.webp" alt=""><span>자갈 여울</span></label>
+      <label class="pick"><input type="radio" name="river" value="rapids" data-who="빠른 물살. 배가사리, 쉬리, 은어, 퉁가리, 꺽지, 다슬기가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/rapids-s.webp" alt=""><span>물살 센 여울목</span></label>
+      <label class="pick"><input type="radio" name="river" value="sandbar" data-who="느린 물살. 피라미, 메기, 모래무지, 붕어, 말조개, 줄새우, 자라가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/sandbar-s.webp" alt=""><span>모래 강</span></label>
+      <label class="pick"><input type="radio" name="river" value="cliffpool" data-who="고인 물. 쏘가리, 황쏘가리, 누치, 어름치, 잉어, 다슬기가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/cliffpool-s.webp" alt=""><span>절벽 아래 깊은 소</span></label>
+      <label class="pick"><input type="radio" name="river" value="stones" data-who="흐르는 물살. 황어, 꺽지, 피라미, 밀어, 참종개, 재첩, 다슬기가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/stones-s.webp" alt=""><span>돌다리 아래</span></label>
+      <label class="pick"><input type="radio" name="river" value="roots" data-who="느린 물살. 각시붕어, 메기, 붕어, 돌고기, 줄새우, 징거미새우, 말조개가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/roots-s.webp" alt=""><span>버드나무 뿌리</span></label>
+      <label class="pick"><input type="radio" name="river" value="ferry" data-who="느린 물살. 누치, 피라미, 쏘가리, 자라, 참게, 징거미새우, 말조개가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/ferry-s.webp" alt=""><span>나룻배 아래</span></label>
+      <label class="pick"><input type="radio" name="river" value="ribbon" data-who="흐르는 물살. 피라미, 쏘가리, 모래무지, 각시붕어, 징거미새우, 재첩이 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/ribbon-s.webp" alt=""><span>나사말이 눕는 강</span></label>
+      <label class="pick"><input type="radio" name="river" value="reedmouth" data-who="느린 물살. 연어, 뱀장어, 큰가시고기, 빙어, 밀어, 참게, 재첩이 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/reedmouth-s.webp" alt=""><span>갈대 강어귀</span></label>
+      <label class="pick"><input type="radio" name="river" value="lotus" data-who="고인 물. 붕어, 가물치, 버들붕어, 물방개, 줄새우, 말조개, 자라가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/lotus-s.webp" alt=""><span>연꽃 연못</span></label>
+      <label class="pick"><input type="radio" name="river" value="waterlily" data-who="고인 물. 송사리, 가물치, 묵납자루, 붕어, 꼬마줄물방개, 송장헤엄치게 외 2종이 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/waterlily-s.webp" alt=""><span>수련 연못</span></label>
+      <label class="pick"><input type="radio" name="river" value="euryale" data-who="고인 물. 묵납자루, 각시붕어, 가물치, 물땡땡이, 게아재비, 논우렁이 외 2종이 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/euryale-s.webp" alt=""><span>가시연 늪</span></label>
+      <label class="pick"><input type="radio" name="river" value="waterweed" data-who="고인 물. 각시붕어, 가물치, 버들붕어, 붕어, 물방개, 줄새우 외 2종이 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/waterweed-s.webp" alt=""><span>검정말 숲</span></label>
+      <label class="pick"><input type="radio" name="river" value="mareum" data-who="고인 물. 송사리, 가물치, 줄납자루, 잉어, 송장헤엄치게, 물자라 외 3종이 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/mareum-s.webp" alt=""><span>마름 덮인 늪</span></label>
+      <label class="pick"><input type="radio" name="river" value="sunkenlog" data-who="고인 물. 메기, 동자개, 붕어, 물땡땡이, 남생이, 잠자리 애벌레 외 2종이 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/sunkenlog-s.webp" alt=""><span>물에 잠긴 통나무</span></label>
+      <label class="pick"><input type="radio" name="river" value="reedstems" data-who="고인 물. 줄납자루, 가물치, 미꾸리, 물땡땡이, 물장군, 논우렁이, 말조개가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/reedstems-s.webp" alt=""><span>갈대 줄기 숲</span></label>
+      <label class="pick"><input type="radio" name="river" value="dumbeong" data-who="고인 물. 송사리, 메기, 미꾸리, 올챙이, 물땡땡이, 물자라 외 5종이 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/dumbeong-s.webp" alt=""><span>논 옆 둠벙</span></label>
+      <label class="pick"><input type="radio" name="river" value="seomjin" data-who="흐르는 물살. 피라미, 모래무지, 누치, 뱀장어, 참게, 재첩이 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/seomjin-s.webp" alt=""><span>섬진강</span></label>
+      <label class="pick"><input type="radio" name="river" value="upo" data-who="고인 물. 잉어, 줄납자루, 묵납자루, 가물치, 꼬마줄물방개, 남생이 외 4종이 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/upo-s.webp" alt=""><span>우포늪</span></label>
+      <label class="pick"><input type="radio" name="river" value="hantan" data-who="흐르는 물살. 묵납자루, 어름치, 돌고기, 꺽지, 메기, 퉁가리 외 2종이 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/hantan-s.webp" alt=""><span>한탄강</span></label>
+      <label class="pick"><input type="radio" name="river" value="namdae" data-who="흐르는 물살. 연어, 황어, 은어, 큰가시고기, 뱀장어, 참게, 재첩이 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/namdae-s.webp" alt=""><span>양양 남대천</span></label>
+      <label class="pick"><input type="radio" name="river" value="naerin" data-who="빠른 물살. 어름치, 금강모치, 참갈겨니, 쏘가리, 둑중개, 가재, 다슬기가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/naerin-s.webp" alt=""><span>내린천</span></label>
+      <label class="pick"><input type="radio" name="river" value="bonghwa" data-who="흐르는 물살. 열목어, 금강모치, 연준모치, 둑중개, 가재, 다슬기 외 2종이 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/bonghwa-s.webp" alt=""><span>봉화 열목어 계곡</span></label>
+      <label class="pick"><input type="radio" name="river" value="moonlit" data-who="느린 물살. 쏘가리, 어름치, 붕어, 돌고기, 가재, 줄새우, 다슬기가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/moonlit-s.webp" alt=""><span>달빛 강</span></label>
+      <label class="pick"><input type="radio" name="river" value="firefly" data-who="느린 물살. 버들치, 꺽지, 동자개, 미꾸리, 밀어, 가재, 다슬기가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/firefly-s.webp" alt=""><span>반딧불이 개울</span></label>
+      <label class="pick"><input type="radio" name="river" value="dawnmist" data-who="느린 물살. 잉어, 가물치, 줄납자루, 붕어, 동자개, 재첩, 줄새우가 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/dawnmist-s.webp" alt=""><span>물안개 낀 새벽 강</span></label>
+      <label class="pick"><input type="radio" name="river" value="sunset" data-who="느린 물살. 잉어, 누치, 피라미, 뱀장어, 징거미새우, 재첩이 삽니다"><img loading="lazy" width="480" height="270" src="media/rivers/sunset-s.webp" alt=""><span>노을 든 강</span></label>
+    </div>
   </div>
-  <ul class="kin" data-g aria-label="계곡 물고기">
-    <li><div><img loading="lazy" width="720" height="259" src="media/life/sancheon.webp" alt=""></div><b>산천어</b><p>찬 계곡에서 저마다 자리를 잡고, 떠내려오는 먹이를 톡 나가 받아먹습니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="182" src="media/life/beodeul.webp" alt=""></div><b>버들치</b><p>산골짜기의 찬물에 사는 황갈색 물고기. 느슨한 떼로 물살을 버팁니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="224" src="media/life/chamgal.webp" alt=""></div><b>참갈겨니</b><p>한국 고유종. 굵은 검은 띠를 두르고 계곡과 강 위쪽을 떼 지어 다닙니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="232" src="media/life/yeolmok.webp" alt=""></div><b>열목어</b><p>맑고 찬 계곡에 사는 큰 물고기. 저보다 작은 열목어가 다가오면 쫓습니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="230" src="media/life/geumgang.webp" alt=""></div><b>금강모치</b><p>옆구리에 주황빛 줄이 있는 작은 물고기. 차고 맑은 물에서 떼로 지냅니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="197" src="media/life/yeonjun.webp" alt=""></div><b>연준모치</b><p>찬물에 사는 7cm쯤의 작은 물고기. 촘촘한 떼를 지어 아래쪽에서 버팁니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="215" src="media/life/dukjung.webp" alt=""></div><b>둑중개</b><p>돌에 앉아 있다가 톡 튀어 다른 자리로 옮겨 앉습니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="172" src="media/life/tunggari.webp" alt=""></div><b>퉁가리</b><p>수염이 네 쌍인 바닥 물고기. 바닥에 붙어 있다가 짧게 옮겨 갑니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="319" src="media/life/kkeokji.webp" alt=""></div><b>꺽지</b><p>한국 고유종. 바위 아래에 혼자 자리를 잡고, 텃세가 셉니다.</p></li>
-  </ul>
-  <ul class="kin" data-g aria-label="강 물고기" hidden>
-    <li><div><img loading="lazy" width="720" height="202" src="media/life/shiri.webp" alt=""></div><b>쉬리</b><p>물이 빠른 자갈 바닥 바로 위에서 무리 지어 버티며, 이따금 자갈을 쫍니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="218" src="media/life/dolgogi.webp" alt=""></div><b>돌고기</b><p>바위 곁과 자갈 위에서 작은 무리로 지냅니다. 밤에는 바위 곁에서 쉽니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="224" src="media/life/pirami.webp" alt=""></div><b>피라미</b><p>여울과 모래 강에서 가장 큰 떼를 이룹니다. 붉고 푸른 빛깔은 산란기 수컷의 혼인색입니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="228" src="media/life/euneo.webp" alt=""></div><b>은어</b><p>돌에 붙은 이끼를 뜯어 먹고, 가까이 온 은어를 쫓습니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="269" src="media/life/eoreum.webp" alt=""></div><b>어름치</b><p>은백색 몸에 검은 점이 줄지어 있습니다. 멸종위기 야생생물 II급입니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="275" src="media/life/ssogari.webp" alt=""></div><b>쏘가리</b><p>매화무늬를 두르고 바위 곁에 혼자 머뭅니다. 밤에 나다닙니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="278" src="media/life/hwangsso.webp" alt=""></div><b>황쏘가리</b><p>온몸이 노란 쏘가리로, 천연기념물입니다. 절벽 아래 깊은 소에 한 마리만 삽니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="209" src="media/life/moraemu.webp" alt=""></div><b>모래무지</b><p>모래를 머금어 먹이를 고르고, 모래에 파고들어 눈만 내놓고 숨습니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="257" src="media/life/nuchi.webp" alt=""></div><b>누치</b><p>50cm까지 자라는 은빛 물고기. 네댓 마리가 모여 모래를 뒤적입니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="321" src="media/life/baega.webp" alt=""></div><b>배가사리</b><p>여울의 자갈 가까이에서 돌을 쫍니다. 등지느러미 가장자리가 붉은 것은 산란기 수컷입니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="133" src="media/life/chamjong.webp" alt=""></div><b>참종개</b><p>가늘고 긴 몸에 무늬가 줄지어 있습니다. 바닥에 배를 대고 앉아 있습니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="247" src="media/life/mireo.webp" alt=""></div><b>밀어</b><p>배지느러미가 빨판이 되어 돌에 붙어 앉고, 가까이 온 물고기를 쫓습니다.</p></li>
-  </ul>
-  <ul class="kin" data-g aria-label="강어귀 물고기" hidden>
-    <li><div><img loading="lazy" width="720" height="259" src="media/life/yeoneo.webp" alt=""></div><b>연어</b><p>가을이면 바다에서 강으로 돌아옵니다. 흐르는 물에서는 늘 상류로 거슬러 지나갑니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="233" src="media/life/hwangeo.webp" alt=""></div><b>황어</b><p>봄에 바다에서 강으로 올라옵니다. 옆구리의 붉은 띠는 산란기의 빛깔입니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="227" src="media/life/keungasi.webp" alt=""></div><b>큰가시고기</b><p>등에 가시가 셋 있는 작은 물고기. 강어귀에서 느슨하게 모여 지냅니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="171" src="media/life/bingeo.webp" alt=""></div><b>빙어</b><p>몸이 비치는 은빛 물고기. 넓은 떼로 물 가운데를 돕니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="46" src="media/life/baemjangeo.webp" alt=""></div><b>뱀장어</b><p>바다에서 태어나 강에서 자랍니다. 온몸을 굽이치며 바닥을 따라 다니고, 모래에 반쯤 묻혀 쉽니다.</p></li>
-  </ul>
-  <ul class="kin" data-g aria-label="연못 물고기" hidden>
-    <li><div><img loading="lazy" width="720" height="333" src="media/life/gaksi.webp" alt=""></div><b>각시붕어</b><p>4cm쯤의 작은 물고기. 말조개에 알을 낳습니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="338" src="media/life/beodeulbung.webp" alt=""></div><b>버들붕어</b><p>고인 물의 물풀 곁을 천천히 떠다닙니다. 수컷은 수면에 거품집을 짓습니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="351" src="media/life/bungeo.webp" alt=""></div><b>붕어</b><p>연못과 느린 강에서 작은 무리로 다니며 바닥을 쫍니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="356" src="media/life/mukna.webp" alt=""></div><b>묵납자루</b><p>검푸른 몸에 노란 띠가 있습니다. 놀라면 물풀 뒤로 숨습니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="295" src="media/life/julna.webp" alt=""></div><b>줄납자루</b><p>옆구리에 청록색 줄이 있습니다. 물풀 가까이를 떼 지어 다닙니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="246" src="media/life/ingeo.webp" alt=""></div><b>잉어</b><p>입가에 수염이 두 쌍 있습니다. 느긋하게 다니다가 내려가 모래를 뒤적입니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="177" src="media/life/songsari.webp" alt=""></div><b>송사리</b><p>수면 바로 밑을 떼 지어 다니는 3cm쯤의 작은 물고기입니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="146" src="media/life/gamulchi.webp" alt=""></div><b>가물치</b><p>뱀 같은 무늬를 두르고, 물풀 곁에 오래 떠 있다가 천천히 옮겨 갑니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="162" src="media/life/megi.webp" alt=""></div><b>메기</b><p>긴 수염에 비늘 없는 몸. 낮에는 바닥과 바위 곁에 머뭅니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="222" src="media/life/dongjagae.webp" alt=""></div><b>동자개</b><p>누런 바탕에 짙은 무늬가 있습니다. 두세 마리가 바닥 가까이를 함께 다닙니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="115" src="media/life/mikkuri.webp" alt=""></div><b>미꾸리</b><p>바닥에 앉아 있다가 꾸물꾸물 옮겨 앉고, 모래를 뒤적입니다.</p></li>
-  </ul>
-  <ul class="kin" data-g aria-label="물속 곤충" hidden>
-    <li><div><img loading="lazy" width="720" height="330" src="media/life/mulbang.webp" alt=""></div><b>물방개</b><p>털이 많은 뒷다리 둘을 함께 저어 헤엄치고, 꽁무니로 숨을 쉽니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="311" src="media/life/kkomajul.webp" alt=""></div><b>꼬마줄물방개</b><p>1cm쯤의 작은 물방개. 뒷다리를 잰걸음처럼 젓습니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="341" src="media/life/multaeng.webp" alt=""></div><b>물땡땡이</b><p>검고 윤나는 몸. 뒷다리를 번갈아 저어 느리게 가고, 머리를 수면에 대고 숨을 쉽니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="321" src="media/life/muljara.webp" alt=""></div><b>물자라</b><p>암컷이 등에 붙여 준 알을 수컷이 지고 다니며 돌봅니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="332" src="media/life/songjang.webp" alt=""></div><b>송장헤엄치게</b><p>배를 위로 하고 누워서 헤엄칩니다.</p></li>
-    <li><div><img loading="lazy" width="681" height="720" src="media/life/muljanggun.webp" alt=""></div><b>물장군</b><p>우리나라에서 가장 큰 물속 곤충. 줄기에 거꾸로 매달려 먹이를 기다립니다.</p></li>
-    <li><div><img loading="lazy" width="481" height="720" src="media/life/geajaebi.webp" alt=""></div><b>게아재비</b><p>막대처럼 가는 몸으로 물풀 사이에 숨어 기다립니다.</p></li>
-    <li><div><img loading="lazy" width="472" height="720" src="media/life/janggu.webp" alt=""></div><b>장구애비</b><p>낫 같은 앞다리와 긴 숨관이 있습니다. 줄기에 매달려 지냅니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="239" src="media/life/suchae.webp" alt=""></div><b>잠자리 애벌레</b><p>왕잠자리의 애벌레. 놀라면 꽁무니로 물을 뿜어 쏜살같이 나갑니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="186" src="media/life/naldorae.webp" alt=""></div><b>날도래 애벌레</b><p>모래알과 나뭇조각을 이어 붙인 집을 지고 기어 다닙니다.</p></li>
-  </ul>
-  <ul class="kin" data-g aria-label="새우와 조개" hidden>
-    <li><div><img loading="lazy" width="720" height="304" src="media/life/gajae.webp" alt=""></div><b>가재</b><p>찬 계곡의 돌 밑에 삽니다. 큰 물고기가 다가오면 꼬리를 튕겨 물러납니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="346" src="media/life/julsaeu.webp" alt=""></div><b>줄새우</b><p>연한 갈색 몸에 짙은 줄이 있습니다. 바닥을 걷다가 놀라면 튕겨 물러납니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="270" src="media/life/jinggeomi.webp" alt=""></div><b>징거미새우</b><p>집게다리가 몸보다 길게 자라는 큰 민물 새우입니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="323" src="media/life/chamge.webp" alt=""></div><b>참게</b><p>집게에 털이 수북합니다. 강과 바다를 오가며, 바닥을 옆으로 걷습니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="289" src="media/life/yeopsaeu.webp" alt=""></div><b>옆새우</b><p>1cm가 채 안 되는 납작한 갑각류. 낙엽이 쌓인 맑은 계곡에 삽니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="287" src="media/life/daseulgi.webp" alt=""></div><b>다슬기</b><p>돌과 자갈 위를 아주 느리게 기어 다닙니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="437" src="media/life/nonureong.webp" alt=""></div><b>논우렁이</b><p>둥글고 큰 껍데기를 지고 늪과 논의 바닥을 느리게 깁니다.</p></li>
-    <li><div><img loading="lazy" width="691" height="720" src="media/life/maljogae.webp" alt=""></div><b>말조개</b><p>모래 바닥에 반쯤 묻혀 삽니다. 납자루와 각시붕어가 여기에 알을 낳습니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="609" src="media/life/jaecheop.webp" alt=""></div><b>재첩</b><p>강어귀의 모래에 사는 작은 조개. 껍데기에 나이테 같은 줄이 있습니다.</p></li>
-  </ul>
-  <ul class="kin" data-g aria-label="거북과 개구리" hidden>
-    <li><div><img loading="lazy" width="720" height="222" src="media/life/jara.webp" alt=""></div><b>자라</b><p>납작하고 부드러운 등딱지. 바닥을 걸으며 먹이를 뒤집니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="271" src="media/life/namsaeng.webp" alt=""></div><b>남생이</b><p>등딱지에 세 줄이 솟은 천연기념물. 물에 잠긴 통나무와 우포늪에 삽니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="133" src="media/life/dorongnyong.webp" alt=""></div><b>도롱뇽</b><p>맑은 계곡의 바닥을 네 발로 엇갈려 걷습니다.</p></li>
-    <li><div><img loading="lazy" width="720" height="125" src="media/life/olchaengi.webp" alt=""></div><b>올챙이</b><p>바닥 가까이에서 떼 지어 꼬리를 떨며 말을 뜯습니다.</p></li>
-  </ul>
 </section>
 
-<section id="habits" aria-labelledby="habits-title">
-  <div class="head">
-    <div>
-      <h2 id="habits-title">저마다 타고난 습성</h2>
-      <p>가만히 보고 있으면 이따금 이런 순간이 지나갑니다.</p>
-    </div>
-    <button class="hold" type="button" hidden>영상 멈추기</button>
+<section class="day" aria-labelledby="day-title">
+  <div class="day-view" id="day-view"><img loading="lazy" width="1600" height="1000" src="media/day/day_2.webp" alt="모래 강의 하루. 빛을 바꿔도 같은 곳입니다."><img loading="lazy" width="1600" height="1000" src="media/day/day_3.webp" alt=""><img loading="lazy" width="1600" height="1000" src="media/day/day_4.webp" alt="" style="opacity: 0"><img loading="lazy" width="1600" height="1000" src="media/day/day_5.webp" alt="" style="opacity: 0"></div>
+  <div class="day-words">
+    <h2 id="day-title">밖에 해가 지면 <br>물속에도 노을이 듭니다</h2>
+    <p>빛을 지금 시각에 맞춰 두면 아침 햇살에서 달빛까지 하루가 그대로 흐릅니다. 밤이 되면 낮에 다니던 물고기는 쉬고, 쏘가리와 메기가 나옵니다.</p>
+    <label for="hour"><span>시각을 밀어 보세요</span><output id="hour-text" for="hour">낮 12시, 한낮 햇빛</output></label>
+    <input type="range" id="hour" min="6" max="23" step="0.25" value="12" aria-valuetext="낮 12시, 한낮 햇빛">
+  </div>
+</section>
+
+<section class="life" id="life" aria-labelledby="life-title">
+  <div class="head wide">
+    <h2 id="life-title">물고기마다 <br>타고난 습성이 있습니다</h2>
+    <p>물고기 37종과 곤충, 새우, 조개, 거북까지 모두 우리나라의 민물에 사는 생물입니다. 논문과 도감에서 찾은 습성대로 숨고, 쉬고, 알을 낳습니다.</p>
+  </div>
+  <figure class="clip big"><video muted loop playsinline preload="none" width="1600" height="900" poster="media/life/flee-still.webp" data-src="media/life/flee.mp4" aria-label="쏘가리가 다가오자 참갈겨니 떼가 흩어지는 모습"></video>
+    <figcaption><strong>쏘가리와 참갈겨니</strong> 쏘가리가 다가오면 떼가 흩어졌다가, 지나가면 다시 모입니다.</figcaption></figure>
+  <div class="pair">
+    <figure class="clip"><video muted loop playsinline preload="none" width="1200" height="674" poster="media/life/hide-still.webp" data-src="media/life/hide.mp4" aria-label="가물치가 지나가는 동안 각시붕어가 물풀에 숨은 모습"></video>
+      <figcaption><strong>각시붕어</strong> 가물치가 지나가는 동안 물풀 속에 숨습니다.</figcaption></figure>
+    <figure class="clip"><video muted loop playsinline preload="none" width="1200" height="674" poster="media/life/rest-still.webp" data-src="media/life/rest.mp4" aria-label="밤에 바위 곁 물풀 아래에서 쉬는 은어와 피라미"></video>
+      <figcaption><strong>밤의 여울</strong> 돌과 물풀 곁에 낮게 떠서 쉽니다.</figcaption></figure>
   </div>
   <div class="trio">
-    <figure><video muted loop playsinline preload="none" width="800" height="480" poster="media/life/flee-still.webp" data-src="media/life/flee.mp4" aria-label="쏘가리가 다가오자 참갈겨니 떼가 흩어지는 모습"></video><figcaption><b>참갈겨니 떼</b> <span>쏘가리가 다가오면 흩어졌다가 다시 모입니다.</span></figcaption></figure>
-    <figure><video muted loop playsinline preload="none" width="800" height="480" poster="media/life/hide-still.webp" data-src="media/life/hide.mp4" aria-label="가물치가 지나가는 동안 각시붕어가 물풀에 숨은 모습"></video><figcaption><b>각시붕어</b> <span>가물치가 지나가는 동안 물풀 속에 숨습니다.</span></figcaption></figure>
-    <figure><video muted loop playsinline preload="none" width="800" height="480" poster="media/life/rest-still.webp" data-src="media/life/rest.mp4" aria-label="밤에 바위 곁 물풀 아래에서 쉬는 은어와 피라미"></video><figcaption><b>밤의 여울</b> <span>돌과 물풀 곁에 낮게 떠서 쉽니다.</span></figcaption></figure>
-    <figure><video muted loop playsinline preload="none" width="800" height="480" poster="media/life/bury-still.webp" data-src="media/life/bury.mp4" aria-label="모래무지가 모래로 파고드는 모습"></video><figcaption><b>모래무지</b> <span>몸을 떨며 모래에 파고들어 숨습니다.</span></figcaption></figure>
-    <figure><video muted loop playsinline preload="none" width="800" height="480" poster="media/life/spawn-still.webp" data-src="media/life/spawn.mp4" aria-label="묵납자루 암컷이 말조개에 알을 낳는 모습"></video><figcaption><b>묵납자루</b> <span>긴 산란관으로 말조개에 알을 낳습니다.</span></figcaption></figure>
-    <figure><video muted loop playsinline preload="none" width="800" height="480" poster="media/life/froth-still.webp" data-src="media/life/froth.mp4" aria-label="버들붕어가 수면에 거품집을 짓는 모습"></video><figcaption><b>버들붕어</b> <span>수컷이 수면에 거품집을 짓습니다.</span></figcaption></figure>
+    <figure class="clip"><video muted loop playsinline preload="none" width="800" height="480" poster="media/life/bury-still.webp" data-src="media/life/bury.mp4" aria-label="모래무지가 모래로 파고드는 모습"></video>
+      <figcaption><strong>모래무지</strong> 몸을 떨며 모래에 파고들어 숨습니다.</figcaption></figure>
+    <figure class="clip"><video muted loop playsinline preload="none" width="800" height="480" poster="media/life/spawn-still.webp" data-src="media/life/spawn.mp4" aria-label="묵납자루 암컷이 말조개에 알을 낳는 모습"></video>
+      <figcaption><strong>묵납자루</strong> 긴 산란관으로 말조개에 알을 낳습니다.</figcaption></figure>
+    <figure class="clip"><video muted loop playsinline preload="none" width="800" height="480" poster="media/life/froth-still.webp" data-src="media/life/froth.mp4" aria-label="버들붕어가 수면에 거품집을 짓는 모습"></video>
+      <figcaption><strong>버들붕어</strong> 수컷이 수면에 거품집을 짓습니다.</figcaption></figure>
   </div>
-</section>
-
-<section class="pale" id="carved" aria-labelledby="carved-title">
-  <div class="head">
-    <h2 id="carved-title">시각은 바위에 새겨집니다</h2>
-    <p>시계를 덧붙이지 않고, 배경의 바위와 모래, 나무에 굴곡을 따라 새깁니다. 마우스로 끌어 옮기거나 크기를 바꾸면, 놓은 자리에 맞춰 다시 새깁니다. 날짜와 달력, 30자까지의 문구도 함께 새길 수 있습니다. 프로에서 열립니다.</p>
-  </div>
-  <div class="pair">
-    <figure><img loading="lazy" width="1280" height="720" src="media/clock/sand.webp" alt="흰 모래 바닥에 쓴 13:05와 4월 18일 토요일"><figcaption>모래에 쓴 시각</figcaption></figure>
-    <figure><img loading="lazy" width="1280" height="720" src="media/clock/log.webp" alt="쓰러진 나무줄기를 따라 새긴 09:24와 6월 11일 목요일"><figcaption>쓰러진 나무에 새긴 시각</figcaption></figure>
-    <figure><img loading="lazy" width="1280" height="720" src="media/clock/rock.webp" alt="너럭바위에 새긴 11:52와 날짜, 쉬엄쉬엄 가자라는 문구"><figcaption>시각과 함께 새긴 문구</figcaption></figure>
-    <figure><img loading="lazy" width="1280" height="720" src="media/clock/month.webp" alt="바위에 새긴 10월 24일과 물빛으로 떠오른 10월 달력"><figcaption>바위에 새긴 날짜와 물빛 달력</figcaption></figure>
-  </div>
-</section>
-
-<section id="more" aria-labelledby="more-title">
-  <div class="head">
-    <h2 id="more-title">빛과 모니터, 소리까지</h2>
-    <p>쓰는 시간과 책상에 맞춰 강을 꾸밉니다.</p>
-  </div>
-  <div class="pair">
-    <figure class="day"><img loading="lazy" width="2560" height="1100" src="media/day.webp" alt="모래 강의 한 장면을 4가지 빛으로 이어 붙인 그림"><figcaption><b>하루의 빛</b> <span>아침 햇살, 한낮 햇빛, 노을빛, 달빛. 지금 시각을 따라 저절로 바뀌게 할 수도 있습니다.</span></figcaption></figure>
-    <figure><div class="screens" role="img" aria-label="연꽃 연못이 두 모니터에 이어진 모습"><i></i><i></i></div><figcaption><b>여러 모니터</b> <span>한 강으로 이으면 물고기가 화면을 건너다닙니다. 모니터마다 다른 강을 둘 수도 있습니다.</span></figcaption></figure>
-  </div>
-  <dl class="trio">
-    <div><dt>물소리</dt><dd>여울은 크게, 연못은 고요하게. 배경마다 다릅니다.</dd></div>
-    <div><dt>내 음악</dt><dd>가진 음악을 100곡까지 물소리와 함께 틉니다.</dd></div>
-    <div><dt>먹이 주기</dt><dd>정한 사이마다 먹이가 내려오고 물고기가 모여듭니다.</dd></div>
-  </dl>
-</section>
-
-<section class="pale" id="editions" aria-labelledby="editions-title">
-  <div class="head">
-    <h2 id="editions-title">일반용과 프로</h2>
-    <p>같은 설치 파일을 씁니다. 처음에는 일반용으로 켜지고, 인증키를 넣으면 프로가 열립니다.</p>
-  </div>
-  <div class="pair plans">
-    <div id="download">
-      <h3>일반용</h3>
-      <p class="cost">무료</p>
-      <ul>
-        <li>배경 1곳, 맑은 계곡</li>
-        <li>쉬리, 산천어, 버들치 16마리</li>
-        <li>물소리와 먹이 주기</li>
-        <li>여러 모니터를 하나로 잇거나 따로 두기</li>
-      </ul>
-      <div class="get">
-        <a data-os="mac" href="https://github.com/igomumugo/rivertropia-downloads/releases/download/v1.1/Rivertropia-mac-1.1.zip">맥용 내려받기</a>
-        <a data-os="win" href="https://github.com/igomumugo/rivertropia-downloads/releases/download/v1.1/Rivertropia-windows-1.1-setup.exe">윈도우용 내려받기</a>
+  <div class="kinds">
+    <h3>함께 사는 60종</h3>
+    <div class="sort">
+      <div class="tabs" role="group" aria-label="생물의 갈래">
+        <button type="button" aria-pressed="true">계곡 물고기</button>
+        <button type="button" aria-pressed="false">강 물고기</button>
+        <button type="button" aria-pressed="false">강어귀 물고기</button>
+        <button type="button" aria-pressed="false">연못 물고기</button>
+        <button type="button" aria-pressed="false">물속 곤충</button>
+        <button type="button" aria-pressed="false">새우와 조개</button>
+        <button type="button" aria-pressed="false">거북과 개구리</button>
       </div>
+      <div class="turn" id="kin-turn" hidden><button type="button" aria-label="앞의 생물 보기">이전</button><button type="button" aria-label="다음 생물 보기">다음</button></div>
     </div>
-    <div>
-      <h3>프로</h3>
-      <p class="cost">19,000원</p>
-      <ul>
-        <li>배경 42곳, 정한 사이마다 바꾸기</li>
-        <li>생물 60종, 배경마다 사는 대로 또는 직접 고르기</li>
-        <li>바위와 모래, 나무에 새기는 시계와 달력</li>
-        <li>하루의 빛과 종류마다 다른 습성</li>
-        <li>내 음악 100곡, 모니터마다 다르게 꾸미기</li>
-      </ul>
-      <div class="get"><a class="mine" href="#order">프로 구매신청</a></div>
-    </div>
+    <ul class="rail kin" data-g tabindex="0" aria-label="계곡 물고기">
+      <li><div><img loading="lazy" width="720" height="259" src="media/life/sancheon.webp" alt=""></div><b>산천어</b><p>찬 계곡에서 저마다 자리를 잡고, 떠내려오는 먹이를 톡 나가 받아먹습니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="182" src="media/life/beodeul.webp" alt=""></div><b>버들치</b><p>산골짜기의 찬물에 사는 황갈색 물고기. 느슨한 떼로 물살을 버팁니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="224" src="media/life/chamgal.webp" alt=""></div><b>참갈겨니</b><p>한국 고유종. 굵은 검은 띠를 두르고 계곡과 강 위쪽을 떼 지어 다닙니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="232" src="media/life/yeolmok.webp" alt=""></div><b>열목어</b><p>맑고 찬 계곡에 사는 큰 물고기. 저보다 작은 열목어가 다가오면 쫓습니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="230" src="media/life/geumgang.webp" alt=""></div><b>금강모치</b><p>옆구리에 주황빛 줄이 있는 작은 물고기. 차고 맑은 물에서 떼로 지냅니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="197" src="media/life/yeonjun.webp" alt=""></div><b>연준모치</b><p>찬물에 사는 7cm쯤의 작은 물고기. 촘촘한 떼를 지어 아래쪽에서 버팁니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="215" src="media/life/dukjung.webp" alt=""></div><b>둑중개</b><p>돌에 앉아 있다가 톡 튀어 다른 자리로 옮겨 앉습니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="172" src="media/life/tunggari.webp" alt=""></div><b>퉁가리</b><p>수염이 네 쌍인 바닥 물고기. 바닥에 붙어 있다가 짧게 옮겨 갑니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="319" src="media/life/kkeokji.webp" alt=""></div><b>꺽지</b><p>한국 고유종. 바위 아래에 혼자 자리를 잡고, 텃세가 셉니다.</p></li>
+    </ul>
+    <ul class="rail kin" data-g tabindex="0" aria-label="강 물고기" hidden>
+      <li><div><img loading="lazy" width="720" height="202" src="media/life/shiri.webp" alt=""></div><b>쉬리</b><p>물이 빠른 자갈 바닥 바로 위에서 무리 지어 버티며, 이따금 자갈을 쫍니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="218" src="media/life/dolgogi.webp" alt=""></div><b>돌고기</b><p>바위 곁과 자갈 위에서 작은 무리로 지냅니다. 밤에는 바위 곁에서 쉽니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="224" src="media/life/pirami.webp" alt=""></div><b>피라미</b><p>여울과 모래 강에서 가장 큰 떼를 이룹니다. 붉고 푸른 빛깔은 산란기 수컷의 혼인색입니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="228" src="media/life/euneo.webp" alt=""></div><b>은어</b><p>돌에 붙은 이끼를 뜯어 먹고, 가까이 온 은어를 쫓습니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="269" src="media/life/eoreum.webp" alt=""></div><b>어름치</b><p>은백색 몸에 검은 점이 줄지어 있습니다. 멸종위기 야생생물 II급입니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="275" src="media/life/ssogari.webp" alt=""></div><b>쏘가리</b><p>매화무늬를 두르고 바위 곁에 혼자 머뭅니다. 밤에 나다닙니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="278" src="media/life/hwangsso.webp" alt=""></div><b>황쏘가리</b><p>온몸이 노란 쏘가리로, 천연기념물입니다. 절벽 아래 깊은 소에 한 마리만 삽니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="209" src="media/life/moraemu.webp" alt=""></div><b>모래무지</b><p>모래를 머금어 먹이를 고르고, 모래에 파고들어 눈만 내놓고 숨습니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="257" src="media/life/nuchi.webp" alt=""></div><b>누치</b><p>50cm까지 자라는 은빛 물고기. 네댓 마리가 모여 모래를 뒤적입니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="321" src="media/life/baega.webp" alt=""></div><b>배가사리</b><p>여울의 자갈 가까이에서 돌을 쫍니다. 등지느러미 가장자리가 붉은 것은 산란기 수컷입니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="133" src="media/life/chamjong.webp" alt=""></div><b>참종개</b><p>가늘고 긴 몸에 무늬가 줄지어 있습니다. 바닥에 배를 대고 앉아 있습니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="247" src="media/life/mireo.webp" alt=""></div><b>밀어</b><p>배지느러미가 빨판이 되어 돌에 붙어 앉고, 가까이 온 물고기를 쫓습니다.</p></li>
+    </ul>
+    <ul class="rail kin" data-g tabindex="0" aria-label="강어귀 물고기" hidden>
+      <li><div><img loading="lazy" width="720" height="259" src="media/life/yeoneo.webp" alt=""></div><b>연어</b><p>가을이면 바다에서 강으로 돌아옵니다. 흐르는 물에서는 늘 상류로 거슬러 지나갑니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="233" src="media/life/hwangeo.webp" alt=""></div><b>황어</b><p>봄에 바다에서 강으로 올라옵니다. 옆구리의 붉은 띠는 산란기의 빛깔입니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="227" src="media/life/keungasi.webp" alt=""></div><b>큰가시고기</b><p>등에 가시가 셋 있는 작은 물고기. 강어귀에서 느슨하게 모여 지냅니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="171" src="media/life/bingeo.webp" alt=""></div><b>빙어</b><p>몸이 비치는 은빛 물고기. 넓은 떼로 물 가운데를 돕니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="46" src="media/life/baemjangeo.webp" alt=""></div><b>뱀장어</b><p>바다에서 태어나 강에서 자랍니다. 온몸을 굽이치며 바닥을 따라 다니고, 모래에 반쯤 묻혀 쉽니다.</p></li>
+    </ul>
+    <ul class="rail kin" data-g tabindex="0" aria-label="연못 물고기" hidden>
+      <li><div><img loading="lazy" width="720" height="333" src="media/life/gaksi.webp" alt=""></div><b>각시붕어</b><p>4cm쯤의 작은 물고기. 말조개에 알을 낳습니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="338" src="media/life/beodeulbung.webp" alt=""></div><b>버들붕어</b><p>고인 물의 물풀 곁을 천천히 떠다닙니다. 수컷은 수면에 거품집을 짓습니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="351" src="media/life/bungeo.webp" alt=""></div><b>붕어</b><p>연못과 느린 강에서 작은 무리로 다니며 바닥을 쫍니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="356" src="media/life/mukna.webp" alt=""></div><b>묵납자루</b><p>검푸른 몸에 노란 띠가 있습니다. 놀라면 물풀 뒤로 숨습니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="295" src="media/life/julna.webp" alt=""></div><b>줄납자루</b><p>옆구리에 청록색 줄이 있습니다. 물풀 가까이를 떼 지어 다닙니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="246" src="media/life/ingeo.webp" alt=""></div><b>잉어</b><p>입가에 수염이 두 쌍 있습니다. 느긋하게 다니다가 내려가 모래를 뒤적입니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="177" src="media/life/songsari.webp" alt=""></div><b>송사리</b><p>수면 바로 밑을 떼 지어 다니는 3cm쯤의 작은 물고기입니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="146" src="media/life/gamulchi.webp" alt=""></div><b>가물치</b><p>뱀 같은 무늬를 두르고, 물풀 곁에 오래 떠 있다가 천천히 옮겨 갑니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="162" src="media/life/megi.webp" alt=""></div><b>메기</b><p>긴 수염에 비늘 없는 몸. 낮에는 바닥과 바위 곁에 머뭅니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="222" src="media/life/dongjagae.webp" alt=""></div><b>동자개</b><p>누런 바탕에 짙은 무늬가 있습니다. 두세 마리가 바닥 가까이를 함께 다닙니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="115" src="media/life/mikkuri.webp" alt=""></div><b>미꾸리</b><p>바닥에 앉아 있다가 꾸물꾸물 옮겨 앉고, 모래를 뒤적입니다.</p></li>
+    </ul>
+    <ul class="rail kin" data-g tabindex="0" aria-label="물속 곤충" hidden>
+      <li><div><img loading="lazy" width="720" height="330" src="media/life/mulbang.webp" alt=""></div><b>물방개</b><p>털이 많은 뒷다리 둘을 함께 저어 헤엄치고, 꽁무니로 숨을 쉽니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="311" src="media/life/kkomajul.webp" alt=""></div><b>꼬마줄물방개</b><p>1cm쯤의 작은 물방개. 뒷다리를 잰걸음처럼 젓습니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="341" src="media/life/multaeng.webp" alt=""></div><b>물땡땡이</b><p>검고 윤나는 몸. 뒷다리를 번갈아 저어 느리게 가고, 머리를 수면에 대고 숨을 쉽니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="321" src="media/life/muljara.webp" alt=""></div><b>물자라</b><p>암컷이 등에 붙여 준 알을 수컷이 지고 다니며 돌봅니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="332" src="media/life/songjang.webp" alt=""></div><b>송장헤엄치게</b><p>배를 위로 하고 누워서 헤엄칩니다.</p></li>
+      <li><div><img loading="lazy" width="681" height="720" src="media/life/muljanggun.webp" alt=""></div><b>물장군</b><p>우리나라에서 가장 큰 물속 곤충. 줄기에 거꾸로 매달려 먹이를 기다립니다.</p></li>
+      <li><div><img loading="lazy" width="481" height="720" src="media/life/geajaebi.webp" alt=""></div><b>게아재비</b><p>막대처럼 가는 몸으로 물풀 사이에 숨어 기다립니다.</p></li>
+      <li><div><img loading="lazy" width="472" height="720" src="media/life/janggu.webp" alt=""></div><b>장구애비</b><p>낫 같은 앞다리와 긴 숨관이 있습니다. 줄기에 매달려 지냅니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="239" src="media/life/suchae.webp" alt=""></div><b>잠자리 애벌레</b><p>왕잠자리의 애벌레. 놀라면 꽁무니로 물을 뿜어 쏜살같이 나갑니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="186" src="media/life/naldorae.webp" alt=""></div><b>날도래 애벌레</b><p>모래알과 나뭇조각을 이어 붙인 집을 지고 기어 다닙니다.</p></li>
+    </ul>
+    <ul class="rail kin" data-g tabindex="0" aria-label="새우와 조개" hidden>
+      <li><div><img loading="lazy" width="720" height="304" src="media/life/gajae.webp" alt=""></div><b>가재</b><p>찬 계곡의 돌 밑에 삽니다. 큰 물고기가 다가오면 꼬리를 튕겨 물러납니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="346" src="media/life/julsaeu.webp" alt=""></div><b>줄새우</b><p>연한 갈색 몸에 짙은 줄이 있습니다. 바닥을 걷다가 놀라면 튕겨 물러납니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="270" src="media/life/jinggeomi.webp" alt=""></div><b>징거미새우</b><p>집게다리가 몸보다 길게 자라는 큰 민물 새우입니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="323" src="media/life/chamge.webp" alt=""></div><b>참게</b><p>집게에 털이 수북합니다. 강과 바다를 오가며, 바닥을 옆으로 걷습니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="289" src="media/life/yeopsaeu.webp" alt=""></div><b>옆새우</b><p>1cm가 채 안 되는 납작한 갑각류. 낙엽이 쌓인 맑은 계곡에 삽니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="287" src="media/life/daseulgi.webp" alt=""></div><b>다슬기</b><p>돌과 자갈 위를 아주 느리게 기어 다닙니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="437" src="media/life/nonureong.webp" alt=""></div><b>논우렁이</b><p>둥글고 큰 껍데기를 지고 늪과 논의 바닥을 느리게 깁니다.</p></li>
+      <li><div><img loading="lazy" width="691" height="720" src="media/life/maljogae.webp" alt=""></div><b>말조개</b><p>모래 바닥에 반쯤 묻혀 삽니다. 납자루와 각시붕어가 여기에 알을 낳습니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="609" src="media/life/jaecheop.webp" alt=""></div><b>재첩</b><p>강어귀의 모래에 사는 작은 조개. 껍데기에 나이테 같은 줄이 있습니다.</p></li>
+    </ul>
+    <ul class="rail kin" data-g tabindex="0" aria-label="거북과 개구리" hidden>
+      <li><div><img loading="lazy" width="720" height="222" src="media/life/jara.webp" alt=""></div><b>자라</b><p>납작하고 부드러운 등딱지. 바닥을 걸으며 먹이를 뒤집니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="271" src="media/life/namsaeng.webp" alt=""></div><b>남생이</b><p>등딱지에 세 줄이 솟은 천연기념물. 물에 잠긴 통나무와 우포늪에 삽니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="133" src="media/life/dorongnyong.webp" alt=""></div><b>도롱뇽</b><p>맑은 계곡의 바닥을 네 발로 엇갈려 걷습니다.</p></li>
+      <li><div><img loading="lazy" width="720" height="125" src="media/life/olchaengi.webp" alt=""></div><b>올챙이</b><p>바닥 가까이에서 떼 지어 꼬리를 떨며 말을 뜯습니다.</p></li>
+    </ul>
   </div>
-  <p class="fine">프로를 사기 전에 일반용을 먼저 설치해 잘 켜지는지 봐 주세요. 맥은 macOS 11 이상, 윈도우는 10 이상 64비트에서 씁니다. 윈도우에서 경고 창이 뜨면 <a href="guide/#warning">여는 방법</a>을 봐 주세요.</p>
+</section>
+
+<section class="clocks" id="carved" aria-labelledby="carved-title">
+  <div class="head">
+    <h2 id="carved-title">지금 시각이 바위에 새겨집니다</h2>
+    <p>시계를 덧붙이지 않고, 배경의 바위와 모래, 나무에 굴곡을 따라 새깁니다. 마우스로 끌어 옮기거나 크기를 바꾸면 놓은 자리에 맞춰 다시 새깁니다. 날짜와 달력, 30자까지의 문구도 함께 새깁니다.</p>
+    <div class="turn" id="clock-turn" hidden><button type="button" aria-label="앞의 새긴 글씨 보기">이전</button><button type="button" aria-label="다음 새긴 글씨 보기">다음</button></div>
+  </div>
+  <ul class="rail carved" id="carvings" tabindex="0" aria-label="새긴 시계와 달력">
+    <li><img loading="lazy" width="1280" height="720" src="media/clock/log.webp" alt="쓰러진 나무줄기를 따라 새긴 09:24와 6월 11일 목요일"><p>쓰러진 나무에 새긴 시각</p></li>
+    <li><img loading="lazy" width="1280" height="720" src="media/clock/sand.webp" alt="흰 모래 바닥에 쓴 13:05와 4월 18일 토요일"><p>모래에 쓴 시각</p></li>
+    <li><img loading="lazy" width="1280" height="720" src="media/clock/rock.webp" alt="너럭바위에 새긴 11:52와 날짜, 쉬엄쉬엄 가자라는 문구"><p>시각과 함께 새긴 문구</p></li>
+    <li><img loading="lazy" width="1280" height="720" src="media/clock/month.webp" alt="바위에 새긴 10월 24일과 물빛으로 떠오른 10월 달력"><p>바위에 새긴 날짜와 물빛 달력</p></li>
+    <li><img loading="lazy" width="1280" height="720" src="media/clock/water.webp" alt="반딧불이가 나는 밤, 물빛으로 떠오른 21:34와 6월 20일 토요일"><p>새길 바위가 없으면 물빛으로</p></li>
+  </ul>
+</section>
+
+<section class="desk" aria-labelledby="desk-title">
+  <div class="screens" role="img" aria-label="연꽃 연못이 두 모니터에 이어진 모습"><i></i><i></i></div>
+  <div class="desk-words">
+    <h2 id="desk-title">모니터가 여러 대면 <br>강도 길어집니다</h2>
+    <dl>
+      <div><dt>하나의 강</dt><dd>모든 모니터를 한 강으로 이어 물고기가 화면을 건너다닙니다. 모니터마다 다른 강을 둘 수도 있습니다.</dd></div>
+      <div><dt>곳마다 다른 물소리</dt><dd>여울은 크게, 연못은 고요하게. 배경마다 물소리가 다릅니다.</dd></div>
+      <div><dt>내 음악</dt><dd>가진 음악을 100곡까지 골라 물소리와 함께 틉니다.</dd></div>
+      <div><dt>먹이 주기</dt><dd>정해 둔 사이마다 먹이가 내려오고 물고기가 모여듭니다.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="compare" id="editions" aria-labelledby="editions-title">
+  <div class="head">
+    <h2 id="editions-title">일반용으로 먼저 켜 보고, 마음에 들면 프로로 바꾸세요</h2>
+    <p>설치 파일은 같습니다. 처음에는 일반용으로 켜지고, 인증키를 등록하면 그 자리에서 프로가 열립니다.</p>
+  </div>
+  <table>
+    <thead><tr><td></td><th scope="col">일반용</th><th scope="col">프로</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">가격</th><td>무료</td><td><s data-party hidden>19,000원</s><span data-won>19,000원</span>, 한 번만</td></tr>
+      <tr><th scope="row">배경</th><td>맑은 계곡 1곳</td><td>42곳, 저절로 바꾸기</td></tr>
+      <tr><th scope="row">빛</th><td>배경 그대로</td><td>아침, 한낮, 노을, 달빛, 지금 시각에 맞춰</td></tr>
+      <tr><th scope="row">물속 식구</th><td>쉬리, 산천어, 버들치 16마리</td><td>60종, 배경마다 사는 대로 또는 직접 고르기</td></tr>
+      <tr><th scope="row">종류마다 다른 습성</th><td>없음</td><td>있음</td></tr>
+      <tr><th scope="row">새긴 시계와 달력</th><td>없음</td><td>바위, 모래, 나무, 물빛</td></tr>
+      <tr><th scope="row">모니터마다 다르게 꾸미기</th><td>없음</td><td>있음</td></tr>
+      <tr><th scope="row">내 음악 틀기</th><td>없음</td><td>100곡까지</td></tr>
+      <tr><th scope="row">모니터 잇기, 물소리, 먹이 주기</th><td>있음</td><td>있음</td></tr>
+    </tbody>
+  </table>
+  <div class="download" id="download">
+    <h3>일반용 내려받기</h3>
+    <p>인증키 없이 바로 씁니다. 프로를 사기 전에 내 컴퓨터에서 잘 켜지는지 먼저 확인해 주세요.</p>
+    <div class="lines">
+      <a class="line" data-os="mac" href="https://github.com/igomumugo/rivertropia-downloads/releases/download/v1.1/Rivertropia-mac-1.1.zip"><b>맥용 내려받기</b><span>macOS 11 이상, 인텔과 애플 실리콘</span></a>
+      <a class="line" data-os="win" href="https://github.com/igomumugo/rivertropia-downloads/releases/download/v1.1/Rivertropia-windows-1.1-setup.exe"><b>윈도우용 내려받기</b><span>윈도우 10 이상, 64비트</span></a>
+    </div>
+    <p class="fine">지금 최신 버전은 1.1입니다.</p>
+    <p>설치하고 꾸미는 방법은 <a href="guide/">사용 설명서</a>에 있습니다.</p>
+  </div>
 </section>
 
 <section class="order" id="order" aria-labelledby="order-title">
-  <div class="head">
-    <h2 id="order-title">프로 구매신청</h2>
-    <p data-free="결제할 것이 없습니다. 신청을 확인한 뒤 이메일로 인증키를 보내 드립니다." data-sale="신청서를 보내면 할인된 금액과 입금할 계좌를 이메일로 알려 드립니다. 이 페이지에서 결제되지는 않습니다.">신청서를 보내면 입금할 계좌를 이메일로 알려 드립니다. 이 페이지에서 결제되지는 않습니다.</p>
+  <div class="terms">
+    <h2 id="order-title" data-plain>Rivertropia 프로</h2>
+    <h2 class="any" data-name data-party hidden></h2>
+    <p class="won"><s data-party hidden>19,000원</s> <b data-won>19,000원</b></p>
+    <p class="count" data-count data-party aria-hidden="true" hidden></p>
+    <p class="once" id="until">한 번 구매로 끝나는 영구 라이선스입니다.</p>
+    <ul>
+      <li>본인이 소유한 맥과 윈도우에서 모두 씁니다. 인증키는 하나면 됩니다.</li>
+      <li>기간 제한이 없고, 해마다 내는 돈도 없습니다.</li>
+      <li>등록할 때도, 켜 두는 동안에도 인터넷이 필요 없습니다.</li>
+      
+    </ul>
+    <h3 data-free="신청하는 차례" data-sale="신청하는 차례">구매하는 차례</h3>
+    <ol id="steps">
+      <li>신청서를 보냅니다.</li>
+      <li data-free="신청을 확인한 뒤, 적은 이메일로 인증키를 보내 드립니다." data-sale="적은 이메일로 할인된 금액과 계좌번호, 예금주 이름을 받습니다.">적은 이메일로 금액과 계좌번호, 예금주 이름을 받습니다.</li>
+      <li data-free="">입금이 확인되면 같은 이메일로 인증키를 받습니다.</li>
+      <li>설정 창에 이메일과 인증키를 넣고 <b>등록</b>을 누릅니다.</li>
+    </ol>
+    <p class="help"><span data-free="인증키가 늦어지면">입금했는데 인증키가 늦어지면</span> <a href="mailto:musiro@muse.ai?subject=Rivertropia%20%EC%9E%85%EA%B8%88%20%ED%9B%84%20%EC%9D%B8%EC%A6%9D%ED%82%A4%20%EB%AC%B8%EC%9D%98">musiro@muse.ai</a>로 바로 알려 주세요.</p>
   </div>
-  <div class="apply">
-    <div class="terms">
-      <p class="any" id="party" hidden></p>
-      <p class="won"><s id="was" hidden>19,000원</s> <b id="won">19,000원</b></p>
-      <p id="until">한 번만 내면 기간 제한 없이 씁니다.</p>
-      <h3>신청하는 차례</h3>
-      <ol id="steps">
-        <li>신청서를 보냅니다.</li>
-        <li data-free="신청을 확인한 뒤, 적은 이메일로 인증키를 보내 드립니다.">적은 이메일로 금액과 계좌번호, 예금주 이름을 받습니다.</li>
-        <li data-free="">입금이 확인되면 같은 이메일로 인증키를 받습니다.</li>
-        <li>설정 창에 이메일과 인증키를 넣고 <b>등록</b>을 누릅니다.</li>
-      </ol>
-      <h3>알아 두실 것</h3>
-      <ul>
-        <li>본인이 소유한 맥과 윈도우 모두에서 같은 인증키를 씁니다. 다른 사람과 나누는 것은 금지합니다.</li>
-        <li data-free="">인증키를 받기 전에는 언제든 취소할 수 있습니다. 받은 뒤의 청약철회와 환불은 전자상거래법을 따릅니다.</li>
-        <li><span data-free="인증키가 늦어지면">입금했는데 인증키가 늦어지면</span> <a href="mailto:musiro@muse.ai?subject=Rivertropia%20%EC%9E%85%EA%B8%88%20%ED%9B%84%20%EC%9D%B8%EC%A6%9D%ED%82%A4%20%EB%AC%B8%EC%9D%98">musiro@muse.ai</a>로 바로 알려 주세요.</li>
-      </ul>
-    </div>
-    <div class="paper">
+  <div class="paper">
     <noscript><p>신청서를 쓰려면 브라우저의 자바스크립트를 켜 주세요. <a href="mailto:musiro@muse.ai?subject=Rivertropia%20%EB%AC%B8%EC%9D%98">musiro@muse.ai</a>로 신청하셔도 됩니다.</p></noscript>
     <p id="shut" hidden>아직 구매 신청을 받지 않습니다. 궁금한 점은 <a href="mailto:musiro@muse.ai?subject=Rivertropia%20%EB%AC%B8%EC%9D%98">musiro@muse.ai</a>로 보내 주세요.</p>
-    <form id="form" data-to="https://script.google.com/macros/s/AKfycbzqaxIV0g6j98hgAhCgtY6xKVXKypvOsSZqlq_EcSXQC0Nh3cDfF72-eYJXHPVMbl8VsA/exec" aria-labelledby="order-title" novalidate hidden>
+    <form id="form" data-to="https://script.google.com/macros/s/AKfycbzqaxIV0g6j98hgAhCgtY6xKVXKypvOsSZqlq_EcSXQC0Nh3cDfF72-eYJXHPVMbl8VsA/exec" aria-labelledby="form-title" novalidate hidden>
+      <h3 id="form-title" data-free="이벤트 신청서" data-sale="이벤트 신청서">프로 구매신청서</h3>
+      <p class="fine" data-free="결제할 것이 없습니다. 신청을 확인한 뒤 이메일로 인증키를 보내 드립니다." data-sale="지금 결제되지 않습니다. 할인된 금액과 입금할 계좌는 신청하신 뒤 이메일로 알려 드립니다.">지금 결제되지 않습니다. 금액과 입금할 계좌는 신청하신 뒤 이메일로 알려 드립니다.</p>
       <div class="field">
         <label for="email">이메일</label>
-        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required aria-describedby="email-hint email-error">
         <p class="hint" id="email-hint">인증키를 이 주소에 맞춰 만들고, 이 주소로 보냅니다.</p>
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required aria-describedby="email-hint email-error">
         <p class="error" id="email-error"></p>
       </div>
       <div class="field">
@@ -359,27 +385,26 @@
       </div>
       <div class="field">
         <label for="name" data-free="이름">입금자 이름</label>
-        <input id="name" name="name" type="text" autocomplete="name" maxlength="40" required aria-describedby="name-hint name-error">
         <p class="hint" id="name-hint" data-free="신청을 확인할 때 보는 이름입니다.">입금할 때 보내는 사람으로 찍히는 이름입니다.</p>
+        <input id="name" name="name" type="text" autocomplete="name" maxlength="40" required aria-describedby="name-hint name-error">
         <p class="error" id="name-error"></p>
       </div>
       <fieldset class="field" aria-describedby="device-hint device-error">
-        <legend>쓸 컴퓨터</legend>
+        <legend>쓸 컴퓨터 <span id="device-hint" data-free="둘 다 골라도 됩니다">둘 다 골라도 가격은 같습니다</span></legend>
         <div class="picks">
-          <label><input type="checkbox" name="device" value="mac"> 맥</label>
-          <label><input type="checkbox" name="device" value="win"> 윈도우</label>
+          <label><input type="checkbox" name="device" value="mac"><span>맥</span></label>
+          <label><input type="checkbox" name="device" value="win"><span>윈도우</span></label>
         </div>
-        <p class="hint" id="device-hint" data-free="둘 다 골라도 됩니다.">둘 다 골라도 가격은 같습니다.</p>
         <p class="error" id="device-error"></p>
       </fieldset>
-      <div class="field wide">
-        <label for="memo">남길 말 (선택)</label>
+      <div class="field">
+        <label for="memo">남길 말 <span>(선택)</span></label>
         <textarea id="memo" name="memo" rows="3" maxlength="1000" aria-describedby="memo-hint"></textarea>
         <p class="hint" id="memo-hint">궁금한 점을 적으면 이메일로 답해 드립니다.</p>
       </div>
       <div class="trap" aria-hidden="true"><label>홈페이지 <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-      <div class="field wide">
-        <label class="agree"><input type="checkbox" id="agree" name="agree" required aria-describedby="agree-error"> 개인정보 수집과 이용에 동의합니다</label>
+      <div class="field agree">
+        <label><input type="checkbox" id="agree" name="agree" required aria-describedby="agree-error"><span>개인정보 수집과 이용에 동의합니다</span></label>
         <details><summary>어떤 정보를 왜 받나요?</summary>
           <dl>
             <dt>받는 정보</dt><dd data-free="이메일, 이름, 쓸 컴퓨터, 남길 말">이메일, 입금자 이름, 쓸 컴퓨터, 남길 말</dd>
@@ -391,10 +416,8 @@
         </details>
         <p class="error" id="agree-error"></p>
       </div>
-      <div class="field wide">
-        <button type="submit" id="send" data-free="무료로 신청하기" data-sale="할인 가격으로 신청하기">구매 신청하기</button>
-        <p class="status" id="status" role="status"></p>
-      </div>
+      <button class="buy" type="submit" id="send" data-free="무료로 신청하기" data-sale="할인 가격으로 신청하기">구매 신청하기</button>
+      <p class="status" id="status" role="status"></p>
     </form>
     <div class="done" id="done" tabindex="-1" hidden>
       <h3 data-free="이벤트 신청을 받았습니다">구매 신청을 받았습니다</h3>
@@ -402,7 +425,19 @@
       <p id="done-text"></p>
       <p class="fine">메일이 보이지 않으면 스팸함도 확인해 주세요.</p>
     </div>
-    </div>
+  </div>
+</section>
+
+<section class="ask" id="ask" aria-labelledby="ask-title">
+  <h2 id="ask-title">자주 묻는 질문</h2>
+  <div>
+    <details><summary>컴퓨터가 여러 대인데 한 번만 사면 되나요?</summary><p>네. 본인이 소유한 컴퓨터라면 맥과 윈도우 모두에서 같은 인증키를 씁니다.</p></details>
+    <details><summary>가족이나 친구와 인증키를 나눠 써도 되나요?</summary><p>아니요. 인증키는 구매한 분이 소유한 컴퓨터에서만 씁니다. 다른 사람과 나누는 것은 금지합니다.</p></details>
+    <details><summary>어떤 컴퓨터에서 되나요?</summary><p>맥은 macOS 11 이상에서 인텔과 애플 실리콘 모두, 윈도우는 10 이상 64비트에서 됩니다. 프로를 사기 전에 일반용을 먼저 설치해 잘 켜지는지 봐 주세요.</p></details>
+    <details><summary>윈도우에서 경고 창이 떠요</summary><p>윈도우용 설치 파일에는 아직 디지털 서명이 없어 윈도우가 모르는 프로그램이라고 알릴 수 있습니다. 여는 방법은 <a href="guide/#warning">사용 설명서</a>에 있습니다.</p></details>
+    <details><summary>취소하거나 환불받을 수 있나요?</summary><p>인증키를 받기 전에는 언제든 취소할 수 있습니다. 인증키를 받은 뒤의 청약철회와 환불은 전자상거래법을 따릅니다.</p></details>
+    <details><summary>인터넷에 무엇을 보내나요?</summary><p>화면 보호기가 도는 동안에는 인터넷을 쓰지 않습니다. 설정 창을 열 때 새 버전이 나왔는지만 확인하고, 이것도 끌 수 있습니다.</p></details>
+    <details><summary>문의는 어디로 하나요?</summary><p>궁금한 점, 오류, 바라는 기능은 <a href="mailto:musiro@muse.ai?subject=Rivertropia%20%EB%AC%B8%EC%9D%98">musiro@muse.ai</a>로 보내 주세요. 자주 겪는 문제는 <a href="guide/#trouble">사용 설명서</a>에도 정리해 두었습니다.</p></details>
   </div>
 </section>
 </main>
@@ -411,8 +446,9 @@
   <p>© 2026 MuMu. 그림과 움직임, 소리의 복제, 배포, 판매, 수정을 금지합니다.</p>
   <p class="ways"><a href="guide/">사용 설명서</a> <a href="mailto:musiro@muse.ai?subject=Rivertropia%20%EB%AC%B8%EC%9D%98">문의</a> <a href="#top">맨 위로</a></p>
 </footer>
-<script src="page.js?v=7419b1b7"></script>
-<script src="more.js?v=8f2c0efd"></script>
-<script src="order.js?v=ef19f990"></script>
+<div class="saver" id="saver" role="dialog" aria-modal="true" aria-label="화면 보호기" tabindex="-1" hidden><p><span class="mouse">마우스를 움직이거나 아무 키나 누르면 돌아갑니다</span><span class="touch">화면을 누르면 돌아갑니다</span></p></div>
+<script src="page.js?v=83905286"></script>
+<script src="more.js?v=6b592c5e"></script>
+<script src="order.js?v=fed59beb"></script>
 </body>
 </html>

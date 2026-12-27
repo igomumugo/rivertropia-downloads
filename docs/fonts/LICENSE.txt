@@ -1,3 +1,8 @@
+Hahmlet-Light.ttf
+Copyright 2020 The Hahmlet Project Authors (https://github.com/hyper-type/hahmlet)
+This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
+https://scripts.sil.org/OFL
+
 stone.ttf
 Copyright 2017-2022 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. Renamed for Rivertropia; glyphs are unchanged.
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -13,8 +18,8 @@ Copyright © 2023 Wanted Lab, Inc.
 This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
 https://scripts.sil.org/OFL
 
-WantedSans-Bold.otf
-Copyright © 2023 Wanted Lab, Inc.
+Hahmlet-Light.ttf
+Copyright 2020 The Hahmlet Project Authors (https://github.com/hyper-type/hahmlet)
 This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
 https://scripts.sil.org/OFL
 
