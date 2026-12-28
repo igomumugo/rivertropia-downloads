@@ -93,7 +93,7 @@ void main(){
 
   // 곳마다 영상을 하나씩 따로 둠. 처음 고를 때 받기 시작하고, 받는 동안에는 같은 장면의 사진에 글씨를 새겨 보임
   const tall = matchMedia('(max-width: 860px), (max-aspect-ratio: 1/1)'); // page.css에서 글이 물속 아래로 내려가는 화면과 같은 조건
-  let size = [0, 0], floor = 1, wall = 0, dpr = 1, now = null, was = null, melt = 1, moving = false, seen = true, last = 0, asked = 0;
+  let size = [0, 0], floor = 1, wall = 0, roof = 0, eave = 0, dpr = 1, now = null, was = null, melt = 1, moving = false, seen = true, last = 0, asked = 0;
   const blank = document.createElement('canvas'); [blank.width, blank.height] = FRAME;
   const upload = (p, from) => { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, p.skin); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, from); gl.generateMipmap(gl.TEXTURE_2D); p.shown = true; };
   const place = (id) => {
@@ -106,19 +106,23 @@ void main(){
     if (p.film.requestVideoFrameCallback) { const next = () => { p.fresh = true; if (p === now || p === was) ask(); p.film.requestVideoFrameCallback(next); }; p.film.requestVideoFrameCallback(next); }
     return p;
   };
+  // 이벤트 알림이 떠 있으면 새긴 시각을 그 아래에 둠. 알림은 접수처의 답을 받은 뒤에 뜨므로 roof가 eave까지 서서히 따라감
+  const note = river.querySelector('.note');
+  const shade = () => { const n = note.getBoundingClientRect(); eave = n.height && river.contains(canvas) ? (n.bottom - canvas.getBoundingClientRect().top + 8) / size[1] : 0; };
   const fit = () => {
     const b = canvas.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2); size = [b.width, b.height];
     canvas.width = Math.round(size[0] * dpr); canvas.height = Math.round(size[1] * dpr); gl.viewport(0, 0, canvas.width, canvas.height);
     floor = 1; wall = 0; if (river.contains(canvas)) { const under = river.querySelector(tall.matches ? 'h1' : '.places').getBoundingClientRect().top - b.top; floor = Math.min(tall.matches ? 1 : .67, (under - 6) / size[1]);
       if (!tall.matches) { const r = document.createRange(); for (const e of river.querySelectorAll('h1, .hello a, .hello button')) { r.selectNodeContents(e); wall = Math.max(wall, (r.getBoundingClientRect().right - b.left) / size[0]); } } }
-    aim();
+    shade(); roof = eave; aim();
   };
-  // 화면에 담을 자리. 새긴 시각이 화면의 가운데, 글이 왼쪽에 있으면 그 오른쪽 끝(wall)과 화면 끝 사이의 가운데에 옴. floor는 글씨의 아랫변이 와도 되는 가장 낮은 자리(그 아래는 제목이나 작은 사진, 그늘)라, 넘으면 그림을 올리고 그래도 넘으면 조금 키움
+  // 화면에 담을 자리. 새긴 시각이 화면의 가운데, 글이 왼쪽에 있으면 그 오른쪽 끝(wall)과 화면 끝 사이의 가운데에 옴. floor는 글씨의 아랫변이 와도 되는 가장 낮은 자리(그 아래는 제목이나 작은 사진, 그늘)라, 넘으면 그림을 올리고 그래도 넘으면 조금 키움. roof는 윗변이 와도 되는 가장 높은 자리
   const view = (p) => {
-    const x = p.face.map((q) => q[0]), y = p.face.map((q) => q[1]), mid = (Math.min(...x) + Math.max(...x)) / 2 - .011, low = (Math.min(...y) + Math.max(...y)) / 2 + .24, foot = Math.max(...y);
-    const fill = Math.max(size[0] / SCENE[0], size[1] / SCENE[1]), high = size[1] / (SCENE[1] * fill), zoom = Math.max(1, Math.min(1.6, high * (1 - floor) / (1 - foot))), k = fill * zoom;
+    const x = p.face.map((q) => q[0]), y = p.face.map((q) => q[1]), mid = (Math.min(...x) + Math.max(...x)) / 2 - .011, low = (Math.min(...y) + Math.max(...y)) / 2 + .24, foot = Math.max(...y), head = Math.min(...y);
+    const fill = Math.max(size[0] / SCENE[0], size[1] / SCENE[1]), high = size[1] / (SCENE[1] * fill), zoom = Math.max(1, Math.min(1.6, high * (1 - floor) / (1 - foot)), Math.min(1.3, high * roof / head)), k = fill * zoom;
     const span = [1 / (SCENE[0] * k), 1 / (SCENE[1] * k)], show = size[0] * span[0], deep = size[1] * span[1], half = (Math.max(...x) - Math.min(...x)) / 2 / show, seat = Math.min((1 + wall) / 2, Math.max(.5, .97 - half));
-    return { span, show, from: [Math.max(0, Math.min(1 - show, mid - show * seat)), Math.max(0, Math.min(1 - deep, Math.max(low - deep, foot - floor * deep)))] };
+    const rise = foot - floor * deep, drop = head - roof * deep, y0 = rise > drop ? (rise + drop) / 2 : Math.min(drop, Math.max(low - deep, rise)); // 위아래가 다 모자라면 그 가운데
+    return { span, show, from: [Math.max(0, Math.min(1 - show, mid - show * seat)), Math.max(0, Math.min(1 - deep, y0))] };
   };
   const aim = () => { if (!now) return; const v = view(now); river.style.setProperty('--at', v.show < 1 ? v.from[0] / (1 - v.show) * 100 + '%' : '50%'); };
   const paint = (p, fade) => {
@@ -130,6 +134,7 @@ void main(){
   };
   const draw = (ms) => {
     asked = 0; const gone = Math.min(1, Math.max(0, ms - last) / 1000); last = ms; if (!now) return;
+    if (roof !== eave) { roof = !moving || Math.abs(eave - roof) < .002 ? eave : roof + (eave - roof) * Math.min(1, gone * 5); aim(); }
     engrave(); turned = still.matches ? 1 : Math.min(1, turned + gone / 1.6); // 느리게 그려지는 컴퓨터에서도 제때 바뀜
     if (now.shown || now.live) melt = still.matches || !was ? 1 : Math.min(1, melt + Math.min(gone, .1) / .9);
     gl.uniform2f(loc.uSize, ...size); gl.uniform1f(loc.uDpr, dpr); gl.uniform1f(loc.uTurn, turned); gl.uniform1f(loc.uTime, ms / 1000 % 3600); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
@@ -154,6 +159,7 @@ void main(){
   };
 
   new ResizeObserver(() => { fit(); ask(); }).observe(canvas);
+  new ResizeObserver(() => { shade(); ask(); }).observe(note);
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (now) play(now); if (seen) { last = performance.now(); ask(); } }).observe(canvas); // 화면 보호기가 켜지면 캔버스가 그쪽으로 옮겨 감
   setInterval(() => { if (!document.hidden) { mend(); ask(); } }, 1000); // 멈춰 두어도 시각은 바뀜
   document.fonts.load('900 100px "River Stone"', '0123456789:월일요JanSunday').then(() => { fit(); go(); new MutationObserver(go).observe(river, { attributes: true, attributeFilter: ['data-flow', 'data-place'] }); return now.still; }).then(() => {
