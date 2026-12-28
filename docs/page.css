@@ -1,8 +1,8 @@
-@font-face { font-family: 'River Display'; font-weight: 300; font-display: swap; src: url(fonts/display-300.woff2?v=4b611d3b) format('woff2'); }
+@font-face { font-family: 'River Display'; font-weight: 300; font-display: swap; src: url(fonts/display-300.woff2?v=11be5166) format('woff2'); }
 @font-face { font-family: 'River More'; font-weight: 300; font-display: swap; src: url(fonts/more-300.woff2?v=af27f328) format('woff2'); } /* 한글 전체. 이벤트의 이름에만 씀 */
-@font-face { font-family: 'River Stone'; font-weight: 900; font-display: swap; src: url(fonts/stone.woff2?v=6d535c2c) format('woff2'); }
-@font-face { font-family: 'River Text'; font-weight: 400; font-display: swap; src: url(fonts/text-400.woff2?v=9ba82eeb) format('woff2'); }
-@font-face { font-family: 'River Text'; font-weight: 700; font-display: swap; src: url(fonts/text-700.woff2?v=488c7ad8) format('woff2'); }
+@font-face { font-family: 'River Stone'; font-weight: 900; font-display: swap; src: url(fonts/stone.woff2?v=2cdc1f23) format('woff2'); }
+@font-face { font-family: 'River Text'; font-weight: 400; font-display: swap; src: url(fonts/text-400.woff2?v=4a4628a8) format('woff2'); }
+@font-face { font-family: 'River Text'; font-weight: 700; font-display: swap; src: url(fonts/text-700.woff2?v=439bbd53) format('woff2'); }
 
 /* Aquatropia 홈페이지와 한 식구인 짜임. 바다의 남빛 대신 여울에서 산그늘로 깊어지는 물빛을 씀 */
 :root {
@@ -77,15 +77,19 @@ header .buy { flex: none; padding: .5em 1.1em; text-shadow: none; }
 
 /* 첫 화면: 물속 위에 제목, 아래에 골라 볼 다섯 곳. 자갈 여울의 바위에는 지금 시각이 새겨짐. 물속의 아래쪽은 페이지의 물로 녹아듦 */
 .river { --shade: 36%; position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 100vh; min-height: 100svh; padding: 6.5rem var(--edge) 1rem; background: url(media/hero.jpg) var(--at, 100%) 0 / cover no-repeat var(--reef); color: #fff; overflow: hidden; }
-.river canvas, .fill { position: absolute; inset: 0; width: 100%; height: 100%; }
-.fill { object-fit: cover; opacity: 0; transition: opacity .9s ease; }
-.fill.on { opacity: 1; }
+.river canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .river::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; background:
   linear-gradient(180deg, rgba(3, 38, 44, .7), rgba(3, 38, 44, .36) 9%, rgba(3, 38, 44, 0) 22%),
   linear-gradient(78deg, rgba(3, 38, 44, .74), rgba(3, 38, 44, .46) var(--shade), rgba(3, 38, 44, 0) calc(var(--shade) + 28%)),
   linear-gradient(0deg, var(--reef), rgba(10, 80, 92, .9) 13%, rgba(10, 80, 92, .5) 26%, rgba(10, 80, 92, 0) 42%); }
-/* 폭포와 연꽃처럼 밝은 물에서는 그늘을 더함 */
-.river:has(.fill.on)::before { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(180deg, rgba(3, 38, 44, .42), rgba(3, 38, 44, 0) 20%), linear-gradient(78deg, rgba(3, 38, 44, .34), rgba(3, 38, 44, .34) var(--shade), rgba(3, 38, 44, 0) calc(var(--shade) + 26%)); }
+/* 폭포와 연꽃처럼 밝은 물과 밝은 바위에서는 그늘을 더함. 새긴 글씨는 아래에서 33% 위에 있어 가리지 않음(page.js의 floor) */
+.river::before { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .9s ease; background: linear-gradient(0deg, rgba(3, 38, 44, .6) 18%, rgba(3, 38, 44, 0) 33%), linear-gradient(180deg, rgba(3, 38, 44, .42), rgba(3, 38, 44, 0) 20%), linear-gradient(78deg, rgba(3, 38, 44, .34), rgba(3, 38, 44, .34) var(--shade), rgba(3, 38, 44, 0) calc(var(--shade) + 26%)); }
+.river[data-place]:not([data-place=riffle])::before { opacity: 1; }
+/* 밝은 풀과 바위 위에 놓이는 물고기 설명 뒤의 옅은 그늘 */
+@media (min-width: 861px) and (min-aspect-ratio: 1/1) {
+  .say { position: relative; isolation: isolate; }
+  .say::before { content: ''; position: absolute; inset: -2.2rem -3.5rem -1.5rem; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(3, 38, 44, .72), rgba(3, 38, 44, .5) 55%, rgba(3, 38, 44, 0)); }
+}
 :lang(en) .river { --shade: 42%; } /* 영문 제목은 더 길어 그늘도 더 넓게 */
 :lang(en) .hello > p { max-width: 36rem; }
 .hello, .dock, .foot { position: relative; z-index: 3; }
@@ -371,8 +375,8 @@ footer :focus-visible { outline-color: #fff; }
 /* 세로로 긴 화면에서는 새긴 시각이 위에, 글이 그 아래에 옴 */
 @media (max-width: 860px), (max-aspect-ratio: 1/1) {
   .river { --sky: max(38rem, 74vw); padding-top: calc(var(--sky) * .6); background-size: auto var(--sky); }
-  .river canvas, .fill { height: var(--sky); }
-  .river:has(.fill.on)::before { height: var(--sky); bottom: auto; background: linear-gradient(180deg, rgba(3, 38, 44, .42), rgba(3, 38, 44, 0) 20%); }
+  .river canvas { height: var(--sky); }
+  .river::before { height: var(--sky); bottom: auto; background: linear-gradient(180deg, rgba(3, 38, 44, .42), rgba(3, 38, 44, 0) 20%), linear-gradient(0deg, rgba(3, 38, 44, .5) 34%, rgba(3, 38, 44, 0) 47%); }
   .river::after { height: calc(var(--sky) + 1px); bottom: auto; background: linear-gradient(180deg, rgba(3, 38, 44, .78), rgba(3, 38, 44, .42) 12%, rgba(3, 38, 44, 0) 26%), linear-gradient(0deg, var(--reef), rgba(10, 80, 92, .86) 24%, rgba(10, 80, 92, .4) 42%, rgba(10, 80, 92, 0) 56%); }
   .hello { margin-bottom: 0; }
 }

@@ -14,11 +14,11 @@
 <meta property="og:description" content="자리를 비우면 한국의 계곡과 강이 흐르는 맥과 윈도우용 화면 보호기. 배경 42곳, 민물 생물 60종.">
 <meta property="og:image" content="https://igomumugo.github.io/rivertropia-downloads/media/hero.jpg">
 <meta property="og:url" content="https://igomumugo.github.io/rivertropia-downloads/">
-<link rel="preload" href="fonts/stone.woff2?v=6d535c2c" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/display-300.woff2?v=4b611d3b" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/text-700.woff2?v=488c7ad8" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/stone.woff2?v=2cdc1f23" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/display-300.woff2?v=11be5166" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/text-700.woff2?v=439bbd53" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="media/icon.png" type="image/png">
-<link rel="stylesheet" href="page.css?v=ca2821dd">
+<link rel="stylesheet" href="page.css?v=12b96d7e">
 <noscript><style>.home header { position: absolute; } .tabs, .turn, .day input, .day-words label { display: none; } ul[data-g][hidden] { display: flex !important; }</style></noscript>
 </head>
 <body class="home" id="top">
@@ -50,8 +50,6 @@
 
 <section class="river" aria-labelledby="hello">
   <canvas role="img" aria-label="자갈이 깔린 여울의 물속. 피라미 떼가 지나가고, 큰 바위에 지금 시각과 날짜가 새겨져 있습니다."></canvas>
-  <video class="fill" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" hidden></video>
-  <video class="fill" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" hidden></video>
   <a class="note" href="#order" hidden data-party>
     <strong class="any" data-name></strong>
     <span data-when></span>
@@ -68,11 +66,11 @@
   </div>
   <div class="dock">
     <div class="places" role="radiogroup" aria-label="첫 화면의 물속 고르기">
-      <label class="pick"><input type="radio" name="place" value="riffle" checked><img loading="lazy" width="480" height="270" src="media/rivers/riffle-s.webp" alt=""><span>자갈 여울</span></label>
-      <label class="pick"><input type="radio" name="place" value="falls"><img loading="lazy" width="480" height="270" src="media/rivers/falls-s.webp" alt=""><span>폭포 아래 소</span></label>
-      <label class="pick"><input type="radio" name="place" value="lotus"><img loading="lazy" width="480" height="270" src="media/rivers/lotus-s.webp" alt=""><span>연꽃 연못</span></label>
-      <label class="pick"><input type="radio" name="place" value="maple"><img loading="lazy" width="480" height="270" src="media/rivers/maple-s.webp" alt=""><span>단풍 계곡</span></label>
-      <label class="pick"><input type="radio" name="place" value="sunset"><img loading="lazy" width="480" height="270" src="media/rivers/sunset-s.webp" alt=""><span>노을 든 강</span></label>
+      <label class="pick"><input type="radio" name="place" value="riffle" data-still="media/hero.jpg" data-sight="자갈이 깔린 여울의 물속. 피라미 떼가 지나가고, 큰 바위에 지금 시각과 날짜가 새겨져 있습니다." checked><img width="480" height="270" src="media/hero/riffle-s.webp" alt=""><span>자갈 여울</span></label>
+      <label class="pick"><input type="radio" name="place" value="falls" data-still="media/hero/falls.webp" data-sight="폭포 아래 소의 물속. 산천어가 헤엄치고, 둥근 바위에 지금 시각과 날짜가 새겨져 있습니다."><img width="480" height="270" src="media/hero/falls-s.webp" alt=""><span>폭포 아래 소</span></label>
+      <label class="pick"><input type="radio" name="place" value="lotus" data-still="media/hero/lotus.webp" data-sight="연꽃 연못의 물속. 가물치가 떠 있고, 물에 지금 시각과 날짜가 물빛으로 떠 있습니다."><img width="480" height="270" src="media/hero/lotus-s.webp" alt=""><span>연꽃 연못</span></label>
+      <label class="pick"><input type="radio" name="place" value="maple" data-still="media/hero/maple.webp" data-sight="단풍 계곡의 물속. 참갈겨니 떼가 지나가고, 단풍잎 곁의 바위에 지금 시각과 날짜가 새겨져 있습니다."><img width="480" height="270" src="media/hero/maple-s.webp" alt=""><span>단풍 계곡</span></label>
+      <label class="pick"><input type="radio" name="place" value="sunset" data-still="media/hero/sunset.webp" data-sight="노을 든 강의 물속. 잉어가 지나가고, 노을빛이 든 바위에 지금 시각과 날짜가 새겨져 있습니다."><img width="480" height="270" src="media/hero/sunset-s.webp" alt=""><span>노을 든 강</span></label>
     </div>
     <div class="say" id="say" aria-live="polite">
       <p data-for="riffle"><strong>피라미</strong> 여울에서 가장 큰 떼를 이룹니다. 큰 물고기가 다가오면 흩어졌다가 다시 모입니다.</p>
@@ -447,8 +445,8 @@
   <p class="ways"><a href="guide/">사용 설명서</a> <a href="mailto:musiro@muse.ai?subject=Rivertropia%20%EB%AC%B8%EC%9D%98">문의</a> <a href="#top">맨 위로</a></p>
 </footer>
 <div class="saver" id="saver" role="dialog" aria-modal="true" aria-label="화면 보호기" tabindex="-1" hidden><p><span class="mouse">마우스를 움직이거나 아무 키나 누르면 돌아갑니다</span><span class="touch">화면을 누르면 돌아갑니다</span></p></div>
-<script src="page.js?v=83905286"></script>
-<script src="more.js?v=6b592c5e"></script>
+<script src="page.js?v=426aaa39"></script>
+<script src="more.js?v=ada6c7ed"></script>
 <script src="order.js?v=729f3e0f"></script>
 </body>
 </html>

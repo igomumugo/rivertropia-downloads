@@ -22,36 +22,26 @@
   }
 
   const river = document.querySelector('.river'); if (!river) return;
-  const media = river.querySelector('.places img').getAttribute('src').split('rivers/')[0]; // 영어판은 한 칸 아래 폴더에 있음
-
+  const canvas = river.querySelector('canvas'); // 강이 화면 가득 켜진 동안에는 #saver로 옮겨 가 있음
   // ---- 되풀이되는 영상. 화면에 보일 때만 흐르고, 단추 하나로 모두 멈춤
-  const clips = all('video[data-src]'), skins = all('.fill', river), saver = $('saver'), hold = $('hold'), near = new Set();
-  let run = !still.matches, place = 'riffle', top = null, shift = 0, melt = 0;
+  const clips = all('video[data-src]'), saver = $('saver'), hold = $('hold'), near = new Set(); let run = !still.matches;
   const flow = () => {
-    river.dataset.flow = !saver.hidden || run && place === 'riffle' ? 'on' : 'off'; // 자갈 여울은 page.js가 그림
+    river.dataset.flow = !saver.hidden || run ? 'on' : 'off'; // 첫 화면의 다섯 곳은 page.js가 그림
     for (const v of clips) if (run && saver.hidden && near.has(v)) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
-    if (top) { if (run && saver.hidden && near.has(river)) top.play().catch(() => {}); else top.pause(); }
     hold.textContent = run ? by('영상 멈추기', 'Pause video') : by('영상 움직이기', 'Play video'); hold.hidden = false;
   };
   const eye = new IntersectionObserver((list) => { for (const e of list) if (e.isIntersecting) near.add(e.target); else near.delete(e.target); flow(); }, { rootMargin: '80px' });
-  for (const v of [river, ...clips]) eye.observe(v);
+  for (const v of clips) eye.observe(v);
   hold.addEventListener('click', () => { run = !run; flow(); });
   still.addEventListener('change', () => { run = !still.matches; flow(); });
 
-  // ---- 첫 화면에서 고르는 곳. 자갈 여울은 새긴 시각이 있는 캔버스이고, 나머지는 그 위에 영상을 겹침. 사진을 다 받은 뒤에 나타나게 함
-  const tidy = () => { clearTimeout(melt); for (const v of skins) if (v !== top) { v.classList.remove('on'); v.hidden = true; v.pause(); } };
-  const visit = async (id) => {
-    const mine = ++shift; for (const p of all('[data-for]', $('say'))) p.hidden = p.dataset.for !== id;
-    const pic = new Image(); if (id !== 'riffle') { pic.src = `${media}hero/${id}.webp`; try { await pic.decode(); } catch (e) { return; } if (mine !== shift) return; }
-    if (id === place) return;
-    tidy(); place = id; const old = top;
-    if (id === 'riffle') { top = null; if (old) old.classList.remove('on'); } else {
-      top = skins.find((v) => v !== old); top.poster = pic.src; top.src = `${media}hero/${id}.mp4`; top.style.zIndex = 1; if (old) old.style.zIndex = 0;
-      top.hidden = false; void top.offsetWidth; top.classList.add('on');
-    }
-    flow(); melt = setTimeout(tidy, 1000);
+  // ---- 첫 화면에서 고르는 곳. 어느 곳인지만 적어 두면 page.js가 그곳의 영상에 지금 시각을 새겨 그림. 캔버스를 못 쓰는 브라우저에서는 뒤에 깔린 사진이 바뀜
+  const visit = (r) => {
+    for (const p of all('[data-for]', $('say'))) p.hidden = p.dataset.for !== r.value;
+    river.dataset.place = r.value; river.style.backgroundImage = `url("${r.dataset.still}")`; canvas.setAttribute('aria-label', r.dataset.sight);
   };
-  for (const r of all('[name=place]')) { r.addEventListener('change', () => { r.parentNode.scrollIntoView({ block: 'nearest', inline: 'nearest' }); visit(r.value); }); if (r.checked) visit(r.value); }
+  for (const r of all('[name=place]')) { r.addEventListener('change', () => { r.parentNode.scrollIntoView({ block: 'nearest', inline: 'nearest' }); visit(r); }); if (r.checked) visit(r); }
+  flow();
 
   // ---- 소개 영상. 누르면 소리와 함께 틀고, 지금 보이는 배경의 이름과 식구를 아래에 적음. 배경마다 5초
   const spots = all('[name=river]'), film = $('film'), start = $('film-start'), tour = film.closest('.tour'), [spot, folk] = tour.querySelector('figcaption').children, first = [spot.textContent, folk.textContent];
@@ -103,7 +93,7 @@
   hour.addEventListener('input', shine); shine();
 
   // ---- 이 페이지에 켜지는 강. 첫 화면의 물속을 화면 가득 옮겨 와 지금 시각이 새겨진 채로 보임. 저절로는 한 번만 켜짐
-  const canvas = river.querySelector('canvas'), IDLE = 30000; let idle = 0, born = 0, from = null, mouse = null, behind = [];
+  const IDLE = 30000; let idle = 0, born = 0, from = null, mouse = null, behind = [];
   const memo = { get: () => { try { return sessionStorage.getItem('rested'); } catch (e) { return null; } }, set: () => { try { sessionStorage.setItem('rested', '1'); } catch (e) { /* 저장이 막힌 브라우저. 기억하지 않을 뿐 */ } } };
   const busy = () => document.hidden || !film.paused || !saver.hidden || document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName) && document.activeElement.closest('form') || [...$('order').querySelectorAll('input:not([type=checkbox]), textarea')].some((i) => i.value);
   const wait = () => { clearTimeout(idle); if (river.dataset.ready && !memo.get() && !still.matches) idle = setTimeout(() => { if (busy()) wait(); else rest(); }, IDLE); };
