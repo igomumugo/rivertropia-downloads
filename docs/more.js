@@ -66,19 +66,22 @@
   const shelves = all('.kin'), keys = all('.tabs button'), ends = slide($('kin-turn'), shelves);
   keys.forEach((key, n) => key.addEventListener('click', () => { keys.forEach((k, i) => { k.setAttribute('aria-pressed', i === n); shelves[i].hidden = i !== n; }); shelves[n].scrollLeft = 0; ends(); }));
 
-  // ---- 배경 고르기. 작은 사진을 먼저 놓고 큰 사진이 오면 바꿈
-  const view = $('view'), [name, who] = $('now').children; let turn = 0;
-  const show = (r) => {
-    const mine = ++turn, big = new Image(1600, 900), next = new Image(1600, 900); name.textContent = title(r); who.textContent = r.dataset.who;
-    next.alt = ''; next.src = r.parentNode.querySelector('img').src; next.className = 'come';
-    next.decode().catch(() => {}).then(() => {
-      if (mine !== turn) return;
-      view.append(next); void next.offsetWidth; next.className = '';
-      setTimeout(() => { while (view.contains(next) && view.firstElementChild !== next) view.firstElementChild.remove(); }, still.matches ? 0 : 650);
-    });
-    big.src = `${media}rivers/${r.value}.webp`; big.decode().then(() => { if (mine === turn) next.src = big.src; }).catch(() => {});
+  // ---- 배경 고르기. 화면에 맞는 크기의 사진을 받아(첫 그림의 srcset과 sizes를 따름) 다 오면 바꿈. 그때까지는 앞의 사진을 두고, 오래 걸릴 때만 작은 사진을 먼저 놓음
+  const view = $('view'), [name, who] = $('now').children, one = view.firstElementChild, FIRST = spots.find((r) => r.defaultChecked).value; let turn = 0, poised = 0;
+  const photo = (r) => { const m = new Image(1600, 900), to = (s) => s.replaceAll(`rivers/${FIRST}`, `rivers/${r.value}`); m.alt = ''; m.sizes = one.sizes; m.srcset = to(one.getAttribute('srcset')); m.src = to(one.getAttribute('src')); return m; };
+  const lay = (m, now) => {
+    if (now !== turn) return; m.className = 'come'; view.append(m); void m.offsetWidth; m.className = '';
+    setTimeout(() => { while (view.contains(m) && view.firstElementChild !== m) view.firstElementChild.remove(); }, still.matches ? 0 : 650);
   };
-  spots.forEach((r, n) => { r.addEventListener('change', () => { r.parentNode.scrollIntoView({ block: 'nearest', inline: 'nearest' }); show(r); }); if (r.checked && n) show(r); }); // 되돌아온 쪽에서는 전에 고른 곳을 보임
+  const show = (r, n) => {
+    const mine = ++turn, big = photo(r); name.textContent = title(r); who.textContent = r.dataset.who;
+    const late = setTimeout(() => { const m = new Image(1600, 900); m.alt = ''; m.src = r.parentNode.querySelector('img').src; m.decode().then(() => { if (!big.isConnected) lay(m, mine); }).catch(() => {}); }, 2500);
+    big.decode().then(() => { clearTimeout(late); lay(big, mine); if (mine === turn && spots[n + 1]) photo(spots[n + 1]); }).catch(() => {}); // 다음 곳도 미리 받아 둠
+  };
+  spots.forEach((r, n) => {
+    r.addEventListener('change', () => { r.parentNode.scrollIntoView({ block: 'nearest', inline: 'nearest' }); show(r, n); }); if (r.checked && !r.defaultChecked) show(r, n); // 되돌아온 쪽에서는 전에 고른 곳을 보임
+    r.parentNode.addEventListener('pointerenter', () => { clearTimeout(poised); poised = setTimeout(() => photo(r), 120); }); r.parentNode.addEventListener('pointerleave', () => clearTimeout(poised)); // 가리키고 있으면 미리 받음
+  });
 
   // ---- 하루의 빛. 네 장을 시각에 맞춰 겹침
   const hour = $('hour'), lights = all('#day-view img'), day = hour.closest('.day'), LIGHT = by(['아침 햇살', '한낮 햇빛', '노을빛', '달빛'], ['Morning sun', 'Midday sun', 'Sunset glow', 'Moonlight']);
