@@ -1,8 +1,8 @@
-@font-face { font-family: 'River Display'; font-weight: 300; font-display: swap; src: url(fonts/display-300.woff2?v=11be5166) format('woff2'); }
+@font-face { font-family: 'River Display'; font-weight: 300; font-display: swap; src: url(fonts/display-300.woff2?v=ae136122) format('woff2'); }
 @font-face { font-family: 'River More'; font-weight: 300; font-display: swap; src: url(fonts/more-300.woff2?v=af27f328) format('woff2'); } /* 한글 전체. 이벤트의 이름에만 씀 */
-@font-face { font-family: 'River Stone'; font-weight: 900; font-display: swap; src: url(fonts/stone.woff2?v=2cdc1f23) format('woff2'); }
-@font-face { font-family: 'River Text'; font-weight: 400; font-display: swap; src: url(fonts/text-400.woff2?v=4a4628a8) format('woff2'); }
-@font-face { font-family: 'River Text'; font-weight: 700; font-display: swap; src: url(fonts/text-700.woff2?v=439bbd53) format('woff2'); }
+@font-face { font-family: 'River Stone'; font-weight: 900; font-display: swap; src: url(fonts/stone.woff2?v=3f9af9db) format('woff2'); }
+@font-face { font-family: 'River Text'; font-weight: 400; font-display: swap; src: url(fonts/text-400.woff2?v=201c034b) format('woff2'); }
+@font-face { font-family: 'River Text'; font-weight: 700; font-display: swap; src: url(fonts/text-700.woff2?v=23f3fabb) format('woff2'); }
 
 /* Aquatropia 홈페이지와 한 식구인 짜임. 바다의 남빛 대신 여울에서 산그늘로 깊어지는 물빛을 씀 */
 :root {
